@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Récepteurs 5-HT : agonistes et antagonistes</title>
-<meta name="claude:search" content="Modèle graphique interactif des récepteurs de la sérotonine pour cliniciens et internes de psychiatrie. On clique sur un récepteur d'une synapse sérotoninergique schématique, on choisit la stimulation ou le blocage, on fait varier l'occupation du récepteur et le temps de traitement, et la page affiche les conséquences cliniques, le rétrocontrôle et des jauges de sérotonine, dopamine et noradrénaline. Fond sombre, pastilles colorées par domaine clinique, tableau de synthèse. Autres noms : carte des récepteurs 5-HT, aide-mémoire de neuropsychopharmacologie, schéma de la synapse sérotoninergique.">
+<meta name="claude:search" content="Modèle graphique interactif des récepteurs de la sérotonine pour cliniciens et internes de psychiatrie. On clique sur un récepteur d'une synapse schématique, ou on choisit un psychotrope, puis on fait varier l'occupation du récepteur et le temps de traitement : la page affiche les conséquences cliniques, le rétrocontrôle et des jauges de sérotonine, dopamine et noradrénaline. Fond sombre, pastilles colorées par domaine clinique, empreinte réceptorielle par molécule, tableau de synthèse. Autres noms : carte des récepteurs 5-HT, aide-mémoire de neuropsychopharmacologie, schéma de la synapse sérotoninergique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -14,6 +14,7 @@
   --bg:#070a12; --panel:#0e1322; --panel2:#141a2c; --line:#242c42;
   --ink:#eef1f9; --dim:#a3abc2; --faint:#6e7691;
   --ht:#4ad7ff; --da:#ffb400; --na:#ff6ec7;
+  --stim:#ff9a3c; --bloc:#4ad7ff; --mod:#b79cf5;
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +33,7 @@ h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:-.02em}
 
 section{padding-block:44px}
 h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+h3.hd{font-size:17px;margin:26px 0 12px}
 .sub{color:var(--faint);font-size:14px;margin-bottom:20px}
 
 .scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -39,25 +41,25 @@ h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 svg.synapse{width:100%;height:auto;display:block;touch-action:manipulation}
 .node{cursor:pointer}
-.node circle{transition:r .15s,stroke-width .15s}
-.node:hover circle{stroke-width:3}
+.node circle{transition:r .18s,fill .18s}
 
 .ctl{margin-bottom:18px}
-.ctl>label{display:block;font-size:13px;color:var(--faint);margin-bottom:8px;letter-spacing:.01em}
+.ctl>label{display:block;font-size:13px;color:var(--faint);margin-bottom:8px}
 .seg{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:5px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--dim);font:600 15px Figtree,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:#ffffff14;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff1f}
+select{width:100%;min-height:44px;font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 input[type=range]{width:100%;height:44px;accent-color:#4ad7ff;font-size:16px}
 .rangeval{display:flex;justify-content:space-between;font-size:13px;color:var(--faint);margin-top:-6px}
-.rangeval b{color:var(--ink);font-weight:600}
+b.v{color:var(--ink);font-weight:600}
 
 .gauges{display:grid;gap:14px;margin-top:4px}
 .gauge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
 .gauge .nm{font-weight:600;font-size:14px;width:5.6em}
 .track{position:relative;height:14px;border-radius:8px;background:#ffffff12;overflow:hidden}
-.track i{position:absolute;inset-block:0;display:block;border-radius:8px;transition:left .3s,width .3s,background .3s}
+.track i{position:absolute;inset-block:0;display:block;border-radius:8px;transition:left .3s,width .3s}
 .base{position:absolute;inset-block:-4px;left:50%;width:2px;background:#ffffff3d}
-.gauge .vl{font-size:13px;color:var(--dim);width:4.4em;text-align:right;font-variant-numeric:tabular-nums}
+.gauge .vl{font-size:13px;color:var(--dim);width:4.6em;text-align:right}
 
 .fiche-head{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:baseline;margin-bottom:4px}
 .fiche-head h2{font-size:clamp(24px,3vw,34px)}
@@ -70,13 +72,13 @@ input[type=range]{width:100%;height:44px;accent-color:#4ad7ff;font-size:16px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .col{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);transition:border-color .2s,background .2s}
 .col.on{border-color:#4ad7ff66;background:#0f1a2a}
-.col h3{font-size:19px;display:flex;align-items:center;gap:9px}
+.col h3{font-size:19px}
 .col .mecan{color:var(--dim);font-size:14.5px;margin:10px 0 14px}
 .pastilles{display:grid;gap:9px}
 .p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;border-radius:12px;padding:10px 12px;border:1px solid;transition:opacity .25s}
 .p.off{opacity:.22}
 .arrow{font-weight:800;font-size:17px;line-height:1.2}
-.p .t{font-size:14.5px;display:block}
+.p .t{display:block;font-size:14.5px}
 .p .d{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:2px}
 .p .pr{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
 .meds{margin:14px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--dim)}
@@ -86,6 +88,26 @@ input[type=range]{width:100%;height:44px;accent-color:#4ad7ff;font-size:16px}
 .retro b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#ffb400;margin-bottom:6px}
 .retro p{margin:0;font-size:14.5px;color:#e6e9f3}
 
+.prof{display:grid;gap:10px}
+.pr-row{display:grid;grid-template-columns:7.2em 9.4em auto minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(max-width:760px){.pr-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.pr-row.nul{opacity:.5}
+.pr-r{font-weight:700}
+.pr-r small{display:block;font-weight:400;color:var(--faint);font-size:11.5px}
+.act{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600;border:1px solid;white-space:nowrap}
+.bars{display:inline-flex;gap:3px;padding-top:4px}
+.bars span{width:12px;height:7px;border-radius:2px;background:#ffffff1f}
+.pr-n{font-size:14px;color:var(--dim)}
+.pr-n em{font-style:normal;color:var(--faint);font-size:12px;display:block;margin-top:3px}
+.hm{display:flex;flex-wrap:wrap;gap:8px}
+.hm span{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 11px;font-size:13.5px;color:var(--dim)}
+.hm b{color:var(--ink);font-weight:600}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-size:14px;color:var(--dim)}
+.refs{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--faint)}
+.refs li{margin-bottom:8px}
+.refs a{color:var(--ht)}
+
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
@@ -94,7 +116,7 @@ td.r small{display:block;font-weight:400;color:var(--faint);white-space:normal}
 .mini{display:inline-flex;align-items:center;gap:4px;border-radius:7px;padding:2px 7px;margin:2px 3px 2px 0;font-size:12.5px;border:1px solid}
 footer{border-top:1px solid var(--line);color:var(--faint);font-size:13.5px}
 footer .wrap{padding-block:26px 40px}
-footer p{max-width:72ch}
+footer p{max-width:74ch}
 #err{display:none;padding:24px;color:#ff9aa6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
@@ -106,7 +128,7 @@ footer p{max-width:72ch}
 <header>
   <div class="wrap">
     <h1>Un même récepteur, deux cliniques opposées</h1>
-    <p class="lead">Chaque récepteur 5-HT est placé là où il agit vraiment. Choisissez-en un, stimulez-le ou bloquez-le, faites varier l'occupation et le temps de traitement : la page montre la conséquence clinique, le rétrocontrôle déclenché, et ce que deviennent la sérotonine, la dopamine et la noradrénaline.</p>
+    <p class="lead">Chaque récepteur 5-HT est placé là où il agit vraiment. Choisissez-en un et stimulez-le ou bloquez-le, ou bien choisissez une molécule et voyez son empreinte s'allumer. Les curseurs font varier l'occupation et le temps de traitement : la page montre la conséquence clinique, le rétrocontrôle déclenché, et ce que deviennent la sérotonine, la dopamine et la noradrénaline.</p>
     <div class="legend" id="legend"></div>
   </div>
 </header>
@@ -122,13 +144,9 @@ footer p{max-width:72ch}
         <linearGradient id="gAx" x1="0" x2="1"><stop offset="0" stop-color="#2a3a6b"/><stop offset="1" stop-color="#3f5ba8"/></linearGradient>
         <radialGradient id="gSoma"><stop offset="0" stop-color="#2b4480"/><stop offset="1" stop-color="#16204a"/></radialGradient>
       </defs>
-
-      <!-- neurone cible -->
       <rect x="566" y="96" width="122" height="306" rx="22" fill="#14213a" stroke="#31406b"/>
       <text x="688" y="86" text-anchor="end" fill="#8d97b4" font-size="13" font-weight="600">Neurone cible</text>
       <text x="688" y="420" text-anchor="end" fill="#6e7691" font-size="11.5">cortex préfrontal, hippocampe</text>
-
-      <!-- axone et terminaison -->
       <path d="M152 236 C 250 236, 330 230, 404 230" stroke="url(#gAx)" stroke-width="15" fill="none" stroke-linecap="round"/>
       <circle cx="452" cy="230" r="42" fill="#1d2b58" stroke="#3f5ba8" stroke-width="2"/>
       <g fill="#4ad7ff" opacity=".85">
@@ -140,15 +158,11 @@ footer p{max-width:72ch}
         <circle cx="528" cy="286" r="3"/><circle cx="506" cy="330" r="3"/><circle cx="526" cy="352" r="2.6"/>
       </g>
       <text x="452" y="156" text-anchor="middle" fill="#8d97b4" font-size="13" font-weight="600">Terminaison</text>
-
-      <!-- soma du raphé -->
       <ellipse cx="104" cy="236" rx="52" ry="42" fill="url(#gSoma)" stroke="#3f5ba8" stroke-width="2"/>
       <path d="M62 206 L26 176 M62 266 L26 296 M104 194 L104 158" stroke="#3f5ba8" stroke-width="5" stroke-linecap="round" fill="none"/>
       <text x="104" y="310" text-anchor="middle" fill="#8d97b4" font-size="13" font-weight="600">Neurone 5-HT</text>
       <text x="104" y="328" text-anchor="middle" fill="#6e7691" font-size="11.5">raphé dorsal</text>
-
-      <!-- collatérale vers interneurone GABA -->
-      <path d="M392 244 C 380 310, 372 352, 386 384" stroke="#3f5ba8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 9" stroke-linejoin="round"/>
+      <path d="M392 244 C 380 310, 372 352, 386 384" stroke="#3f5ba8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/>
       <circle cx="392" cy="392" r="26" fill="#2a1f45" stroke="#7d5bd6" stroke-width="2"/>
       <text x="392" y="397" text-anchor="middle" fill="#b79cf5" font-size="12" font-weight="700">GABA</text>
       <path d="M366 392 L252 392" stroke="#7d5bd6" stroke-width="4" fill="none"/>
@@ -157,11 +171,19 @@ footer p{max-width:72ch}
       <text x="204" y="397" text-anchor="middle" fill="#ffc94d" font-size="12" font-weight="700">DA / NA</text>
       <text x="204" y="440" text-anchor="middle" fill="#6e7691" font-size="11.5">ATV, locus coeruleus</text>
     </svg>
-    <p style="color:var(--faint);font-size:12.5px;margin:10px 2px 0">Schéma de principe. Les positions sont indicatives : elles disent où chaque récepteur agit, pas sa densité réelle.</p>
+    <p id="svgnote" style="color:var(--faint);font-size:12.5px;margin:10px 2px 0">Schéma de principe. Les positions sont indicatives : elles disent où chaque récepteur agit, pas sa densité réelle.</p>
   </div>
 
   <div class="card">
     <div class="ctl">
+      <label id="lab-mode">Point de vue</label>
+      <div class="seg" role="group" aria-labelledby="lab-mode">
+        <button id="m-rec" aria-pressed="true">Par récepteur</button>
+        <button id="m-mol" aria-pressed="false">Par molécule</button>
+      </div>
+    </div>
+
+    <div class="ctl" id="box-act">
       <label id="lab-act">Action du médicament sur ce récepteur</label>
       <div class="seg" role="group" aria-labelledby="lab-act">
         <button id="b-ag" aria-pressed="true">Stimulation</button>
@@ -169,14 +191,19 @@ footer p{max-width:72ch}
       </div>
     </div>
 
+    <div class="ctl" id="box-mol" hidden>
+      <label for="mol">Molécule</label>
+      <select id="mol"></select>
+    </div>
+
     <div class="ctl">
-      <label for="occ">Occupation du récepteur : <b id="occ-l" style="color:var(--ink)">moyenne (++)</b></label>
+      <label for="occ"><span id="occ-t">Occupation du récepteur</span> : <b class="v" id="occ-l">moyenne (++)</b></label>
       <input type="range" id="occ" min="0" max="100" step="5" value="60">
       <div class="rangeval"><span>nulle</span><span>+</span><span>++</span><span>+++</span></div>
     </div>
 
     <div class="ctl">
-      <label for="tps">Temps de traitement : <b id="tps-l" style="color:var(--ink)">aigu, premiers jours</b></label>
+      <label for="tps">Temps de traitement : <b class="v" id="tps-l">aigu, premiers jours</b></label>
       <input type="range" id="tps" min="0" max="2" step="1" value="0">
       <div class="rangeval"><span>J1 à J3</span><span>2 semaines</span><span>4 à 6 semaines</span></div>
     </div>
@@ -200,20 +227,23 @@ footer p{max-width:72ch}
 </main>
 
 <footer><div class="wrap">
-  <p><b style="color:var(--dim)">Outil pédagogique.</b> Destiné aux cliniciens et aux internes, il simplifie délibérément les mécanismes. Il ne donne aucune posologie, ne remplace ni le résumé des caractéristiques du produit ni le jugement clinique. Seuls les effets établis ou probables chez l'humain sont retenus ; les hypothèses uniquement précliniques sont écartées.</p>
+  <p><b style="color:var(--dim)">Outil pédagogique.</b> Destiné aux cliniciens et aux internes, il simplifie délibérément les mécanismes. Il ne donne aucune posologie, ne remplace ni le résumé des caractéristiques du produit ni le jugement clinique. Les intensités sont qualitatives et estimées aux posologies usuelles. Les jauges de neurotransmetteurs sont une synthèse du modèle, pas une mesure.</p>
 </div></footer>
 
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state = { rec: '1a-post', act: 'agoniste', occ: 60, t: 0 };
-let DATA = null, DOM = null, RECS = null;
+const state = { mode: 'recepteur', rec: '1a-post', act: 'agoniste', mol: 'mirtazapine', occ: 60, t: 0 };
+let DATA = null, DOM = null, RECS = null, MED = null, MOLS = null;
 
-const OCCL = o => o === 0 ? 'nulle' : o < 35 ? 'faible (+)' : o < 70 ? 'moyenne (++)' : 'forte (+++)';
 const TL = ['aigu, premiers jours', 'deux semaines', 'quatre à six semaines'];
+const OCCL = o => o === 0 ? 'nulle' : o < 35 ? 'faible (+)' : o < 70 ? 'moyenne (++)' : 'forte (+++)';
+const DOSEL = o => o === 0 ? 'nulle' : o < 35 ? 'basse' : o < 70 ? 'usuelle' : 'haute';
+const PREUVE = { etabli: 'Effet établi', probable: 'Effet probable', prouve: 'Effet démontré chez l\u2019humain', quasi_prouve: 'Mécanisme établi, traduction clinique admise', mecanistique: 'Hypothèse mécanistique' };
+const ACTC = { stimulation: 'var(--stim)', blocage: 'var(--bloc)', modulation: 'var(--mod)', aucun: 'var(--faint)' };
+const ACTN = { agoniste: 'Agoniste', agoniste_partiel: 'Agoniste partiel', antagoniste: 'Antagoniste', agoniste_inverse: 'Agoniste inverse', indirect: 'Indirect, via la 5-HT', aucune: 'Aucune affinité' };
 
-// poids d'un effet : occupation suffisante pour son ampleur, et phase compatible avec le temps choisi
 function weight(e) {
   const seuil = 70 - e.force * 18;
   const occ = state.occ <= seuil ? state.occ / Math.max(seuil, 1) * 0.55 : 0.55 + 0.45 * (state.occ - seuil) / Math.max(100 - seuil, 1);
@@ -221,30 +251,72 @@ function weight(e) {
   return occ * ph;
 }
 
+// profil effectif d'une molécule : celui de sa classe, complété par ses différences propres
+function profil(m) {
+  const base = m.herite_de && MOLS[m.herite_de] ? MOLS[m.herite_de].recepteurs : [];
+  const out = new Map();
+  base.forEach(x => out.set(x.recepteur, Object.assign({}, x, { _h: true })));
+  (m.recepteurs || []).forEach(x => out.set(x.recepteur, x));
+  return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean);
+}
+
+// cibles hors modèle : celles de la classe, remplacées par celles de la molécule portant la même cible
+function horsModele(m) {
+  const out = new Map();
+  ((m.herite_de && MOLS[m.herite_de] ? MOLS[m.herite_de].hors_modele : null) || []).forEach(h => out.set(h.cible, Object.assign({}, h, { _h: true })));
+  (m.hors_modele || []).forEach(h => out.set(h.cible, h));
+  return [...out.values()];
+}
+
+function ntFor(rid, sens, scale) {
+  const r = RECS[rid]; if (!r || !scale) return { ht: 0, da: 0, na: 0 };
+  const b = sens === 'blocage' ? r.antagoniste : r.agoniste, k = state.t / 2, o = {};
+  for (const n of ['ht', 'da', 'na']) o[n] = (b.nt.aigu[n] + (b.nt.chronique[n] - b.nt.aigu[n]) * k) * scale;
+  return o;
+}
+
 function nt() {
-  const a = RECS[state.rec][state.act].nt, k = state.t / 2;
-  const out = {};
-  for (const n of ['ht', 'da', 'na']) out[n] = (a.aigu[n] + (a.chronique[n] - a.aigu[n]) * k) * state.occ / 100;
-  return out;
+  const sum = { ht: 0, da: 0, na: 0 };
+  const add = o => { for (const n of ['ht', 'da', 'na']) sum[n] += o[n]; };
+  if (state.mode === 'recepteur') {
+    add(ntFor(state.rec, state.act === 'antagoniste' ? 'blocage' : 'stimulation', state.occ / 100));
+  } else {
+    const m = MOLS[state.mol], d = state.occ / 100;
+    profil(m).forEach(x => {
+      if (!x.intensite || x.sens_fonctionnel === 'aucun') return;
+      const s = x.sens_fonctionnel === 'modulation' ? 0.5 : 1;
+      add(ntFor(x.recepteur, x.sens_fonctionnel, x.intensite / 3 * d * s));
+    });
+    // transporteurs : effet direct, hors récepteurs 5-HT
+    horsModele(m).forEach(h => {
+      const c = h.cible.toUpperCase(), i = (h.intensite || 0) / 3 * d;
+      if (c.includes('SERT')) sum.ht += 55 * i;
+      if (c.includes('NET')) sum.na += 28 * i;
+      if (c.includes('DAT')) sum.da += 24 * i;
+      if (/ALPHA2(?!C)/.test(c)) { sum.ht += 20 * i; sum.na += 20 * i; }
+    });
+  }
+  return sum;
 }
 
 function renderGauges() {
   const d = nt(), names = { ht: ['Sérotonine', 'var(--ht)'], da: ['Dopamine', 'var(--da)'], na: ['Noradrénaline', 'var(--na)'] };
   $('#gauges').innerHTML = ['ht', 'da', 'na'].map(k => {
     const v = Math.max(-45, Math.min(45, d[k])), w = Math.abs(v), left = v >= 0 ? 50 : 50 - w;
-    const lbl = Math.abs(v) < 1.5 ? 'inchangée' : (v > 0 ? '+' : '−') + (Math.abs(v) < 12 ? ' faible' : Math.abs(v) < 25 ? ' net' : ' fort');
+    const lbl = w < 1.5 ? 'inchangée' : (v > 0 ? '+' : '−') + (w < 12 ? ' faible' : w < 25 ? ' net' : ' fort');
     return `<div class="gauge"><span class="nm">${names[k][0]}</span>
       <span class="track"><i style="left:${left}%;width:${Math.max(w, 0.6)}%;background:${names[k][1]};opacity:${w < 1.5 ? .25 : .95}"></i><span class="base"></span></span>
       <span class="vl">${lbl}</span></div>`;
   }).join('');
 }
 
-function pastille(e, dim) {
-  const d = DOM[e.dom], c = d.couleur;
+function pastille(dom, dir, txt, preuve, extra, dim) {
+  const d = DOM[dom] || { nom: dom, couleur: '#8d97b4' }, c = d.couleur;
+  const a = dir === 'up' || dir === 'hausse' ? '↑' : dir === 'neutre' ? '–' : '↓';
   return `<div class="p${dim ? ' off' : ''}" style="border-color:${c}55;background:${c}14">
-    <span class="arrow" style="color:${c}">${e.dir === 'up' ? '↑' : '↓'}</span>
-    <span><span class="d" style="color:${c}">${esc(d.nom)}</span><span class="t">${esc(e.txt)}</span>
-    <span class="pr">${e.preuve === 'etabli' ? 'Effet établi' : 'Effet probable'} · ${'+'.repeat(e.force)} · ${e.phase === 'tous' ? 'à tout moment' : e.phase === 'aigu' ? 'surtout en aigu' : 'après adaptation'}</span></span></div>`;
+    <span class="arrow" style="color:${c}">${a}</span>
+    <span><span class="d" style="color:${c}">${esc(d.nom)}</span><span class="t">${esc(txt)}</span>
+    <span class="pr">${esc(PREUVE[preuve] || preuve)}${extra ? ' · ' + esc(extra) : ''}</span></span></div>`;
 }
 
 function col(r, act, title) {
@@ -252,14 +324,15 @@ function col(r, act, title) {
   const eff = b.effets.slice().sort((x, y) => weight(y) - weight(x));
   return `<div class="col${on ? ' on' : ''}"><h3>${title}</h3>
     <p class="mecan">${esc(b.mecanisme)}</p>
-    <div class="pastilles">${eff.map(e => pastille(e, weight(e) < 0.45)).join('')}</div>
+    <div class="pastilles">${eff.map(e => pastille(e.dom, e.dir, e.txt, e.preuve,
+      '+'.repeat(e.force) + ' · ' + (e.phase === 'tous' ? 'à tout moment' : e.phase === 'aigu' ? 'surtout en aigu' : 'après adaptation'),
+      weight(e) < 0.45)).join('')}</div>
     <ul class="meds">${b.meds.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>`;
 }
 
-function renderFiche() {
+function ficheRecepteur() {
   const r = RECS[state.rec];
-  $('#fiche').innerHTML = `
-    <div class="fiche-head"><h2>${esc(r.nom)}</h2><span class="tag">${esc(r.site)}</span></div>
+  return `<div class="fiche-head"><h2>${esc(r.nom)}</h2><span class="tag">${esc(r.site)}</span></div>
     <p class="sub" style="font-size:16px;color:var(--dim);max-width:72ch">${esc(r.role)}</p>
     <dl class="meta">
       <div><dt>Couplage</dt><dd>${esc(r.couplage)}</dd></div>
@@ -269,19 +342,73 @@ function renderFiche() {
     <div class="retro"><b>Rétrocontrôle déclenché</b><p>${esc(r.retrocontrole)}</p></div>`;
 }
 
+function ficheMolecule() {
+  const m = MOLS[state.mol], pf = profil(m);
+  const rows = DATA.recepteurs.map(r => {
+    const x = pf.find(p => p.recepteur === r.id);
+    if (!x) return `<div class="pr-row nul"><span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
+      <span class="act" style="color:var(--faint);border-color:var(--line)">Non documentée</span><span class="bars">${'<span></span>'.repeat(3)}</span><span class="pr-n"></span></div>`;
+    const c = ACTC[x.sens_fonctionnel] || 'var(--faint)', n = x.intensite || 0;
+    return `<div class="pr-row${n ? '' : ' nul'}" data-rec="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer">
+      <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
+      <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
+      <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
+      <span class="pr-n">${esc(x.note)}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+  }).join('');
+
+  const hors = horsModele(m);
+  const refIds = new Set();
+  pf.forEach(x => (x.refs || []).forEach(r => refIds.add(r)));
+  (m.effets_cliniques || []).forEach(e => (e.refs || []).forEach(r => refIds.add(r)));
+
+  return `<div class="fiche-head"><h2>${esc(m.nom)}</h2><span class="tag">${esc(m.classe)}</span></div>
+    <p class="sub" style="font-size:16px;color:var(--dim);max-width:76ch">${esc(m.resume)}</p>
+    ${m.a_retenir ? `<div class="retro" style="margin-top:0"><b>À retenir</b><p>${esc(m.a_retenir)}</p></div>` : ''}
+    ${m.dose_dependance ? `<dl class="meta"><div><dt>Ce que change la dose</dt><dd>${esc(m.dose_dependance)}</dd></div></dl>` : ''}
+    <h3 class="hd">Empreinte sur les récepteurs 5-HT</h3>
+    <div class="prof">${rows}</div>
+    ${hors.length ? `<h3 class="hd">Cibles hors du modèle 5-HT</h3><div class="hm">${hors.map(h =>
+      `<span><b>${esc(h.cible)}</b> · ${esc(ACTN[h.action] || h.action)} ${'+'.repeat(h.intensite || 0)}<br>${esc(h.note)}</span>`).join('')}</div>` : ''}
+    <h3 class="hd">Effets cliniques attendus</h3>
+    <div class="pastilles" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">${(m.effets_cliniques || []).map(e =>
+      pastille(e.domaine, e.sens, e.texte, e.preuve, '')).join('')}</div>
+    ${refIds.size ? `<details><summary>Références (${refIds.size})</summary><ul class="refs">${[...refIds].map(id => {
+      const r = MED.references[id]; if (!r) return '';
+      return `<li>${esc(r.citation)}${r.doi ? ` <a href="https://doi.org/${encodeURIComponent(r.doi)}">doi</a>` : ''}</li>`;
+    }).join('')}</ul></details>` : ''}`;
+}
+
+function renderFiche() {
+  $('#fiche').innerHTML = state.mode === 'recepteur' ? ficheRecepteur() : ficheMolecule();
+  $('#fiche').querySelectorAll('.pr-row[data-rec]').forEach(el => {
+    const go = () => { state.mode = 'recepteur'; state.rec = el.dataset.rec; draw(); el.scrollIntoView({ block: 'start' }); };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+}
+
 function renderNodes() {
   const svg = $('svg.synapse');
   svg.querySelectorAll('.node').forEach(n => n.remove());
   const ns = 'http://www.w3.org/2000/svg';
+  const pf = state.mode === 'molecule' ? profil(MOLS[state.mol]) : null;
   DATA.recepteurs.forEach(r => {
     const g = document.createElementNS(ns, 'g');
     g.setAttribute('class', 'node'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
     g.setAttribute('aria-label', r.nom);
-    const sel = r.id === state.rec, left = r.id === '2c' ? true : r.pos.x < 350 && r.id !== '1a-auto';
-    g.innerHTML = `<circle cx="${r.pos.x}" cy="${r.pos.y}" r="${sel ? 15 : 12}" fill="${sel ? '#4ad7ff' : '#0b1020'}" stroke="#4ad7ff" stroke-width="2"/>
-      <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="13.5" font-weight="${sel ? 800 : 600}" fill="${sel ? '#eef1f9' : '#a3abc2'}">${esc(r.sigle)}</text>
-      <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 20}" text-anchor="${left ? 'end' : 'start'}" font-size="10.5" fill="#6e7691">${r.id === '1a-auto' ? 'autorécepteur' : r.id === '1a-post' ? 'postsynaptique' : r.id === '1b' ? 'terminal' : r.id === '2c' ? '' : ''}</text>`;
-    const pick = () => { state.rec = r.id; draw(); };
+    const left = r.id === '2c' ? true : r.pos.x < 350 && r.id !== '1a-auto';
+    let fill = '#0b1020', stroke = '#4ad7ff', rad = 12, bold = false, sfx = '';
+    if (pf) {
+      const x = pf.find(p => p.recepteur === r.id), n = x ? x.intensite || 0 : 0;
+      const c = x && n ? ({ stimulation: '#ff9a3c', blocage: '#4ad7ff', modulation: '#b79cf5' }[x.sens_fonctionnel] || '#6e7691') : '#39415c';
+      stroke = c; fill = n ? c : '#0b1020'; rad = n ? 9 + n * 2.4 : 8; bold = n >= 2;
+      sfx = n ? ' ' + '+'.repeat(n) : '';
+    } else { const sel = r.id === state.rec; fill = sel ? '#4ad7ff' : '#0b1020'; rad = sel ? 15 : 12; bold = sel; }
+    const sub = r.id === '1a-auto' ? 'autorécepteur' : r.id === '1a-post' ? 'postsynaptique' : r.id === '1b' ? 'terminal' : '';
+    g.innerHTML = `<circle cx="${r.pos.x}" cy="${r.pos.y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="13.5" font-weight="${bold ? 800 : 600}" fill="${bold ? '#eef1f9' : '#a3abc2'}">${esc(r.sigle + sfx)}</text>
+      <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 20}" text-anchor="${left ? 'end' : 'start'}" font-size="10.5" fill="#6e7691">${sub}</text>`;
+    const pick = () => { state.mode = 'recepteur'; state.rec = r.id; draw(); };
     g.addEventListener('click', pick);
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     svg.appendChild(g);
@@ -289,7 +416,7 @@ function renderNodes() {
 }
 
 function renderMatrix() {
-  const line = (b) => b.effets.map(e => {
+  const line = b => b.effets.map(e => {
     const c = DOM[e.dom].couleur;
     return `<span class="mini" style="color:${c};border-color:${c}55;background:${c}12">${e.dir === 'up' ? '↑' : '↓'} ${esc(DOM[e.dom].nom)}</span>`;
   }).join('');
@@ -298,20 +425,41 @@ function renderMatrix() {
 }
 
 function draw() {
+  const mol = state.mode === 'molecule';
+  $('#m-rec').setAttribute('aria-pressed', !mol);
+  $('#m-mol').setAttribute('aria-pressed', mol);
+  $('#box-act').hidden = mol;
+  $('#box-mol').hidden = !mol;
   $('#b-ag').setAttribute('aria-pressed', state.act === 'agoniste');
   $('#b-an').setAttribute('aria-pressed', state.act === 'antagoniste');
-  $('#occ-l').textContent = OCCL(state.occ);
+  $('#occ-t').textContent = mol ? 'Dose relative' : 'Occupation du récepteur';
+  $('#occ-l').textContent = mol ? DOSEL(state.occ) : OCCL(state.occ);
   $('#tps-l').textContent = TL[state.t];
+  $('#svgnote').textContent = mol
+    ? 'La taille et la couleur de chaque pastille donnent l\u2019intensité et le sens de l\u2019action de la molécule : orange pour une stimulation, bleu pour un blocage, violet pour une modulation. Cliquez une pastille pour ouvrir le récepteur.'
+    : 'Schéma de principe. Les positions sont indicatives : elles disent où chaque récepteur agit, pas sa densité réelle.';
+  if (mol) $('#mol').value = state.mol;
   renderNodes(); renderFiche(); renderGauges();
 }
 
-function boot(d) {
-  DATA = d; DOM = d.domaines;
+function boot(d, med) {
+  DATA = d; DOM = d.domaines; MED = med;
   RECS = Object.fromEntries(d.recepteurs.map(r => [r.id, r]));
+  MOLS = Object.fromEntries(med.molecules.map(m => [m.id, m]));
   $('#legend').innerHTML = Object.values(DOM).map(v =>
     `<span class="chip"><span class="dot" style="background:${v.couleur}"></span>${esc(v.nom)}</span>`).join('');
+
+  const groups = {};
+  med.molecules.forEach(m => (groups[m.classe] = groups[m.classe] || []).push(m));
+  $('#mol').innerHTML = Object.entries(groups).map(([c, l]) =>
+    `<optgroup label="${esc(c)}">${l.map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('')}</optgroup>`).join('');
+  if (!MOLS[state.mol]) state.mol = med.molecules[0].id;
+
+  $('#m-rec').addEventListener('click', () => { state.mode = 'recepteur'; draw(); });
+  $('#m-mol').addEventListener('click', () => { state.mode = 'molecule'; draw(); });
   $('#b-ag').addEventListener('click', () => { state.act = 'agoniste'; draw(); });
   $('#b-an').addEventListener('click', () => { state.act = 'antagoniste'; draw(); });
+  $('#mol').addEventListener('change', e => { state.mol = e.target.value; draw(); });
   $('#occ').addEventListener('input', e => { state.occ = +e.target.value; draw(); });
   $('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });
   renderMatrix(); draw();
@@ -323,7 +471,8 @@ function boot(d) {
   }))));
 }
 
-fetch('data/recepteurs.json').then(r => r.json()).then(boot).catch(() => { $('#err').style.display = 'block'; });
+Promise.all([fetch('data/recepteurs.json').then(r => r.json()), fetch('data/medicaments.json').then(r => r.json())])
+  .then(([a, b]) => boot(a, b)).catch(() => { $('#err').style.display = 'block'; });
 }
 </script>
 </body>

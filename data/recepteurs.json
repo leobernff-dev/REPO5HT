@@ -55,7 +55,7 @@
       "agoniste": {
         "mecanisme": "Dans le cortex préfrontal, inhibe des interneurones et facilite la décharge pyramidale, ce qui augmente la libération de dopamine et de noradrénaline ; dans l'hippocampe, soutient la neurogenèse.",
         "meds": ["Buspirone", "Vortioxétine (agoniste)", "Vilazodone", "Aripiprazole et brexpiprazole (agonistes partiels)"],
-        "nt": { "aigu": { "ht": 0, "da": 10, "na": 8 }, "chronique": { "ht": 0, "da": 14, "na": 11 } },
+        "nt": { "aigu": { "ht": 0, "da": 7, "na": 6 }, "chronique": { "ht": 0, "da": 9, "na": 7 } },
         "effets": [
           { "dom": "anxiete", "dir": "down", "txt": "Effet anxiolytique, cœur de l'action des sérotoninergiques", "force": 3, "phase": "tous", "preuve": "etabli" },
           { "dom": "humeur", "dir": "up", "txt": "Effet antidépresseur, avec soutien de la neurogenèse hippocampique", "force": 3, "phase": "chronique", "preuve": "etabli" },
