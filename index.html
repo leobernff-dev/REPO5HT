@@ -179,7 +179,7 @@ footer p{max-width:74ch}
     </div>
 
     <div class="ctl" style="margin:22px 0 0">
-      <label>Quantité de sérotonine, de dopamine et de noradrénaline disponible</label>
+      <label>Effet net sur la sérotonine, la dopamine et la noradrénaline</label>
       <div class="gauges" id="gauges"></div>
       <p class="note" id="gnote"></p>
     </div>
@@ -247,6 +247,31 @@ function ntFor(rid, sens, scale) {
   return o;
 }
 
+// ce que chaque cible hors modèle 5-HT apporte au résultat net, et pourquoi
+function horsCompte(m) {
+  const out = [];
+  horsModele(m).forEach(h => {
+    const c = h.cible.toUpperCase(), a = h.action, i = (h.intensite || 0) / 3;
+    if (!i || a === 'aucune' || a === 'surveillance') return;
+    const d = { ht: 0, da: 0, na: 0 };
+    let txt = '';
+    if (c.includes('SERT') && a === 'inhibiteur') { d.ht += 55 * i; txt = 'recapture de la sérotonine bloquée'; }
+    if (c.includes('NET') && a === 'inhibiteur') { d.na += 28 * i; d.da += 24 * i; txt = (txt ? txt + ', ' : '') + 'recapture de la noradrénaline bloquée, et de la dopamine préfrontale avec elle'; }
+    if (c.includes('DAT') && a === 'inhibiteur') { d.da += 24 * i; txt = 'recapture de la dopamine bloquée'; }
+    if (/ALPHA2(?!C)/.test(c) && a === 'antagoniste') { d.ht += 20 * i; d.na += 20 * i; txt = 'frein alpha2 levé sur la libération de noradrénaline et de sérotonine'; }
+    if (/ALPHA1/.test(c) && a === 'antagoniste') { d.na -= 18 * i; txt = (txt ? txt + ', ' : '') + 'signal noradrénergique alpha1 bloqué'; }
+    let gate = null;
+    if (/\bD2\b|\bD3\b|D4/.test(c)) {
+      if (a === 'antagoniste') { gate = { garde: 1 - 0.75 * i, offset: -50 * i }; txt = 'récepteurs D2 bloqués, ce qui l\u2019emporte sur toute hausse de libération'; }
+      else if (a === 'agoniste_partiel') { gate = { garde: 1 - 0.35 * i, offset: -10 * i }; txt = 'récepteurs D2 stabilisés : ni franchement activés, ni franchement bloqués'; }
+    }
+    if (gate) { out.push({ cible: h.cible, intensite: h.intensite, txt, d, gate }); return; }
+    if (c.includes('5-HT1D') && a === 'antagoniste') { d.ht += 12 * i; txt = 'autorécepteur terminal 5-HT1D bloqué'; }
+    if (d.ht || d.da || d.na) out.push({ cible: h.cible, intensite: h.intensite, txt, d });
+  });
+  return out;
+}
+
 function nt() {
   const sum = { ht: 0, da: 0, na: 0 };
   const add = o => { for (const n of ['ht', 'da', 'na']) sum[n] += o[n]; };
@@ -258,13 +283,10 @@ function nt() {
       if (!x.intensite || x.sens_fonctionnel === 'aucun') return;
       add(ntFor(x.recepteur, x.sens_fonctionnel, x.intensite / 3 * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1)));
     });
-    horsModele(m).forEach(h => {
-      const c = h.cible.toUpperCase(), i = (h.intensite || 0) / 3;
-      if (c.includes('SERT')) sum.ht += 55 * i;
-      if (c.includes('NET')) sum.na += 28 * i;
-      if (c.includes('DAT')) sum.da += 24 * i;
-      if (/ALPHA2(?!C)/.test(c)) { sum.ht += 20 * i; sum.na += 20 * i; }
-    });
+    const hc = horsCompte(m);
+    hc.forEach(h => add(h.d));
+    // le blocage des récepteurs D2 décide du résultat dopaminergique, quelle que soit la libération
+    hc.filter(h => h.gate).forEach(h => { sum.da = sum.da * h.gate.garde + h.gate.offset; });
   }
   return sum;
 }
@@ -287,7 +309,10 @@ function renderGauges() {
 
   let n;
   if (state.mode === 'molecule') {
-    n = 'Quantité disponible sous cette molécule, comparée à avant traitement. Le trait central est le niveau de départ.';
+    const hc = horsCompte(MOLS[state.mol]);
+    n = 'Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris, comparé à avant traitement.'
+      + (hc.length ? ' En plus des récepteurs 5-HT, sont comptés ici : ' + hc.map(h => h.cible + ' (' + h.txt + ')').join(' ; ') + '.' : '')
+      + ' Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
   } else {
     const pre = state.rec === '1a-auto' || state.rec === '1b';
     n = pre

@@ -3,7 +3,15 @@
     "version": "1.0",
     "date": "2026-12-18",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
-    "recepteurs": ["1a-auto", "1a-post", "1b", "2a", "2c", "3", "7"],
+    "recepteurs": [
+      "1a-auto",
+      "1a-post",
+      "1b",
+      "2a",
+      "2c",
+      "3",
+      "7"
+    ],
     "types_action": {
       "agoniste": "Active le récepteur",
       "agoniste_partiel": "Active partiellement : stabilisateur, agoniste si la 5-HT est basse, antagoniste fonctionnel si elle est haute",
@@ -16,7 +24,17 @@
       "2": "++ : occupation nette, effet habituellement visible en clinique",
       "3": "+++ : occupation forte, effet dominant du profil"
     },
-    "domaines": ["humeur", "anxiete", "sommeil", "appetit", "cognition", "perception", "moteur", "digestif", "sexualite"],
+    "domaines": [
+      "humeur",
+      "anxiete",
+      "sommeil",
+      "appetit",
+      "cognition",
+      "perception",
+      "moteur",
+      "digestif",
+      "sexualite"
+    ],
     "niveaux_preuve": {
       "prouve": "Démontré chez l'humain (essais contrôlés ou données d'occupation)",
       "quasi_prouve": "Mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise",
@@ -25,7 +43,6 @@
     "avertissement": "Outil pédagogique. Les intensités sont relatives et qualitatives, estimées aux doses cliniques usuelles ; aucune posologie n'est donnée. Ne remplace ni le RCP ni le jugement clinique.",
     "sources": "Références vérifiées par DOI (Crossref). Mécanismes recoupés avec ChEMBL v34 (entrées curées à partir des notices DailyMed) et PubMed."
   },
-
   "molecules": [
     {
       "id": "isrs-classe",
@@ -34,28 +51,157 @@
       "resume": "Aucune action directe sur les récepteurs 5-HT : tout passe par la hausse de 5-HT synaptique, qui active indistinctement les récepteurs utiles et ceux qui produisent les effets indésirables.",
       "dose_dependance": "L'occupation du SERT est déjà forte à la dose minimale efficace ; augmenter la dose change peu le profil réceptoriel et surtout la tolérance.",
       "recepteurs": [
-        {"recepteur": "1a-auto", "action": "indirect", "intensite": 3, "sens_fonctionnel": "stimulation", "note": "Frein majeur de la phase initiale : la 5-HT accumulée au niveau du raphé active l'autorécepteur somatodendritique, la décharge des neurones 5-HT chute et la libération terminale n'augmente presque pas. La désensibilisation de cet autorécepteur en deux à trois semaines lève le frein : c'est l'explication de référence du délai d'action.", "preuve": "quasi_prouve", "refs": ["celada2013", "ferrescoy2013"]},
-        {"recepteur": "1a-post", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Activation corticolimbique, considérée comme le versant thérapeutique (humeur, anxiété). Elle ne devient franche qu'une fois l'autorécepteur désensibilisé.", "preuve": "quasi_prouve", "refs": ["celada2013"]},
-        {"recepteur": "1b", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Autorécepteur terminal : second frein, sur la libération au niveau de la terminaison. Se désensibilise aussi, mais plus lentement selon les régions.", "preuve": "mecanistique", "refs": ["sanchez2015", "david2016"]},
-        {"recepteur": "2a", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Responsable d'une bonne part des effets indésirables : fragmentation du sommeil et baisse du sommeil lent profond, agitation et akathisie du début, anorgasmie.", "preuve": "quasi_prouve", "refs": ["david2016"]},
-        {"recepteur": "2c", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Deux conséquences : l'anxiété et la « jitteriness » des premiers jours, et le frein des voies DA et NA préfrontales via les interneurones GABA, qui participe à l'émoussement affectif et à l'apathie sous traitement prolongé.", "preuve": "quasi_prouve", "refs": ["bagdy2001", "david2016"]},
-        {"recepteur": "3", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Nausées, diarrhée et gêne digestive du début de traitement, par 5-HT3 central et entérique. S'atténue en une à deux semaines.", "preuve": "prouve", "refs": ["sanchez2015", "deboer1996"]},
-        {"recepteur": "7", "action": "indirect", "intensite": 1, "sens_fonctionnel": "stimulation", "note": "Activation modeste. Le traitement prolongé régule à la baisse les récepteurs 5-HT7 hypothalamiques, ce qui va dans le même sens qu'un antagonisme.", "preuve": "mecanistique", "refs": ["abbas2009"]}
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 3,
+          "sens_fonctionnel": "stimulation",
+          "note": "Frein majeur de la phase initiale : la 5-HT accumulée au niveau du raphé active l'autorécepteur somatodendritique, la décharge des neurones 5-HT chute et la libération terminale n'augmente presque pas. La désensibilisation de cet autorécepteur en deux à trois semaines lève le frein : c'est l'explication de référence du délai d'action.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013",
+            "ferrescoy2013"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Activation corticolimbique, considérée comme le versant thérapeutique (humeur, anxiété). Elle ne devient franche qu'une fois l'autorécepteur désensibilisé.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1b",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Autorécepteur terminal : second frein, sur la libération au niveau de la terminaison. Se désensibilise aussi, mais plus lentement selon les régions.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015",
+            "david2016"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Responsable d'une bonne part des effets indésirables : fragmentation du sommeil et baisse du sommeil lent profond, agitation et akathisie du début, anorgasmie.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "david2016"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Deux conséquences : l'anxiété et la « jitteriness » des premiers jours, et le frein des voies DA et NA préfrontales via les interneurones GABA, qui participe à l'émoussement affectif et à l'apathie sous traitement prolongé.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "bagdy2001",
+            "david2016"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Nausées, diarrhée et gêne digestive du début de traitement, par 5-HT3 central et entérique. S'atténue en une à deux semaines.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015",
+            "deboer1996"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Activation modeste. Le traitement prolongé régule à la baisse les récepteurs 5-HT7 hypothalamiques, ce qui va dans le même sens qu'un antagonisme.",
+          "preuve": "mecanistique",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Mécanisme primaire unique ; tout le profil réceptoriel en découle.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Mécanisme primaire unique ; tout le profil réceptoriel en découle.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Effet antidépresseur retardé de deux à quatre semaines, le temps que l'autorécepteur 1A se désensibilise.", "preuve": "prouve", "refs": ["celada2013"]},
-        {"domaine": "anxiete", "sens": "hausse", "texte": "Aggravation transitoire de l'anxiété les premiers jours, d'origine 5-HT2C.", "preuve": "quasi_prouve", "refs": ["bagdy2001"]},
-        {"domaine": "anxiete", "sens": "baisse", "texte": "Effet anxiolytique à moyen terme, via 5-HT1A postsynaptique.", "preuve": "prouve", "refs": ["celada2013"]},
-        {"domaine": "sommeil", "sens": "baisse", "texte": "Insomnie et baisse du sommeil lent profond par stimulation 5-HT2A.", "preuve": "quasi_prouve", "refs": ["david2016"]},
-        {"domaine": "digestif", "sens": "hausse", "texte": "Nausées initiales par stimulation 5-HT3.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Baisse de la libido et anorgasmie, attribuées à la stimulation 5-HT2A et à l'inhibition des voies DA.", "preuve": "prouve", "refs": ["sanchez2015"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur retardé de deux à quatre semaines, le temps que l'autorécepteur 1A se désensibilise.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Aggravation transitoire de l'anxiété les premiers jours, d'origine 5-HT2C.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "bagdy2001"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique à moyen terme, via 5-HT1A postsynaptique.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "baisse",
+          "texte": "Insomnie et baisse du sommeil lent profond par stimulation 5-HT2A.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "david2016"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "hausse",
+          "texte": "Nausées initiales par stimulation 5-HT3.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Baisse de la libido et anorgasmie, attribuées à la stimulation 5-HT2A et à l'inhibition des voies DA.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        }
       ],
       "a_retenir": "L'ISRS est un agoniste indirect non sélectif : il ne choisit pas ses récepteurs, et le rétrocontrôle 1A impose le délai d'action."
     },
-
     {
       "id": "escitalopram",
       "nom": "Escitalopram",
@@ -64,14 +210,29 @@
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Très forte sélectivité ; peu d'affinité pour les récepteurs aminergiques.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Très forte sélectivité ; peu d'affinité pour les récepteurs aminergiques.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Profil de classe, sans correctif réceptoriel : les effets 5-HT2A, 2C et 3 s'expriment pleinement.", "preuve": "prouve", "refs": ["owens1997"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Profil de classe, sans correctif réceptoriel : les effets 5-HT2A, 2C et 3 s'expriment pleinement.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "a_retenir": "Le profil de référence pour comprendre ce que fait la 5-HT seule, sans modulation réceptorielle."
     },
-
     {
       "id": "fluoxetine",
       "nom": "Fluoxétine",
@@ -79,19 +240,62 @@
       "resume": "ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent invoqué pour expliquer son profil plus activant et la neutralité pondérale.",
       "herite_de": "isrs-classe",
       "recepteurs": [
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Antagonisme direct faible qui s'ajoute à la stimulation indirecte. Sa traduction clinique reste discutée : en aigu, l'anxiété induite par la fluoxétine chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce reste une stimulation 5-HT2C.", "preuve": "mecanistique", "refs": ["bagdy2001"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Affinité 5-HT2A mesurable mais faible aux doses cliniques.", "preuve": "mecanistique", "refs": ["owens1997"]}
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme direct faible qui s'ajoute à la stimulation indirecte. Sa traduction clinique reste discutée : en aigu, l'anxiété induite par la fluoxétine chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce reste une stimulation 5-HT2C.",
+          "preuve": "mecanistique",
+          "refs": [
+            "bagdy2001"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité 5-HT2A mesurable mais faible aux doses cliniques.",
+          "preuve": "mecanistique",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Demi-vie longue, avec un métabolite actif : pas de syndrome d'arrêt.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Demi-vie longue, avec un métabolite actif : pas de syndrome d'arrêt.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "appetit", "sens": "baisse", "texte": "Plutôt neutre ou amaigrissant, à la différence de la paroxétine.", "preuve": "prouve", "refs": ["owens1997"]},
-        {"domaine": "anxiete", "sens": "hausse", "texte": "Profil activant, avec une anxiété initiale fréquente, médiée par 5-HT2C.", "preuve": "quasi_prouve", "refs": ["bagdy2001"]}
+        {
+          "domaine": "appetit",
+          "sens": "baisse",
+          "texte": "Plutôt neutre ou amaigrissant, à la différence de la paroxétine.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Profil activant, avec une anxiété initiale fréquente, médiée par 5-HT2C.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "bagdy2001"
+          ]
+        }
       ],
       "a_retenir": "Le plus « activant » des ISRS ; l'antagonisme 5-HT2C est un argument pharmacologique, pas une propriété dominante aux doses usuelles."
     },
-
     {
       "id": "paroxetine",
       "nom": "Paroxétine",
@@ -100,17 +304,59 @@
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Affinité la plus élevée de la classe.", "refs": ["owens1997"]},
-        {"cible": "NET", "action": "inhibiteur", "intensite": 2, "note": "Affinité NET modérément élevée, contrairement à l'idée reçue d'une sélectivité pure pour le SERT.", "refs": ["owens1997"]},
-        {"cible": "M1", "action": "antagoniste", "intensite": 2, "note": "Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Affinité la plus élevée de la classe.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Affinité NET modérément élevée, contrairement à l'idée reçue d'une sélectivité pure pour le SERT. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "owens1997",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "appetit", "sens": "hausse", "texte": "Prise de poids la plus marquée de la classe.", "preuve": "prouve", "refs": ["owens1997"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Dysfonction sexuelle la plus fréquente de la classe.", "preuve": "prouve", "refs": ["owens1997"]}
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids la plus marquée de la classe.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Dysfonction sexuelle la plus fréquente de la classe.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "a_retenir": "« ISRS sélectif » est inexact pour la paroxétine : NET et M1 expliquent sa tolérance particulière."
     },
-
     {
       "id": "sertraline",
       "nom": "Sertraline",
@@ -119,15 +365,38 @@
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Profil de classe.", "refs": ["owens1997"]},
-        {"cible": "DAT", "action": "inhibiteur", "intensite": 1, "note": "Inhibition faible, parfois invoquée pour son profil légèrement activant.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Profil de classe.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "DAT",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Inhibition faible, parfois invoquée pour son profil légèrement activant.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "digestif", "sens": "hausse", "texte": "Diarrhée plus fréquente qu'avec les autres ISRS.", "preuve": "prouve", "refs": ["owens1997"]}
+        {
+          "domaine": "digestif",
+          "sens": "hausse",
+          "texte": "Diarrhée plus fréquente qu'avec les autres ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "a_retenir": "Profil de classe, bonne tolérance cardiaque, diarrhée caractéristique."
     },
-
     {
       "id": "venlafaxine",
       "nom": "Venlafaxine",
@@ -137,37 +406,134 @@
       "dose_dependance": "À faible dose, le profil est celui d'un ISRS pur ; l'inhibition du NET ne devient cliniquement significative qu'aux paliers supérieurs. C'est l'exemple type d'un mécanisme dépendant de la dose.",
       "recepteurs": [],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Forte affinité.", "refs": ["owens1997"]},
-        {"cible": "NET", "action": "inhibiteur", "intensite": 2, "note": "Affinité NET faible in vitro : l'effet noradrénergique n'est atteint qu'aux doses hautes.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Forte affinité.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Affinité NET faible in vitro : l'effet noradrénergique n'est atteint qu'aux doses hautes. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "owens1997",
+            "wayment2001",
+            "williams2004"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Effet antidépresseur renforcé aux doses hautes, par ajout du versant noradrénergique.", "preuve": "prouve", "refs": ["owens1997"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur renforcé aux doses hautes, par ajout du versant noradrénergique.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "a_retenir": "« Double action » seulement à dose suffisante : en deçà, c'est un ISRS."
     },
-
     {
       "id": "amitriptyline",
       "nom": "Amitriptyline (antidépresseurs tricycliques)",
       "classe": "Antidépresseur tricyclique",
       "resume": "Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A explique pourquoi les tricycliques ne donnent ni insomnie ni akathisie, contrairement aux ISRS.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Neutralise d'emblée la stimulation 5-HT2A produite par la hausse de 5-HT : sommeil lent profond préservé, pas d'akathisie, moins d'anorgasmie que sous ISRS.", "preuve": "quasi_prouve", "refs": ["owens1997"]},
-        {"recepteur": "1a-auto", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Même rétrocontrôle initial que les ISRS.", "preuve": "quasi_prouve", "refs": ["celada2013"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Neutralise d'emblée la stimulation 5-HT2A produite par la hausse de 5-HT : sommeil lent profond préservé, pas d'akathisie, moins d'anorgasmie que sous ISRS.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Même rétrocontrôle initial que les ISRS.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT et NET", "action": "inhibiteur", "intensite": 3, "note": "Double inhibition.", "refs": ["owens1997"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation et prise de poids.", "refs": ["kroeze2003"]},
-        {"cible": "M1", "action": "antagoniste", "intensite": 3, "note": "Effets anticholinergiques, confusion chez le sujet âgé.", "refs": ["owens1997"]},
-        {"cible": "alpha1", "action": "antagoniste", "intensite": 3, "note": "Hypotension orthostatique, chutes.", "refs": ["owens1997"]}
+        {
+          "cible": "SERT et NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "owens1997",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation et prise de poids.",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Effets anticholinergiques, confusion chez le sujet âgé.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Hypotension orthostatique, chutes.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Sommeil amélioré par le double blocage H1 et 5-HT2A.", "preuve": "prouve", "refs": ["owens1997", "kroeze2003"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Prise de poids, principalement H1.", "preuve": "prouve", "refs": ["kroeze2003"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sommeil amélioré par le double blocage H1 et 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997",
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids, principalement H1.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "a_retenir": "Un ISRS plus un antagoniste 5-HT2A : même renforcement sérotoninergique, tolérance opposée sur le sommeil et la sexualité, au prix des effets H1, M1 et alpha1."
     },
-
     {
       "id": "mirtazapine",
       "nom": "Mirtazapine",
@@ -175,46 +541,208 @@
       "resume": "L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sans toucher au SERT, puis bloque les récepteurs 5-HT2A, 5-HT2C et 5-HT3 pour que la 5-HT disponible n'agisse plus que sur le 5-HT1A.",
       "dose_dependance": "À faible dose, l'antagonisme H1 domine et la sédation est maximale ; en montant, l'antagonisme alpha2 prend le dessus et la sédation diminue paradoxalement.",
       "recepteurs": [
-        {"recepteur": "1a-post", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "La 5-HT libérée, tous les autres récepteurs étant bloqués, agit de façon quasi sélective sur le 5-HT1A postsynaptique : c'est l'effet « 5-HT1A-like » décrit chez l'animal, bien que l'affinité directe pour le 1A soit faible.", "preuve": "quasi_prouve", "refs": ["deboer1996", "westenberg1999"]},
-        {"recepteur": "1a-auto", "action": "indirect", "intensite": 1, "sens_fonctionnel": "stimulation", "note": "Pas d'inhibition du SERT, donc pas d'accumulation massive de 5-HT au raphé : le frein autorécepteur est contourné. C'est une explication avancée pour son délai d'action plus court.", "preuve": "mecanistique", "refs": ["deboer1996"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Blocage puissant : augmentation du sommeil lent profond, absence d'akathisie et d'anorgasmie.", "preuve": "prouve", "refs": ["deboer1996", "chembl2026"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Deux conséquences opposées : levée du frein 5-HT2C sur les voies DA et NA préfrontales, utile sur l'humeur et l'anxiété, et stimulation de l'appétit, qui s'ajoute à l'effet H1.", "preuve": "prouve", "refs": ["deboer1996", "chembl2026"]},
-        {"recepteur": "3", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Pas de nausées en début de traitement, et effet antiémétique utilisable en pratique.", "preuve": "prouve", "refs": ["deboer1996"]}
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "La 5-HT libérée, tous les autres récepteurs étant bloqués, agit de façon quasi sélective sur le 5-HT1A postsynaptique : c'est l'effet « 5-HT1A-like » décrit chez l'animal, bien que l'affinité directe pour le 1A soit faible.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "deboer1996",
+            "westenberg1999"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Pas d'inhibition du SERT, donc pas d'accumulation massive de 5-HT au raphé : le frein autorécepteur est contourné. C'est une explication avancée pour son délai d'action plus court.",
+          "preuve": "mecanistique",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage puissant : augmentation du sommeil lent profond, absence d'akathisie et d'anorgasmie.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996",
+            "chembl2026"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Deux conséquences opposées : levée du frein 5-HT2C sur les voies DA et NA préfrontales, utile sur l'humeur et l'anxiété, et stimulation de l'appétit, qui s'ajoute à l'effet H1.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996",
+            "chembl2026"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Pas de nausées en début de traitement, et effet antiémétique utilisable en pratique.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "alpha2 (auto et hétérorécepteurs)", "action": "antagoniste", "intensite": 3, "note": "Mécanisme primaire : lève le frein alpha2 sur les neurones NA du locus coeruleus et sur les terminaisons 5-HT, augmentant les deux transmissions sans inhiber le moindre transporteur.", "refs": ["deboer1996", "chembl2026"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation et prise de poids ; l'affinité H1 est le meilleur prédicteur connu de la prise de poids sous psychotropes.", "refs": ["kroeze2003", "kim2007"]}
+        {
+          "cible": "alpha2 (auto et hétérorécepteurs)",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Mécanisme primaire : lève le frein alpha2 sur les neurones NA du locus coeruleus et sur les terminaisons 5-HT, augmentant les deux transmissions sans inhiber le moindre transporteur.",
+          "refs": [
+            "deboer1996",
+            "chembl2026"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation et prise de poids ; l'affinité H1 est le meilleur prédicteur connu de la prise de poids sous psychotropes.",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A.", "preuve": "prouve", "refs": ["deboer1996"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Augmentation nette de l'appétit et du poids, par H1 et 5-HT2C : un effet recherché en cas d'anorexie ou de dénutrition.", "preuve": "prouve", "refs": ["kroeze2003", "kim2007"]},
-        {"domaine": "anxiete", "sens": "baisse", "texte": "Anxiolyse, attribuée au blocage 5-HT2 et 5-HT3.", "preuve": "prouve", "refs": ["deboer1996"]},
-        {"domaine": "digestif", "sens": "baisse", "texte": "Absence de nausées, et antiémétique par blocage 5-HT3.", "preuve": "prouve", "refs": ["deboer1996"]},
-        {"domaine": "sexualite", "sens": "hausse", "texte": "Pas de dysfonction sexuelle, le 5-HT2A étant bloqué : d'où son usage en relais ou en association après un ISRS.", "preuve": "prouve", "refs": ["westenberg1999"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Augmentation nette de l'appétit et du poids, par H1 et 5-HT2C : un effet recherché en cas d'anorexie ou de dénutrition.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse, attribuée au blocage 5-HT2 et 5-HT3.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Absence de nausées, et antiémétique par blocage 5-HT3.",
+          "preuve": "prouve",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "hausse",
+          "texte": "Pas de dysfonction sexuelle, le 5-HT2A étant bloqué : d'où son usage en relais ou en association après un ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "westenberg1999"
+          ]
+        }
       ],
       "a_retenir": "Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance."
     },
-
     {
       "id": "mianserine",
       "nom": "Miansérine",
       "classe": "Antidépresseur tétracyclique",
       "resume": "Prédécesseur de la mirtazapine : même antagonisme alpha2, 5-HT2A, 5-HT2C et H1, mais sans blocage 5-HT3 significatif.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Sommeil lent profond augmenté.", "preuve": "quasi_prouve", "refs": ["owens1997"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Contribue à l'appétit et à la levée du frein DA et NA préfrontal.", "preuve": "quasi_prouve", "refs": ["owens1997"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Sommeil lent profond augmenté.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Contribue à l'appétit et à la levée du frein DA et NA préfrontal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "alpha2", "action": "antagoniste", "intensite": 3, "note": "Mécanisme primaire.", "refs": ["deboer1996"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation marquée.", "refs": ["kroeze2003"]},
-        {"cible": "Hématologique", "action": "surveillance", "intensite": 0, "note": "Risque d'agranulocytose, à la différence de la mirtazapine : surveillance hématologique.", "refs": ["owens1997"]}
+        {
+          "cible": "alpha2",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Mécanisme primaire.",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation marquée.",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "Hématologique",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Risque d'agranulocytose, à la différence de la mirtazapine : surveillance hématologique.",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Sédation et amélioration du sommeil.", "preuve": "prouve", "refs": ["owens1997"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation et amélioration du sommeil.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        }
       ],
       "a_retenir": "La mirtazapine sans le 5-HT3 : nausées non prévenues, et surveillance hématologique."
     },
-
     {
       "id": "vortioxetine",
       "nom": "Vortioxétine",
@@ -222,28 +750,160 @@
       "resume": "Le seul antidépresseur conçu pour agir simultanément sur le SERT et sur cinq récepteurs 5-HT : agoniste 1A, agoniste partiel 1B, antagoniste 1D, 3 et 7.",
       "dose_dependance": "Au palier bas, seuls le SERT et le 5-HT3 sont occupés de façon notable ; au palier haut, l'ensemble des cibles l'est à un niveau fonctionnellement pertinent. C'est le seul antidépresseur dont le profil réceptoriel change vraiment avec la dose.",
       "recepteurs": [
-        {"recepteur": "1a-post", "action": "agoniste", "intensite": 3, "sens_fonctionnel": "stimulation", "note": "Agonisme direct, qui s'ajoute à la hausse de 5-HT : stimulation corticolimbique plus franche qu'avec un ISRS seul.", "preuve": "quasi_prouve", "refs": ["sanchez2015", "chembl2026"]},
-        {"recepteur": "1a-auto", "action": "agoniste", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "L'autorécepteur est occupé lui aussi. L'occupation directe et continue est censée accélérer sa désensibilisation, et donc la levée du rétrocontrôle, mais l'avantage clinique en termes de délai n'est pas démontré.", "preuve": "mecanistique", "refs": ["sanchez2015", "celada2013"]},
-        {"recepteur": "1b", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Agoniste partiel : quand la 5-HT est élevée, il se comporte en antagoniste fonctionnel de l'autorécepteur terminal et lève le second frein sur la libération.", "preuve": "mecanistique", "refs": ["sanchez2015", "david2016"]},
-        {"recepteur": "3", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Cible probablement centrale du profil : le blocage lève l'excitation 5-HT3 des interneurones GABA, ce qui désinhibe les neurones pyramidaux et augmente l'effet du blocage du SERT sur la 5-HT extracellulaire. Attention : malgré ce blocage, les nausées restent l'effet indésirable le plus fréquent, et elles sont dose-dépendantes.", "preuve": "prouve", "refs": ["sanchez2015", "chembl2026"]},
-        {"recepteur": "7", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Antagonisme 5-HT7, associé chez l'animal à un effet antidépresseur propre et à une normalisation de l'architecture du sommeil.", "preuve": "mecanistique", "refs": ["sanchez2015", "abbas2009", "wesolowska2006"]},
-        {"recepteur": "2a", "action": "indirect", "intensite": 1, "sens_fonctionnel": "stimulation", "note": "Stimulation indirecte seulement, et modeste : peu de dysfonction sexuelle et peu de troubles du sommeil comparés aux ISRS.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"recepteur": "2c", "action": "indirect", "intensite": 1, "sens_fonctionnel": "stimulation", "note": "Stimulation indirecte modeste.", "preuve": "mecanistique", "refs": ["sanchez2015"]}
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "stimulation",
+          "note": "Agonisme direct, qui s'ajoute à la hausse de 5-HT : stimulation corticolimbique plus franche qu'avec un ISRS seul.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "sanchez2015",
+            "chembl2026"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "agoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "L'autorécepteur est occupé lui aussi. L'occupation directe et continue est censée accélérer sa désensibilisation, et donc la levée du rétrocontrôle, mais l'avantage clinique en termes de délai n'est pas démontré.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015",
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1b",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Agoniste partiel : quand la 5-HT est élevée, il se comporte en antagoniste fonctionnel de l'autorécepteur terminal et lève le second frein sur la libération.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015",
+            "david2016"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Cible probablement centrale du profil : le blocage lève l'excitation 5-HT3 des interneurones GABA, ce qui désinhibe les neurones pyramidaux et augmente l'effet du blocage du SERT sur la 5-HT extracellulaire. Attention : malgré ce blocage, les nausées restent l'effet indésirable le plus fréquent, et elles sont dose-dépendantes.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015",
+            "chembl2026"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme 5-HT7, associé chez l'animal à un effet antidépresseur propre et à une normalisation de l'architecture du sommeil.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015",
+            "abbas2009",
+            "wesolowska2006"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Stimulation indirecte seulement, et modeste : peu de dysfonction sexuelle et peu de troubles du sommeil comparés aux ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Stimulation indirecte modeste.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Occupation forte sur toute la plage de doses cliniques.", "refs": ["sanchez2015", "chembl2026"]},
-        {"cible": "5-HT1D", "action": "antagoniste", "intensite": 2, "note": "Hors du périmètre du modèle : autre autorécepteur terminal, même logique de levée de frein.", "refs": ["sanchez2015"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Occupation forte sur toute la plage de doses cliniques.",
+          "refs": [
+            "sanchez2015",
+            "chembl2026"
+          ]
+        },
+        {
+          "cible": "5-HT1D",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hors du périmètre du modèle : autre autorécepteur terminal, même logique de levée de frein.",
+          "refs": [
+            "sanchez2015"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "cognition", "sens": "hausse", "texte": "Amélioration de mesures cognitives supérieure au placebo dans deux études contrôlées, en critère prédéfini — le seul antidépresseur à disposer de cette démonstration.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Effet antidépresseur démontré contre placebo dans huit études sur onze.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"domaine": "digestif", "sens": "hausse", "texte": "Nausées, effet indésirable le plus fréquent, dose-dépendant, malgré l'antagonisme 5-HT3.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Faible incidence de dysfonction sexuelle, rapportée à la modulation réceptorielle.", "preuve": "prouve", "refs": ["sanchez2015"]},
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Peu de perturbation du sommeil, contrairement aux ISRS.", "preuve": "prouve", "refs": ["sanchez2015"]}
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Amélioration de mesures cognitives supérieure au placebo dans deux études contrôlées, en critère prédéfini — le seul antidépresseur à disposer de cette démonstration.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur démontré contre placebo dans huit études sur onze.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "hausse",
+          "texte": "Nausées, effet indésirable le plus fréquent, dose-dépendant, malgré l'antagonisme 5-HT3.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Faible incidence de dysfonction sexuelle, rapportée à la modulation réceptorielle.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Peu de perturbation du sommeil, contrairement aux ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "sanchez2015"
+          ]
+        }
       ],
       "a_retenir": "Un ISRS auquel on a ajouté un agonisme 1A, une levée du frein 1B et un blocage 3 et 7 : le profil le plus « raisonné » de la classe, avec la cognition comme différence démontrée."
     },
-
     {
       "id": "trazodone",
       "nom": "Trazodone",
@@ -251,83 +911,326 @@
       "resume": "Le cas d'école de la pharmacologie dépendante de la dose : hypnotique à faible dose par blocage 5-HT2A, H1 et alpha1, antidépresseur seulement quand la dose devient suffisante pour inhiber le SERT.",
       "dose_dependance": "À faible dose, seuls le 5-HT2A, le H1 et l'alpha1 sont occupés : c'est un hypnotique. L'inhibition du SERT, et donc l'effet antidépresseur, ne s'obtient qu'aux doses nettement plus élevées. Prescrire la dose hypnotique en attendant un effet antidépresseur est l'erreur la plus courante.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Occupé dès les doses les plus basses : augmentation du sommeil lent profond sans effet myorelaxant ni dépendance, et absence de dysfonction sexuelle.", "preuve": "prouve", "refs": ["stahl2009", "cuomo2019"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Blocage 5-HT2C, mais à nuancer : le métabolite mCPP est lui-même un agoniste 5-HT2C, ce qui peut produire anxiété ou céphalées, surtout si le métabolisme est ralenti.", "preuve": "quasi_prouve", "refs": ["stahl2009"]},
-        {"recepteur": "1a-auto", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Seulement aux doses antidépressives, quand le SERT est réellement inhibé.", "preuve": "quasi_prouve", "refs": ["stahl2009"]},
-        {"recepteur": "1a-post", "action": "indirect", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Idem : versant thérapeutique aux doses hautes.", "preuve": "quasi_prouve", "refs": ["stahl2009"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Occupé dès les doses les plus basses : augmentation du sommeil lent profond sans effet myorelaxant ni dépendance, et absence de dysfonction sexuelle.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2009",
+            "cuomo2019"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage 5-HT2C, mais à nuancer : le métabolite mCPP est lui-même un agoniste 5-HT2C, ce qui peut produire anxiété ou céphalées, surtout si le métabolisme est ralenti.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "stahl2009"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Seulement aux doses antidépressives, quand le SERT est réellement inhibé.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "stahl2009"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Idem : versant thérapeutique aux doses hautes.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "stahl2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 2, "note": "Affinité modérée : il faut une dose élevée pour une occupation utile.", "refs": ["stahl2009", "owens1997"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation, occupé dès les faibles doses.", "refs": ["kroeze2003"]},
-        {"cible": "alpha1", "action": "antagoniste", "intensite": 3, "note": "Hypotension orthostatique et chutes chez le sujet âgé ; priapisme, rare mais caractéristique.", "refs": ["cuomo2019"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Affinité modérée : il faut une dose élevée pour une occupation utile.",
+          "refs": [
+            "stahl2009",
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation, occupé dès les faibles doses.",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Hypotension orthostatique et chutes chez le sujet âgé ; priapisme, rare mais caractéristique.",
+          "refs": [
+            "cuomo2019"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Amélioration de l'insomnie, en particulier associée à la dépression, sans tolérance ni dépendance.", "preuve": "prouve", "refs": ["cuomo2019"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Efficacité antidépresseur comparable aux tricycliques et aux antidépresseurs de seconde génération, aux doses adéquates.", "preuve": "prouve", "refs": ["cuomo2019"]},
-        {"domaine": "sexualite", "sens": "hausse", "texte": "Pas de dysfonction sexuelle ; risque distinct et rare de priapisme, d'origine alpha1.", "preuve": "prouve", "refs": ["cuomo2019"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Globalement neutre sur le poids, malgré le blocage H1.", "preuve": "prouve", "refs": ["cuomo2019"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Amélioration de l'insomnie, en particulier associée à la dépression, sans tolérance ni dépendance.",
+          "preuve": "prouve",
+          "refs": [
+            "cuomo2019"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépresseur comparable aux tricycliques et aux antidépresseurs de seconde génération, aux doses adéquates.",
+          "preuve": "prouve",
+          "refs": [
+            "cuomo2019"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "hausse",
+          "texte": "Pas de dysfonction sexuelle ; risque distinct et rare de priapisme, d'origine alpha1.",
+          "preuve": "prouve",
+          "refs": [
+            "cuomo2019"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Globalement neutre sur le poids, malgré le blocage H1.",
+          "preuve": "prouve",
+          "refs": [
+            "cuomo2019"
+          ]
+        }
       ],
       "a_retenir": "Une molécule, deux médicaments : hypnotique à faible dose, antidépresseur à dose haute."
     },
-
     {
       "id": "agomelatine",
       "nom": "Agomélatine",
       "classe": "Agoniste mélatoninergique et antagoniste 5-HT2C",
       "resume": "Pas d'action sur le SERT du tout : l'effet antidépresseur est attribué à la synergie entre l'agonisme MT1 et MT2 et le blocage 5-HT2C.",
       "recepteurs": [
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Seule action 5-HT du profil : lève le frein 5-HT2C sur les voies DA et NA du cortex frontal. Chez l'animal, ni le blocage 5-HT2C seul ni la mélatonine seule ne reproduisent les effets cellulaires de l'agomélatine — la synergie des deux est nécessaire.", "preuve": "quasi_prouve", "refs": ["racagni2011", "dubovsky2009"]}
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Seule action 5-HT du profil : lève le frein 5-HT2C sur les voies DA et NA du cortex frontal. Chez l'animal, ni le blocage 5-HT2C seul ni la mélatonine seule ne reproduisent les effets cellulaires de l'agomélatine — la synergie des deux est nécessaire.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "racagni2011",
+            "dubovsky2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "MT1 et MT2", "action": "agoniste", "intensite": 3, "note": "Resynchronisation des rythmes circadiens, amélioration du sommeil sans sédation diurne.", "refs": ["racagni2011", "dubovsky2009"]},
-        {"cible": "Hépatique", "action": "surveillance", "intensite": 0, "note": "Hors pharmacologie réceptorielle : surveillance des transaminases imposée par le RCP.", "refs": ["dubovsky2009"]}
+        {
+          "cible": "MT1 et MT2",
+          "action": "agoniste",
+          "intensite": 3,
+          "note": "Resynchronisation des rythmes circadiens, amélioration du sommeil sans sédation diurne.",
+          "refs": [
+            "racagni2011",
+            "dubovsky2009"
+          ]
+        },
+        {
+          "cible": "Hépatique",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Hors pharmacologie réceptorielle : surveillance des transaminases imposée par le RCP.",
+          "refs": [
+            "dubovsky2009"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Sommeil amélioré sans somnolence diurne.", "preuve": "prouve", "refs": ["dubovsky2009"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Effet antidépresseur établi contre placebo dans trois essais.", "preuve": "prouve", "refs": ["dubovsky2009"]},
-        {"domaine": "sexualite", "sens": "hausse", "texte": "Pas de dysfonction sexuelle : aucun récepteur 5-HT2A n'est stimulé puisque la 5-HT synaptique n'augmente pas.", "preuve": "prouve", "refs": ["dubovsky2009"]},
-        {"domaine": "appetit", "sens": "neutre", "texte": "Pas de prise de poids, et pas de syndrome d'arrêt.", "preuve": "prouve", "refs": ["dubovsky2009"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sommeil amélioré sans somnolence diurne.",
+          "preuve": "prouve",
+          "refs": [
+            "dubovsky2009"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur établi contre placebo dans trois essais.",
+          "preuve": "prouve",
+          "refs": [
+            "dubovsky2009"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "hausse",
+          "texte": "Pas de dysfonction sexuelle : aucun récepteur 5-HT2A n'est stimulé puisque la 5-HT synaptique n'augmente pas.",
+          "preuve": "prouve",
+          "refs": [
+            "dubovsky2009"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "neutre",
+          "texte": "Pas de prise de poids, et pas de syndrome d'arrêt.",
+          "preuve": "prouve",
+          "refs": [
+            "dubovsky2009"
+          ]
+        }
       ],
       "a_retenir": "Un antidépresseur qui ne touche pas au SERT : la preuve qu'on peut traiter la dépression en agissant sur les récepteurs et les rythmes, sans augmenter la 5-HT partout."
     },
-
     {
       "id": "vilazodone",
       "nom": "Vilazodone",
       "classe": "ISRS et agoniste partiel 5-HT1A",
       "resume": "Inhibition du SERT plus agonisme partiel 5-HT1A dans la même molécule, pour limiter le rétrocontrôle autorécepteur dès le début du traitement.",
       "recepteurs": [
-        {"recepteur": "1a-auto", "action": "agoniste_partiel", "intensite": 3, "sens_fonctionnel": "modulation", "note": "Logique de conception : occuper l'autorécepteur avec un agoniste partiel limite l'inhibition induite par la 5-HT accumulée, comme le fait l'adjonction de pindolol.", "preuve": "mecanistique", "refs": ["guay2012", "celada2013"]},
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Versant thérapeutique attendu.", "preuve": "mecanistique", "refs": ["celada2013"]}
+        {
+          "recepteur": "1a-auto",
+          "action": "agoniste_partiel",
+          "intensite": 3,
+          "sens_fonctionnel": "modulation",
+          "note": "Logique de conception : occuper l'autorécepteur avec un agoniste partiel limite l'inhibition induite par la 5-HT accumulée, comme le fait l'adjonction de pindolol.",
+          "preuve": "mecanistique",
+          "refs": [
+            "guay2012",
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Versant thérapeutique attendu.",
+          "preuve": "mecanistique",
+          "refs": [
+            "celada2013"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "SERT", "action": "inhibiteur", "intensite": 3, "note": "Profil ISRS.", "refs": ["guay2012"]}
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Profil ISRS.",
+          "refs": [
+            "guay2012"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Supériorité sur le placebo démontrée seulement au palier haut, après deux études de phase II négatives.", "preuve": "prouve", "refs": ["guay2012"]},
-        {"domaine": "digestif", "sens": "hausse", "texte": "Effets digestifs limitants, fenêtre thérapeutique étroite ; prise alimentaire indispensable à la biodisponibilité.", "preuve": "prouve", "refs": ["guay2012"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Supériorité sur le placebo démontrée seulement au palier haut, après deux études de phase II négatives.",
+          "preuve": "prouve",
+          "refs": [
+            "guay2012"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "hausse",
+          "texte": "Effets digestifs limitants, fenêtre thérapeutique étroite ; prise alimentaire indispensable à la biodisponibilité.",
+          "preuve": "prouve",
+          "refs": [
+            "guay2012"
+          ]
+        }
       ],
       "a_retenir": "Belle idée mécanistique, bénéfice clinique sur les autres antidépresseurs non démontré à ce jour."
     },
-
     {
       "id": "buspirone",
       "nom": "Buspirone",
       "classe": "Anxiolytique agoniste partiel 5-HT1A",
       "resume": "Le seul anxiolytique purement sérotoninergique de pratique courante, et le meilleur outil pédagogique pour séparer autorécepteur et récepteur postsynaptique.",
       "recepteurs": [
-        {"recepteur": "1a-auto", "action": "agoniste", "intensite": 3, "sens_fonctionnel": "stimulation", "note": "Se comporte fonctionnellement comme un agoniste plein sur l'autorécepteur, dont la réserve de récepteurs est grande : en aigu, la décharge des neurones 5-HT baisse. C'est précisément ce qui retarde son effet.", "preuve": "quasi_prouve", "refs": ["celada2013"]},
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Agoniste seulement partiel en postsynaptique : l'effet anxiolytique n'apparaît qu'après désensibilisation de l'autorécepteur, d'où un délai de l'ordre de deux semaines.", "preuve": "prouve", "refs": ["celada2013"]}
+        {
+          "recepteur": "1a-auto",
+          "action": "agoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "stimulation",
+          "note": "Se comporte fonctionnellement comme un agoniste plein sur l'autorécepteur, dont la réserve de récepteurs est grande : en aigu, la décharge des neurones 5-HT baisse. C'est précisément ce qui retarde son effet.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Agoniste seulement partiel en postsynaptique : l'effet anxiolytique n'apparaît qu'après désensibilisation de l'autorécepteur, d'où un délai de l'ordre de deux semaines.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        }
       ],
       "hors_modele": [],
       "effets_cliniques": [
-        {"domaine": "anxiete", "sens": "baisse", "texte": "Anxiolyse sans sédation, sans myorelaxation et sans dépendance, mais retardée : inutilisable en « si besoin ».", "preuve": "prouve", "refs": ["celada2013"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Utilisé en potentialisation d'un antidépresseur dans la dépression résistante.", "preuve": "prouve", "refs": ["celada2013"]},
-        {"domaine": "digestif", "sens": "hausse", "texte": "Effets digestifs liés à l'agonisme 5-HT1A périphérique, qui ont limité le développement de cette classe.", "preuve": "prouve", "refs": ["celada2013"]}
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse sans sédation, sans myorelaxation et sans dépendance, mais retardée : inutilisable en « si besoin ».",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Utilisé en potentialisation d'un antidépresseur dans la dépression résistante.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "hausse",
+          "texte": "Effets digestifs liés à l'agonisme 5-HT1A périphérique, qui ont limité le développement de cette classe.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013"
+          ]
+        }
       ],
       "a_retenir": "Agoniste plein sur l'autorécepteur, partiel en postsynaptique : la même molécule inhibe puis stimule le système, et c'est tout le sens du délai d'action."
     },
-
     {
       "id": "quetiapine",
       "nom": "Quétiapine et norquétiapine",
@@ -335,192 +1238,901 @@
       "resume": "Trois médicaments en un, selon la dose : hypnotique, antidépresseur puis antipsychotique. Le métabolite norquétiapine porte une part essentielle de l'effet thymique.",
       "dose_dependance": "Au palier bas, l'antagonisme H1 domine : c'est un hypnotique. Au palier intermédiaire, l'inhibition du NET par la norquétiapine, l'agonisme 5-HT1A et l'antagonisme 5-HT2C et 5-HT7 donnent l'effet antidépresseur. Il faut le palier haut pour une occupation D2 antipsychotique.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Antagonisme marqué, bien supérieur au D2 : très peu d'effets extrapyramidaux, sommeil lent profond augmenté.", "preuve": "prouve", "refs": ["cross2016"]},
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "La quétiapine et la norquétiapine sont toutes deux agonistes au 5-HT1A ; chez le rat, l'effet anxiolytique de la norquétiapine est aboli par un antagoniste 5-HT1A sélectif, ce qui désigne ce récepteur comme un médiateur de l'effet anxiolytique.", "preuve": "quasi_prouve", "refs": ["cross2016", "prieto2010"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Porté par la norquétiapine : levée du frein DA et NA préfrontal, et contribution à la prise de poids.", "preuve": "quasi_prouve", "refs": ["prieto2010", "kroeze2003"]},
-        {"recepteur": "7", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Antagonisme 5-HT7, cohérent avec l'efficacité dans la dépression bipolaire.", "preuve": "mecanistique", "refs": ["abbas2009"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme marqué, bien supérieur au D2 : très peu d'effets extrapyramidaux, sommeil lent profond augmenté.",
+          "preuve": "prouve",
+          "refs": [
+            "cross2016"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "La quétiapine et la norquétiapine sont toutes deux agonistes au 5-HT1A ; chez le rat, l'effet anxiolytique de la norquétiapine est aboli par un antagoniste 5-HT1A sélectif, ce qui désigne ce récepteur comme un médiateur de l'effet anxiolytique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "cross2016",
+            "prieto2010"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Porté par la norquétiapine : levée du frein DA et NA préfrontal, et contribution à la prise de poids.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "prieto2010",
+            "kroeze2003"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme 5-HT7, cohérent avec l'efficacité dans la dépression bipolaire.",
+          "preuve": "mecanistique",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation, occupée dès le palier le plus bas ; principal moteur de la prise de poids.", "refs": ["kroeze2003", "kim2007"]},
-        {"cible": "NET", "action": "inhibiteur", "intensite": 3, "note": "Propriété de la norquétiapine seule, d'une puissance équivalente à celle des antidépresseurs établis, avec une occupation NET significative aux doses comportementalement actives. La quétiapine mère est inactive sur le NET.", "refs": ["cross2016"]},
-        {"cible": "D2", "action": "antagoniste", "intensite": 2, "note": "Affinité D2 faible, avec dissociation rapide : occupation antipsychotique seulement au palier haut.", "refs": ["bymaster1996", "schotte1996"]},
-        {"cible": "alpha1", "action": "antagoniste", "intensite": 2, "note": "Hypotension orthostatique, titration nécessaire.", "refs": ["schotte1996"]}
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation, occupée dès le palier le plus bas ; principal moteur de la prise de poids.",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Propriété de la norquétiapine seule, d'une puissance équivalente à celle des antidépresseurs établis, avec une occupation NET significative aux doses comportementalement actives. La quétiapine mère est inactive sur le NET. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "cross2016",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Affinité D2 faible, avec dissociation rapide : occupation antipsychotique seulement au palier haut.",
+          "refs": [
+            "bymaster1996",
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique, titration nécessaire.",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Sédation marquée dès les faibles doses, par H1 et 5-HT2A.", "preuve": "prouve", "refs": ["kroeze2003"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Efficacité en monothérapie dans la dépression bipolaire et la dépression caractérisée, rapportée à l'inhibition du NET par la norquétiapine et à l'agonisme 5-HT1A.", "preuve": "prouve", "refs": ["cross2016", "prieto2010"]},
-        {"domaine": "anxiete", "sens": "baisse", "texte": "Effet anxiolytique, 5-HT1A-dépendant chez l'animal ; efficacité établie dans le trouble anxieux généralisé.", "preuve": "prouve", "refs": ["cross2016"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Prise de poids et risque métabolique, principalement H1, avec contribution 5-HT2C.", "preuve": "prouve", "refs": ["kroeze2003", "kim2007"]},
-        {"domaine": "moteur", "sens": "neutre", "texte": "Très peu d'effets extrapyramidaux : rapport 5-HT2A sur D2 élevé et dissociation rapide du D2.", "preuve": "prouve", "refs": ["schotte1996"]}
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation marquée dès les faibles doses, par H1 et 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité en monothérapie dans la dépression bipolaire et la dépression caractérisée, rapportée à l'inhibition du NET par la norquétiapine et à l'agonisme 5-HT1A.",
+          "preuve": "prouve",
+          "refs": [
+            "cross2016",
+            "prieto2010"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique, 5-HT1A-dépendant chez l'animal ; efficacité établie dans le trouble anxieux généralisé.",
+          "preuve": "prouve",
+          "refs": [
+            "cross2016"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids et risque métabolique, principalement H1, avec contribution 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "neutre",
+          "texte": "Très peu d'effets extrapyramidaux : rapport 5-HT2A sur D2 élevé et dissociation rapide du D2.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "a_retenir": "Demander à la quétiapine un effet antipsychotique au palier hypnotique, ou l'inverse, c'est se tromper de médicament."
     },
-
     {
       "id": "aripiprazole",
       "nom": "Aripiprazole",
       "classe": "Antipsychotique agoniste partiel dopaminergique",
       "resume": "Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et antagoniste 5-HT2A : stabilise la dopamine au lieu de la bloquer.",
       "recepteurs": [
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Contribue à l'effet antidépresseur en adjonction et à l'action sur les symptômes négatifs ; sans doute un facteur du faible taux d'effets extrapyramidaux.", "preuve": "quasi_prouve", "refs": ["urban2007", "maeda2014"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Blocage qui désinhibe les voies DA nigrostriées, limitant les effets extrapyramidaux.", "preuve": "quasi_prouve", "refs": ["urban2007"]},
-        {"recepteur": "2c", "action": "agoniste_partiel", "intensite": 1, "sens_fonctionnel": "modulation", "note": "Action faible, cohérente avec sa quasi-neutralité pondérale.", "preuve": "mecanistique", "refs": ["kroeze2003"]},
-        {"recepteur": "7", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Antagonisme modeste.", "preuve": "mecanistique", "refs": ["abbas2009"]}
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Contribue à l'effet antidépresseur en adjonction et à l'action sur les symptômes négatifs ; sans doute un facteur du faible taux d'effets extrapyramidaux.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "urban2007",
+            "maeda2014"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage qui désinhibe les voies DA nigrostriées, limitant les effets extrapyramidaux.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "urban2007"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "agoniste_partiel",
+          "intensite": 1,
+          "sens_fonctionnel": "modulation",
+          "note": "Action faible, cohérente avec sa quasi-neutralité pondérale.",
+          "preuve": "mecanistique",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme modeste.",
+          "preuve": "mecanistique",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2 et D3", "action": "agoniste_partiel", "intensite": 3, "note": "Pas un simple agoniste partiel : ligand fonctionnellement sélectif, qui active différemment les voies de signalisation du D2 (AMPc, MAPK, acide arachidonique) et n'internalise pas le récepteur. D'où un comportement variable selon la région et le système étudiés.", "refs": ["urban2007"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 1, "note": "Faible : peu de sédation et peu de prise de poids.", "refs": ["kroeze2003"]}
+        {
+          "cible": "D2 et D3",
+          "action": "agoniste_partiel",
+          "intensite": 3,
+          "note": "Pas un simple agoniste partiel : ligand fonctionnellement sélectif, qui active différemment les voies de signalisation du D2 (AMPc, MAPK, acide arachidonique) et n'internalise pas le récepteur. D'où un comportement variable selon la région et le système étudiés.",
+          "refs": [
+            "urban2007"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Faible : peu de sédation et peu de prise de poids.",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "perception", "sens": "baisse", "texte": "Effet antipsychotique sans blocage D2 complet.", "preuve": "prouve", "refs": ["urban2007"]},
-        {"domaine": "moteur", "sens": "hausse", "texte": "Akathisie, effet indésirable caractéristique de l'agonisme partiel D2, à distinguer d'un syndrome extrapyramidal classique.", "preuve": "prouve", "refs": ["urban2007"]},
-        {"domaine": "appetit", "sens": "neutre", "texte": "Profil métabolique favorable : faible affinité H1 et action 5-HT2C limitée.", "preuve": "prouve", "refs": ["kroeze2003"]},
-        {"domaine": "humeur", "sens": "hausse", "texte": "Efficacité démontrée en adjonction dans la dépression.", "preuve": "prouve", "refs": ["maeda2014"]}
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Effet antipsychotique sans blocage D2 complet.",
+          "preuve": "prouve",
+          "refs": [
+            "urban2007"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Akathisie, effet indésirable caractéristique de l'agonisme partiel D2, à distinguer d'un syndrome extrapyramidal classique.",
+          "preuve": "prouve",
+          "refs": [
+            "urban2007"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "neutre",
+          "texte": "Profil métabolique favorable : faible affinité H1 et action 5-HT2C limitée.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité démontrée en adjonction dans la dépression.",
+          "preuve": "prouve",
+          "refs": [
+            "maeda2014"
+          ]
+        }
       ],
       "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque."
     },
-
     {
       "id": "brexpiprazole",
       "nom": "Brexpiprazole",
       "classe": "Modulateur de l'activité sérotonine-dopamine",
       "resume": "Rééquilibrage de l'aripiprazole vers la sérotonine : agonisme partiel 5-HT1A plus marqué et antagonisme 5-HT2A puissant, pour une activité intrinsèque D2 plus faible.",
       "recepteurs": [
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 3, "sens_fonctionnel": "modulation", "note": "Composante majeure du profil. Chez le rat, la correction par le brexpiprazole du déficit cognitif induit par la phencyclidine est annulée par un antagoniste 5-HT1A sélectif, ce qui en fait un médiateur direct de l'effet procognitif.", "preuve": "mecanistique", "refs": ["maeda2014"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Antagonisme puissant, qui concourt à l'effet procognitif et au faible risque extrapyramidal.", "preuve": "quasi_prouve", "refs": ["maeda2014"]}
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 3,
+          "sens_fonctionnel": "modulation",
+          "note": "Composante majeure du profil. Chez le rat, la correction par le brexpiprazole du déficit cognitif induit par la phencyclidine est annulée par un antagoniste 5-HT1A sélectif, ce qui en fait un médiateur direct de l'effet procognitif.",
+          "preuve": "mecanistique",
+          "refs": [
+            "maeda2014"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme puissant, qui concourt à l'effet procognitif et au faible risque extrapyramidal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "maeda2014"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2 et D3", "action": "agoniste_partiel", "intensite": 3, "note": "Activité intrinsèque plus faible que l'aripiprazole : moins d'akathisie.", "refs": ["maeda2014"]},
-        {"cible": "alpha1B et alpha2C", "action": "antagoniste", "intensite": 2, "note": "Antagonisme adrénergique puissant, qui participe au profil.", "refs": ["maeda2014"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 2, "note": "Plus sédatif et plus pourvoyeur de poids que l'aripiprazole.", "refs": ["kroeze2003"]}
+        {
+          "cible": "D2 et D3",
+          "action": "agoniste_partiel",
+          "intensite": 3,
+          "note": "Activité intrinsèque plus faible que l'aripiprazole : moins d'akathisie.",
+          "refs": [
+            "maeda2014"
+          ]
+        },
+        {
+          "cible": "alpha1B et alpha2C",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Antagonisme adrénergique puissant, qui participe au profil.",
+          "refs": [
+            "maeda2014"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Plus sédatif et plus pourvoyeur de poids que l'aripiprazole.",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "cognition", "sens": "hausse", "texte": "Effets procognitifs dans des modèles animaux pertinents, supérieurs à ceux de l'aripiprazole ; la transposition clinique reste à établir.", "preuve": "mecanistique", "refs": ["maeda2014"]},
-        {"domaine": "moteur", "sens": "neutre", "texte": "Catalepsie seulement bien au-delà des occupations D2 cliniquement pertinentes : faible risque extrapyramidal.", "preuve": "quasi_prouve", "refs": ["maeda2014"]},
-        {"domaine": "perception", "sens": "baisse", "texte": "Effet antipsychotique établi.", "preuve": "prouve", "refs": ["maeda2014"]}
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Effets procognitifs dans des modèles animaux pertinents, supérieurs à ceux de l'aripiprazole ; la transposition clinique reste à établir.",
+          "preuve": "mecanistique",
+          "refs": [
+            "maeda2014"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "neutre",
+          "texte": "Catalepsie seulement bien au-delà des occupations D2 cliniquement pertinentes : faible risque extrapyramidal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "maeda2014"
+          ]
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Effet antipsychotique établi.",
+          "preuve": "prouve",
+          "refs": [
+            "maeda2014"
+          ]
+        }
       ],
       "a_retenir": "Un aripiprazole « adouci » sur la dopamine et renforcé sur la sérotonine : moins d'akathisie, plus de sédation et de poids."
     },
-
     {
       "id": "cariprazine",
       "nom": "Cariprazine",
       "classe": "Agoniste partiel D3 préférentiel",
       "resume": "Seule molécule de la classe à privilégier le récepteur D3 sur le D2, avec un agonisme partiel 5-HT1A : d'où l'intérêt sur les symptômes négatifs et l'anhédonie.",
       "recepteurs": [
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Composante sérotoninergique du profil.", "preuve": "mecanistique", "refs": ["duric2017"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Antagonisme faible par rapport aux autres antipsychotiques de seconde génération.", "preuve": "mecanistique", "refs": ["duric2017"]}
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Composante sérotoninergique du profil.",
+          "preuve": "mecanistique",
+          "refs": [
+            "duric2017"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme faible par rapport aux autres antipsychotiques de seconde génération.",
+          "preuve": "mecanistique",
+          "refs": [
+            "duric2017"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D3 puis D2", "action": "agoniste_partiel", "intensite": 3, "note": "Mécanisme principal. Chez la souris invalidée pour le D3, l'effet antianhédonique de la cariprazine disparaît, alors qu'il persiste chez l'animal sauvage : la voie D3 est nécessaire.", "refs": ["duric2017"]},
-        {"cible": "5-HT2B", "action": "antagoniste", "intensite": 2, "note": "Hors du périmètre du modèle, mais pertinent pour la sécurité valvulaire.", "refs": ["duric2017"]}
+        {
+          "cible": "D3 puis D2",
+          "action": "agoniste_partiel",
+          "intensite": 3,
+          "note": "Mécanisme principal. Chez la souris invalidée pour le D3, l'effet antianhédonique de la cariprazine disparaît, alors qu'il persiste chez l'animal sauvage : la voie D3 est nécessaire.",
+          "refs": [
+            "duric2017"
+          ]
+        },
+        {
+          "cible": "5-HT2B",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hors du périmètre du modèle, mais pertinent pour la sécurité valvulaire.",
+          "refs": [
+            "duric2017"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Effet antianhédonique et anxiolytique dans le stress chronique chez l'animal, D3-dépendant ; efficacité clinique établie dans la schizophrénie, la manie et la dépression bipolaire.", "preuve": "quasi_prouve", "refs": ["duric2017"]},
-        {"domaine": "moteur", "sens": "hausse", "texte": "Akathisie, comme avec les autres agonistes partiels D2.", "preuve": "prouve", "refs": ["duric2017"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antianhédonique et anxiolytique dans le stress chronique chez l'animal, D3-dépendant ; efficacité clinique établie dans la schizophrénie, la manie et la dépression bipolaire.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "duric2017"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Akathisie, comme avec les autres agonistes partiels D2.",
+          "preuve": "prouve",
+          "refs": [
+            "duric2017"
+          ]
+        }
       ],
       "a_retenir": "La seule molécule où l'argument n'est pas 5-HT mais D3 : symptômes négatifs et anhédonie."
     },
-
     {
       "id": "lurasidone",
       "nom": "Lurasidone",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Le profil 5-HT7 le plus net de la classe : antagoniste D2, 5-HT2A et 5-HT7 puissant, agoniste partiel 5-HT1A, avec une affinité H1 et muscarinique négligeable.",
       "recepteurs": [
-        {"recepteur": "7", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Antagonisme 5-HT7 puissant, démontré dans les tests fonctionnels in vitro : c'est l'explication avancée de son efficacité dans la dépression bipolaire et de ses effets de type antidépresseur et anxiolytique chez l'animal.", "preuve": "quasi_prouve", "refs": ["ishibashi2010", "abbas2009"]},
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Forte affinité, d'où le faible risque extrapyramidal.", "preuve": "prouve", "refs": ["ishibashi2010"]},
-        {"recepteur": "1a-post", "action": "agoniste_partiel", "intensite": 2, "sens_fonctionnel": "modulation", "note": "Agoniste partiel démontré en test fonctionnel : contribue aux effets sur l'humeur et la cognition.", "preuve": "quasi_prouve", "refs": ["ishibashi2010"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Affinité faible : c'est un des motifs de sa neutralité pondérale.", "preuve": "prouve", "refs": ["ishibashi2010"]}
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagonisme 5-HT7 puissant, démontré dans les tests fonctionnels in vitro : c'est l'explication avancée de son efficacité dans la dépression bipolaire et de ses effets de type antidépresseur et anxiolytique chez l'animal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "ishibashi2010",
+            "abbas2009"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Forte affinité, d'où le faible risque extrapyramidal.",
+          "preuve": "prouve",
+          "refs": [
+            "ishibashi2010"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste_partiel",
+          "intensite": 2,
+          "sens_fonctionnel": "modulation",
+          "note": "Agoniste partiel démontré en test fonctionnel : contribue aux effets sur l'humeur et la cognition.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "ishibashi2010"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité faible : c'est un des motifs de sa neutralité pondérale.",
+          "preuve": "prouve",
+          "refs": [
+            "ishibashi2010"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2", "action": "antagoniste", "intensite": 3, "note": "Antagoniste, non agoniste partiel.", "refs": ["ishibashi2010"]},
-        {"cible": "H1 et muscariniques", "action": "aucune", "intensite": 0, "note": "Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable.", "refs": ["ishibashi2010", "kroeze2003"]},
-        {"cible": "alpha2C", "action": "antagoniste", "intensite": 2, "note": "Contribue à l'augmentation du renouvellement de la dopamine dans le cortex frontal, préférentiellement au striatum.", "refs": ["ishibashi2010"]}
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Antagoniste, non agoniste partiel.",
+          "refs": [
+            "ishibashi2010"
+          ]
+        },
+        {
+          "cible": "H1 et muscariniques",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable.",
+          "refs": [
+            "ishibashi2010",
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "alpha2C",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Contribue à l'augmentation du renouvellement de la dopamine dans le cortex frontal, préférentiellement au striatum.",
+          "refs": [
+            "ishibashi2010"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Efficacité dans la dépression bipolaire ; chez l'animal, amélioration dans les modèles d'anxiété et de dépression.", "preuve": "prouve", "refs": ["ishibashi2010"]},
-        {"domaine": "appetit", "sens": "neutre", "texte": "Profil métabolique favorable, cohérent avec l'absence d'affinité H1 et la faible affinité 5-HT2C.", "preuve": "prouve", "refs": ["ishibashi2010", "kroeze2003"]},
-        {"domaine": "sommeil", "sens": "neutre", "texte": "Peu de sédation ; akathisie en revanche fréquente.", "preuve": "prouve", "refs": ["ishibashi2010"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité dans la dépression bipolaire ; chez l'animal, amélioration dans les modèles d'anxiété et de dépression.",
+          "preuve": "prouve",
+          "refs": [
+            "ishibashi2010"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "neutre",
+          "texte": "Profil métabolique favorable, cohérent avec l'absence d'affinité H1 et la faible affinité 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "ishibashi2010",
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "neutre",
+          "texte": "Peu de sédation ; akathisie en revanche fréquente.",
+          "preuve": "prouve",
+          "refs": [
+            "ishibashi2010"
+          ]
+        }
       ],
       "a_retenir": "L'antipsychotique à choisir pour illustrer le 5-HT7 : effet thymique sans coût métabolique."
     },
-
     {
       "id": "olanzapine",
       "nom": "Olanzapine",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Profil très large, calqué sur celui de la clozapine : forte affinité pour D1, D2, D4, 5-HT2A, 5-HT2C, 5-HT3, alpha1, H1 et cinq sous-types muscariniques.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Forte affinité, supérieure au D2 : faible risque extrapyramidal, sommeil lent profond augmenté.", "preuve": "prouve", "refs": ["bymaster1996"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Forte affinité : facteur majeur de la prise de poids, avec le H1. L'allèle -759C du gène HTR2C, associé à une moindre expression du récepteur, est lié à la prise de poids sous antipsychotique.", "preuve": "prouve", "refs": ["bymaster1996", "buckland2005"]},
-        {"recepteur": "3", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Blocage 5-HT3, qui sous-tend son usage antiémétique hors psychiatrie.", "preuve": "prouve", "refs": ["bymaster1996"]},
-        {"recepteur": "1a-post", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Affinité relativement faible pour les récepteurs 5-HT1.", "preuve": "prouve", "refs": ["bymaster1996"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Forte affinité, supérieure au D2 : faible risque extrapyramidal, sommeil lent profond augmenté.",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Forte affinité : facteur majeur de la prise de poids, avec le H1. L'allèle -759C du gène HTR2C, associé à une moindre expression du récepteur, est lié à la prise de poids sous antipsychotique.",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996",
+            "buckland2005"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage 5-HT3, qui sous-tend son usage antiémétique hors psychiatrie.",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Affinité relativement faible pour les récepteurs 5-HT1.",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Déterminant principal de la prise de poids : l'affinité H1 classe correctement les antipsychotiques entre ceux qui font prendre du poids et les autres, et l'effet orexigène passe par l'activation de l'AMP-kinase hypothalamique, abolie chez la souris sans récepteur H1.", "refs": ["kroeze2003", "kim2007"]},
-        {"cible": "D2", "action": "antagoniste", "intensite": 2, "note": "Occupation suffisante pour l'effet antipsychotique, avec peu d'effets extrapyramidaux.", "refs": ["bymaster1996"]},
-        {"cible": "M1 à M5", "action": "antagoniste", "intensite": 3, "note": "Effets anticholinergiques, constipation, troubles cognitifs.", "refs": ["bymaster1996"]}
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Déterminant principal de la prise de poids : l'affinité H1 classe correctement les antipsychotiques entre ceux qui font prendre du poids et les autres, et l'effet orexigène passe par l'activation de l'AMP-kinase hypothalamique, abolie chez la souris sans récepteur H1.",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        },
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Occupation suffisante pour l'effet antipsychotique, avec peu d'effets extrapyramidaux.",
+          "refs": [
+            "bymaster1996"
+          ]
+        },
+        {
+          "cible": "M1 à M5",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Effets anticholinergiques, constipation, troubles cognitifs.",
+          "refs": [
+            "bymaster1996"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "appetit", "sens": "hausse", "texte": "Prise de poids et syndrome métabolique parmi les plus marqués de la classe : H1 et 5-HT2C.", "preuve": "prouve", "refs": ["kroeze2003", "kim2007"]},
-        {"domaine": "perception", "sens": "baisse", "texte": "Efficacité antipsychotique élevée.", "preuve": "prouve", "refs": ["bymaster1996"]},
-        {"domaine": "sommeil", "sens": "hausse", "texte": "Sédation marquée.", "preuve": "prouve", "refs": ["kroeze2003"]}
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids et syndrome métabolique parmi les plus marqués de la classe : H1 et 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003",
+            "kim2007"
+          ]
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Efficacité antipsychotique élevée.",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation marquée.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "a_retenir": "Efficace et bien toléré sur le plan moteur, au prix d'un coût métabolique prévisible depuis le profil H1 et 5-HT2C."
     },
-
     {
       "id": "clozapine",
       "nom": "Clozapine",
       "classe": "Antipsychotique de seconde génération, résistance thérapeutique",
       "resume": "Le profil le plus large de la pharmacopée psychiatrique, avec une affinité D2 faible : la référence à laquelle tous les autres ont été comparés.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Blocage puissant, avec une affinité D2 faible : rapport 5-HT2A sur D2 très élevé, à l'origine du concept d'antipsychotique « atypique ».", "preuve": "prouve", "refs": ["bymaster1996", "schotte1996"]},
-        {"recepteur": "2c", "action": "agoniste_inverse", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Au-delà du simple blocage : agoniste inverse au 5-HT2C, c'est-à-dire qu'il abaisse l'activité constitutive du récepteur sous son niveau basal. Contribue à l'effet thymique et à la prise de poids.", "preuve": "quasi_prouve", "refs": ["palvimaki1998", "wood2001"]},
-        {"recepteur": "1a-post", "action": "agoniste", "intensite": 2, "sens_fonctionnel": "stimulation", "note": "Malgré une affinité in vitro modérée, la clozapine se comporte in vivo comme un agoniste fonctionnel du 5-HT1A : la stimulation du 5-HT1A cortical active la voie mésocorticale et augmente la dopamine préfrontale, ce qui est une des explications de son effet sur les symptômes négatifs et les déficits cognitifs.", "preuve": "quasi_prouve", "refs": ["celada2013"]},
-        {"recepteur": "3", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Blocage 5-HT3.", "preuve": "quasi_prouve", "refs": ["bymaster1996"]},
-        {"recepteur": "7", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Affinité 5-HT7 notable, une des premières décrites pour un antipsychotique.", "preuve": "quasi_prouve", "refs": ["abbas2009"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage puissant, avec une affinité D2 faible : rapport 5-HT2A sur D2 très élevé, à l'origine du concept d'antipsychotique « atypique ».",
+          "preuve": "prouve",
+          "refs": [
+            "bymaster1996",
+            "schotte1996"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "agoniste_inverse",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Au-delà du simple blocage : agoniste inverse au 5-HT2C, c'est-à-dire qu'il abaisse l'activité constitutive du récepteur sous son niveau basal. Contribue à l'effet thymique et à la prise de poids.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "palvimaki1998",
+            "wood2001"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "agoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Malgré une affinité in vitro modérée, la clozapine se comporte in vivo comme un agoniste fonctionnel du 5-HT1A : la stimulation du 5-HT1A cortical active la voie mésocorticale et augmente la dopamine préfrontale, ce qui est une des explications de son effet sur les symptômes négatifs et les déficits cognitifs.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage 5-HT3.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "bymaster1996"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité 5-HT7 notable, une des premières décrites pour un antipsychotique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D4 plus que D2", "action": "antagoniste", "intensite": 2, "note": "Affinité D4 supérieure à l'affinité D2, et affinité D2 globalement faible.", "refs": ["schotte1996", "bymaster1996"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Occupation H1 prédominante : sédation et prise de poids majeures.", "refs": ["schotte1996", "kroeze2003"]},
-        {"cible": "Muscariniques", "action": "mixte", "intensite": 3, "note": "Occupation muscarinique d'une puissance comparable au D2 ; antagonisme M1 et agonisme partiel M4, ce dernier expliquant l'hypersialorrhée paradoxale.", "refs": ["schotte1996"]},
-        {"cible": "alpha1", "action": "antagoniste", "intensite": 3, "note": "Hypotension, titration lente obligatoire.", "refs": ["schotte1996"]},
-        {"cible": "Hématologique", "action": "surveillance", "intensite": 0, "note": "Agranulocytose : surveillance de la numération imposée.", "refs": ["schotte1996"]}
+        {
+          "cible": "D4 plus que D2",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Affinité D4 supérieure à l'affinité D2, et affinité D2 globalement faible.",
+          "refs": [
+            "schotte1996",
+            "bymaster1996"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Occupation H1 prédominante : sédation et prise de poids majeures.",
+          "refs": [
+            "schotte1996",
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "Muscariniques",
+          "action": "mixte",
+          "intensite": 3,
+          "note": "Occupation muscarinique d'une puissance comparable au D2 ; antagonisme M1 et agonisme partiel M4, ce dernier expliquant l'hypersialorrhée paradoxale.",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Hypotension, titration lente obligatoire.",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "Hématologique",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Agranulocytose : surveillance de la numération imposée.",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "perception", "sens": "baisse", "texte": "Seul antipsychotique dont la supériorité dans la schizophrénie résistante est établie.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Prise de poids majeure : H1 et 5-HT2C.", "preuve": "prouve", "refs": ["kroeze2003", "buckland2005"]},
-        {"domaine": "cognition", "sens": "hausse", "texte": "Effet sur les symptômes négatifs et la cognition, rapporté à l'agonisme fonctionnel 5-HT1A préfrontal.", "preuve": "quasi_prouve", "refs": ["celada2013"]},
-        {"domaine": "moteur", "sens": "neutre", "texte": "Pratiquement pas d'effets extrapyramidaux : affinité D2 faible.", "preuve": "prouve", "refs": ["schotte1996"]}
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Seul antipsychotique dont la supériorité dans la schizophrénie résistante est établie.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids majeure : H1 et 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003",
+            "buckland2005"
+          ]
+        },
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Effet sur les symptômes négatifs et la cognition, rapporté à l'agonisme fonctionnel 5-HT1A préfrontal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "neutre",
+          "texte": "Pratiquement pas d'effets extrapyramidaux : affinité D2 faible.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "a_retenir": "Faible blocage D2, blocage 5-HT2A et 5-HT2C massif, agonisme fonctionnel 5-HT1A : l'inverse du modèle dopaminergique pur, et la seule molécule efficace dans la résistance."
     },
-
     {
       "id": "risperidone",
       "nom": "Rispéridone et palipéridone",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 progressive : efficace sur les symptômes positifs, mais hyperprolactinémiant.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Affinité subnanomolaire pour le 5-HT2A humain, et rapport de puissance in vivo 5-HT2A sur D2 de l'ordre de vingt. Ce blocage prédominant est considéré comme un facteur de l'effet sur les symptômes négatifs et du faible risque extrapyramidal aux doses modérées.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Affinité modérée : prise de poids intermédiaire.", "preuve": "quasi_prouve", "refs": ["kroeze2003"]},
-        {"recepteur": "7", "action": "antagoniste", "intensite": 2, "sens_fonctionnel": "blocage", "note": "Affinité 5-HT7 notable.", "preuve": "quasi_prouve", "refs": ["abbas2009"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité subnanomolaire pour le 5-HT2A humain, et rapport de puissance in vivo 5-HT2A sur D2 de l'ordre de vingt. Ce blocage prédominant est considéré comme un facteur de l'effet sur les symptômes négatifs et du faible risque extrapyramidal aux doses modérées.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité modérée : prise de poids intermédiaire.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité 5-HT7 notable.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2", "action": "antagoniste", "intensite": 3, "note": "Occupation D2 plus graduelle que celle des autres antipsychotiques de l'étude de référence ; au-delà d'un certain palier, les effets extrapyramidaux et l'hyperprolactinémie apparaissent. Le métabolite actif 9-OH-rispéridone, la palipéridone, a le même profil.", "refs": ["schotte1996"]},
-        {"cible": "alpha1 et alpha2", "action": "antagoniste", "intensite": 2, "note": "Hypotension orthostatique.", "refs": ["schotte1996"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 2, "note": "Sédation et poids intermédiaires.", "refs": ["kroeze2003"]}
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Occupation D2 plus graduelle que celle des autres antipsychotiques de l'étude de référence ; au-delà d'un certain palier, les effets extrapyramidaux et l'hyperprolactinémie apparaissent. Le métabolite actif 9-OH-rispéridone, la palipéridone, a le même profil.",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "alpha1 et alpha2",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Sédation et poids intermédiaires.",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "perception", "sens": "baisse", "texte": "Efficacité antipsychotique élevée.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"domaine": "moteur", "sens": "hausse", "texte": "Effets extrapyramidaux dose-dépendants : « atypique » seulement en deçà d'un certain palier d'occupation D2.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Hyperprolactinémie : baisse de libido, galactorrhée, aménorrhée.", "preuve": "prouve", "refs": ["schotte1996"]}
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Efficacité antipsychotique élevée.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Effets extrapyramidaux dose-dépendants : « atypique » seulement en deçà d'un certain palier d'occupation D2.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Hyperprolactinémie : baisse de libido, galactorrhée, aménorrhée.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "a_retenir": "Son atypicité est dose-dépendante : au-delà du seuil d'occupation D2, elle se comporte comme un antipsychotique de première génération."
     },
-
     {
       "id": "amisulpride",
       "nom": "Amisulpride",
@@ -528,116 +2140,575 @@
       "resume": "Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7 puissant, et c'est cette propriété qui porte son effet antidépresseur.",
       "dose_dependance": "À faible dose, le blocage préférentiel des autorécepteurs dopaminergiques présynaptiques et l'antagonisme 5-HT7 dominent : c'est le registre antidépresseur et « désinhibiteur ». L'effet antipsychotique demande des doses nettement plus élevées.",
       "recepteurs": [
-        {"recepteur": "7", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Antagoniste compétitif réversible du 5-HT7a, avec une affinité du même ordre que celle pour le D2 et le D3. Démonstration décisive : chez la souris invalidée pour le 5-HT7, l'effet de type antidépresseur de l'amisulpride disparaît complètement, alors qu'il est net chez l'animal sauvage. Les autres benzamides (sulpiride, raclopride, rémoxipride, métoclopramide), de profil dopaminergique comparable, ne se lient pas au 5-HT7 et n'ont pas cet effet.", "preuve": "quasi_prouve", "refs": ["abbas2009"]},
-        {"recepteur": "2a", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Affinité 5-HT2A très faible : c'est le paradoxe de l'amisulpride, « typique » sur le papier mais « atypique » en clinique.", "preuve": "prouve", "refs": ["abbas2009"]},
-        {"recepteur": "2c", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Pas d'affinité mesurable : pas de prise de poids d'origine 5-HT2C.", "preuve": "prouve", "refs": ["abbas2009"]},
-        {"recepteur": "1a-post", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Pas d'affinité mesurable.", "preuve": "prouve", "refs": ["abbas2009"]},
-        {"recepteur": "3", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Pas d'affinité mesurable.", "preuve": "prouve", "refs": ["abbas2009"]}
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Antagoniste compétitif réversible du 5-HT7a, avec une affinité du même ordre que celle pour le D2 et le D3. Démonstration décisive : chez la souris invalidée pour le 5-HT7, l'effet de type antidépresseur de l'amisulpride disparaît complètement, alors qu'il est net chez l'animal sauvage. Les autres benzamides (sulpiride, raclopride, rémoxipride, métoclopramide), de profil dopaminergique comparable, ne se lient pas au 5-HT7 et n'ont pas cet effet.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Affinité 5-HT2A très faible : c'est le paradoxe de l'amisulpride, « typique » sur le papier mais « atypique » en clinique.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Pas d'affinité mesurable : pas de prise de poids d'origine 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Pas d'affinité mesurable.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Pas d'affinité mesurable.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2 et D3", "action": "antagoniste", "intensite": 3, "note": "Antagoniste sélectif et puissant, avec une préférence limbique par rapport au striatum.", "refs": ["abbas2009"]},
-        {"cible": "5-HT2B", "action": "antagoniste", "intensite": 3, "note": "Cible non décrite auparavant, mise en évidence dans le même criblage. Antagoniste, donc a priori sans risque valvulaire, contrairement aux agonistes 5-HT2B.", "refs": ["abbas2009"]},
-        {"cible": "H1, muscariniques, alpha1, transporteurs", "action": "aucune", "intensite": 0, "note": "Aucune affinité mesurable : pas de sédation, pas d'effet anticholinergique, pas de prise de poids d'origine H1.", "refs": ["abbas2009"]}
+        {
+          "cible": "D2 et D3",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Antagoniste sélectif et puissant, avec une préférence limbique par rapport au striatum.",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "cible": "5-HT2B",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Cible non décrite auparavant, mise en évidence dans le même criblage. Antagoniste, donc a priori sans risque valvulaire, contrairement aux agonistes 5-HT2B.",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "cible": "H1, muscariniques, alpha1, transporteurs",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune affinité mesurable : pas de sédation, pas d'effet anticholinergique, pas de prise de poids d'origine H1.",
+          "refs": [
+            "abbas2009"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "humeur", "sens": "hausse", "texte": "Efficacité antidépressive établie chez l'humain dans la dysthymie et la dépression caractérisée, à dose basse ; le mécanisme en est l'antagonisme 5-HT7, non le blocage D2 et D3.", "preuve": "quasi_prouve", "refs": ["abbas2009"]},
-        {"domaine": "perception", "sens": "baisse", "texte": "Efficacité antipsychotique élevée, du niveau de la clozapine, de la rispéridone et de l'olanzapine dans les méta-analyses.", "preuve": "prouve", "refs": ["abbas2009"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Hyperprolactinémie importante, liée au blocage D2 et D3.", "preuve": "prouve", "refs": ["abbas2009"]},
-        {"domaine": "appetit", "sens": "neutre", "texte": "Pas de prise de poids d'origine réceptorielle : ni H1 ni 5-HT2C.", "preuve": "prouve", "refs": ["abbas2009", "kroeze2003"]}
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépressive établie chez l'humain dans la dysthymie et la dépression caractérisée, à dose basse ; le mécanisme en est l'antagonisme 5-HT7, non le blocage D2 et D3.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Efficacité antipsychotique élevée, du niveau de la clozapine, de la rispéridone et de l'olanzapine dans les méta-analyses.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Hyperprolactinémie importante, liée au blocage D2 et D3.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "neutre",
+          "texte": "Pas de prise de poids d'origine réceptorielle : ni H1 ni 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "abbas2009",
+            "kroeze2003"
+          ]
+        }
       ],
       "a_retenir": "L'exemple à montrer aux internes : un médicament dit « purement dopaminergique » dont l'effet antidépresseur est en fait sérotoninergique, sur le 5-HT7."
     },
-
     {
       "id": "haloperidol",
       "nom": "Halopéridol",
       "classe": "Antipsychotique de première génération",
       "resume": "Comparateur du modèle : forte affinité D2, affinité 5-HT2A faible. C'est l'absence de blocage 5-HT2A qui explique les effets extrapyramidaux.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Affinité 5-HT2A inférieure à l'affinité D2, à l'inverse de tous les antipsychotiques de seconde génération : rien ne vient désinhiber les voies DA nigrostriées.", "preuve": "prouve", "refs": ["schotte1996", "bymaster1996"]},
-        {"recepteur": "2c", "action": "aucune", "intensite": 0, "sens_fonctionnel": "aucun", "note": "Pas d'action notable : pas de prise de poids d'origine 5-HT2C.", "preuve": "prouve", "refs": ["kroeze2003"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité 5-HT2A inférieure à l'affinité D2, à l'inverse de tous les antipsychotiques de seconde génération : rien ne vient désinhiber les voies DA nigrostriées.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996",
+            "bymaster1996"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Pas d'action notable : pas de prise de poids d'origine 5-HT2C.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2", "action": "antagoniste", "intensite": 3, "note": "Blocage D2 puissant, sans contrepoids sérotoninergique.", "refs": ["schotte1996"]},
-        {"cible": "H1", "action": "antagoniste", "intensite": 1, "note": "Faible : pas de prise de poids notable.", "refs": ["kroeze2003"]}
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Blocage D2 puissant, sans contrepoids sérotoninergique.",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Faible : pas de prise de poids notable.",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "moteur", "sens": "hausse", "texte": "Syndrome extrapyramidal et dyskinésies tardives : le blocage D2 n'est pas compensé par un blocage 5-HT2A.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"domaine": "perception", "sens": "baisse", "texte": "Effet antipsychotique puissant sur les symptômes positifs.", "preuve": "prouve", "refs": ["schotte1996"]},
-        {"domaine": "sexualite", "sens": "baisse", "texte": "Hyperprolactinémie marquée.", "preuve": "prouve", "refs": ["schotte1996"]}
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Syndrome extrapyramidal et dyskinésies tardives : le blocage D2 n'est pas compensé par un blocage 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Effet antipsychotique puissant sur les symptômes positifs.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Hyperprolactinémie marquée.",
+          "preuve": "prouve",
+          "refs": [
+            "schotte1996"
+          ]
+        }
       ],
       "a_retenir": "Le témoin négatif du modèle : sans blocage 5-HT2A, le blocage D2 coûte le système moteur."
     },
-
     {
       "id": "pimavanserine",
       "nom": "Pimavansérine",
       "classe": "Agoniste inverse sélectif 5-HT2A",
       "resume": "Le seul antipsychotique sans aucune action dopaminergique : il traite la psychose en abaissant l'activité du 5-HT2A sous son niveau basal.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "agoniste_inverse", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Agoniste inverse sélectif : il ne se contente pas de bloquer, il réduit l'activité constitutive du récepteur. Démonstration clinique sur six semaines contre placebo dans la psychose de la maladie de Parkinson, sans aggravation de la fonction motrice, alors même qu'aucun traitement antipsychotique concomitant n'était autorisé.", "preuve": "prouve", "refs": ["cummings2014"]},
-        {"recepteur": "2c", "action": "agoniste_inverse", "intensite": 1, "sens_fonctionnel": "blocage", "note": "Action 5-HT2C accessoire.", "preuve": "mecanistique", "refs": ["cummings2014"]}
+        {
+          "recepteur": "2a",
+          "action": "agoniste_inverse",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Agoniste inverse sélectif : il ne se contente pas de bloquer, il réduit l'activité constitutive du récepteur. Démonstration clinique sur six semaines contre placebo dans la psychose de la maladie de Parkinson, sans aggravation de la fonction motrice, alors même qu'aucun traitement antipsychotique concomitant n'était autorisé.",
+          "preuve": "prouve",
+          "refs": [
+            "cummings2014"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "agoniste_inverse",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Action 5-HT2C accessoire.",
+          "preuve": "mecanistique",
+          "refs": [
+            "cummings2014"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "D2", "action": "aucune", "intensite": 0, "note": "Aucune action dopaminergique : c'est tout l'intérêt chez le parkinsonien.", "refs": ["cummings2014"]}
+        {
+          "cible": "D2",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune action dopaminergique : c'est tout l'intérêt chez le parkinsonien.",
+          "refs": [
+            "cummings2014"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "perception", "sens": "baisse", "texte": "Réduction des hallucinations et des idées délirantes de la maladie de Parkinson, significative contre placebo, avec une taille d'effet moyenne.", "preuve": "prouve", "refs": ["cummings2014"]},
-        {"domaine": "moteur", "sens": "neutre", "texte": "Pas d'aggravation motrice : la preuve la plus directe qu'on peut traiter une psychose sans toucher à la dopamine.", "preuve": "prouve", "refs": ["cummings2014"]}
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Réduction des hallucinations et des idées délirantes de la maladie de Parkinson, significative contre placebo, avec une taille d'effet moyenne.",
+          "preuve": "prouve",
+          "refs": [
+            "cummings2014"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "neutre",
+          "texte": "Pas d'aggravation motrice : la preuve la plus directe qu'on peut traiter une psychose sans toucher à la dopamine.",
+          "preuve": "prouve",
+          "refs": [
+            "cummings2014"
+          ]
+        }
       ],
       "a_retenir": "La démonstration clinique que le 5-HT2A suffit, à lui seul, à porter un effet antipsychotique."
     },
-
     {
       "id": "cyproheptadine",
       "nom": "Cyproheptadine",
       "classe": "Antagoniste 5-HT2 et antihistaminique",
       "resume": "Antagoniste 5-HT2A et 5-HT2C plus H1 : utilisé comme antidote, pour corriger l'anorgasmie des ISRS et dans le syndrome sérotoninergique.",
       "recepteurs": [
-        {"recepteur": "2a", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Blocage qui lève l'effet 5-HT2A : base pharmacologique de son usage dans le syndrome sérotoninergique et dans l'anorgasmie induite par les ISRS.", "preuve": "quasi_prouve", "refs": ["owens1997"]},
-        {"recepteur": "2c", "action": "antagoniste", "intensite": 3, "sens_fonctionnel": "blocage", "note": "Blocage qui, avec le H1, stimule l'appétit.", "preuve": "quasi_prouve", "refs": ["kroeze2003"]}
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage qui lève l'effet 5-HT2A : base pharmacologique de son usage dans le syndrome sérotoninergique et dans l'anorgasmie induite par les ISRS.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage qui, avec le H1, stimule l'appétit.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "hors_modele": [
-        {"cible": "H1", "action": "antagoniste", "intensite": 3, "note": "Sédation et stimulation de l'appétit.", "refs": ["kroeze2003"]}
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation et stimulation de l'appétit.",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "effets_cliniques": [
-        {"domaine": "sexualite", "sens": "hausse", "texte": "Correction de l'anorgasmie induite par les ISRS, par blocage 5-HT2A ; attention, peut aussi lever l'effet antidépresseur.", "preuve": "quasi_prouve", "refs": ["owens1997"]},
-        {"domaine": "appetit", "sens": "hausse", "texte": "Stimulation de l'appétit, 5-HT2C et H1.", "preuve": "quasi_prouve", "refs": ["kroeze2003"]}
+        {
+          "domaine": "sexualite",
+          "sens": "hausse",
+          "texte": "Correction de l'anorgasmie induite par les ISRS, par blocage 5-HT2A ; attention, peut aussi lever l'effet antidépresseur.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Stimulation de l'appétit, 5-HT2C et H1.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
       ],
       "a_retenir": "L'antidote qui démontre le mécanisme : bloquer le 5-HT2A corrige l'effet sexuel des ISRS."
     }
   ],
-
   "references": {
-    "sanchez2015": {"citation": "Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57.", "doi": "10.1016/j.pharmthera.2014.07.001", "pmid": "25016186", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "david2016": {"citation": "David DJ, Tritschler L, Guilloux JP, Gardier AM, Sanchez C, Gaillard R. Propriétés pharmacologiques de la vortioxétine et leurs conséquences précliniques. Encephale. 2016;42(1 Suppl 1):1S12-23.", "doi": "10.1016/S0013-7006(16)30015-X", "pmid": "26879252", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "racagni2011": {"citation": "Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87.", "doi": "10.3109/15622975.2011.595823", "pmid": "21999473", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "dubovsky2009": {"citation": "Dubovsky SL, Warren C. Agomelatine, a melatonin agonist with antidepressant properties. Expert Opin Investig Drugs. 2009;18(10):1533-40.", "doi": "10.1517/13543780903292634", "pmid": "19758108", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "cross2016": {"citation": "Cross AJ, Widzowski D, Maciag C, et al. Quetiapine and its metabolite norquetiapine: translation from in vitro pharmacology to in vivo efficacy in rodent models. Br J Pharmacol. 2016;173(1):155-66.", "doi": "10.1111/bph.13346", "pmid": "26436896", "pmcid": "PMC4813385", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "prieto2010": {"citation": "Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32.", "doi": null, "pmid": "20931407", "doi_verifie": null, "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"},
-    "maeda2014": {"citation": "Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14.", "doi": "10.1124/jpet.114.213819", "pmid": "24947464", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)", "note": "Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base."},
-    "ishibashi2010": {"citation": "Ishibashi T, Horisawa T, Tokuda K, et al. Pharmacological profile of lurasidone, a novel antipsychotic agent with potent 5-HT7 and 5-HT1A receptor activity. J Pharmacol Exp Ther. 2010;334(1):171-81.", "doi": "10.1124/jpet.110.167346", "pmid": "20404009", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "urban2007": {"citation": "Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77.", "doi": "10.1038/sj.npp.1301071", "pmid": "16554739", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "bymaster1996": {"citation": "Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96.", "doi": "10.1016/0893-133X(94)00129-N", "pmid": "8822531", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "schotte1996": {"citation": "Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73.", "doi": "10.1007/BF02245606", "pmid": "8935801", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "cummings2014": {"citation": "Cummings J, Isaacson S, Mills R, et al. Pimavanserin for patients with Parkinson's disease psychosis: a randomised, placebo-controlled phase 3 trial. Lancet. 2014;383(9916):533-40.", "doi": "10.1016/S0140-6736(13)62106-6", "pmid": "24183563", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)", "note": "Une correction est publiée (Lancet. 2014;384(9937):28)."},
-    "stahl2009": {"citation": "Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46.", "doi": "10.1017/s1092852900024020", "pmid": "20095366", "doi_verifie": true, "lecture": "non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019"},
-    "cuomo2019": {"citation": "Cuomo A, Ballerini A, Bruni AC, et al. Clinical guidance for the use of trazodone in major depressive disorder and concomitant conditions: pharmacology and clinical practice. Riv Psichiatr. 2019;54(4):137-149.", "doi": "10.1708/3202.31796", "pmid": "31379379", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "celada2013": {"citation": "Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16.", "doi": "10.1007/s40263-013-0071-0", "pmid": "23757185", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "ferrescoy2013": {"citation": "Ferrés-Coy A, Santana N, Castañé A, et al. Acute 5-HT1A autoreceptor knockdown increases antidepressant responses and serotonin release in stressful conditions. Psychopharmacology (Berl). 2013;225(1):61-74.", "doi": "10.1007/s00213-012-2795-9", "pmid": "22820867", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "deboer1996": {"citation": "de Boer T. The pharmacologic profile of mirtazapine. J Clin Psychiatry. 1996;57 Suppl 4:19-25.", "doi": null, "pmid": "8636062", "doi_verifie": null, "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"},
-    "westenberg1999": {"citation": "Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8.", "doi": null, "pmid": "10446734", "doi_verifie": null, "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"},
-    "owens1997": {"citation": "Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22.", "doi": null, "pmid": "9400006", "doi_verifie": null, "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"},
-    "kroeze2003": {"citation": "Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26.", "doi": "10.1038/sj.npp.1300027", "pmid": "12629531", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "kim2007": {"citation": "Kim SF, Huang AS, Snowman AM, Teuscher C, Snyder SH. Antipsychotic drug-induced weight gain mediated by histamine H1 receptor-linked activation of hypothalamic AMP-kinase. Proc Natl Acad Sci U S A. 2007;104(9):3456-9.", "doi": "10.1073/pnas.0611417104", "pmid": "17360666", "pmcid": "PMC1805549", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "buckland2005": {"citation": "Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5.", "doi": "10.1176/appi.ajp.162.3.613", "pmid": "15741483", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "duric2017": {"citation": "Duric V, Banasr M, Franklin T, et al. Cariprazine exhibits anxiolytic and dopamine D3 receptor-dependent antidepressant effects in the chronic stress model. Int J Neuropsychopharmacol. 2017;20(10):788-796.", "doi": "10.1093/ijnp/pyx038", "pmid": "28531264", "pmcid": "PMC5632312", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "abbas2009": {"citation": "Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28.", "doi": "10.1007/s00213-009-1521-8", "pmid": "19337725", "pmcid": "PMC2821721", "doi_verifie": true, "lecture": "lu en entier (texte intégral PubMed Central)"},
-    "wesolowska2006": {"citation": "Wesołowska A, Nikiforuk A, Stachowicz K. Potential anxiolytic and antidepressant effects of the selective 5-HT7 receptor antagonist SB 269970 after intrahippocampal administration to rats. Eur J Pharmacol. 2006;553(1-3):185-90.", "doi": "10.1016/j.ejphar.2006.09.064", "pmid": "17097082", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "wood2001": {"citation": "Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99.", "doi": "10.1016/s0028-3908(01)00054-5", "pmid": "11489455", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "palvimaki1998": {"citation": "Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104.", "doi": "10.1007/s002130050544", "pmid": "9551765", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C"},
-    "bagdy2001": {"citation": "Bagdy G, Graf M, Anheuer ZE, Modos EA, Kantor S. Anxiety-like effects induced by acute fluoxetine, sertraline or m-CPP treatment are reversed by pretreatment with the 5-HT2C receptor antagonist SB-242084 but not the 5-HT1A receptor antagonist WAY-100635. Int J Neuropsychopharmacol. 2001;4(4):399-408.", "doi": "10.1017/S1461145701002632", "pmid": "11806866", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "guay2012": {"citation": "Guay DR. Vilazodone hydrochloride, a combined SSRI and 5-HT1A receptor agonist for major depressive disorder. Consult Pharm. 2012;27(12):857-67.", "doi": "10.4140/TCP.n.2012.857", "pmid": "23229074", "doi_verifie": true, "lecture": "résumé seulement (non lu en entier)"},
-    "chembl2026": {"citation": "ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026.", "doi": null, "pmid": null, "doi_verifie": null, "lecture": "base de données, non un article"}
+    "sanchez2015": {
+      "citation": "Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57.",
+      "doi": "10.1016/j.pharmthera.2014.07.001",
+      "pmid": "25016186",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "david2016": {
+      "citation": "David DJ, Tritschler L, Guilloux JP, Gardier AM, Sanchez C, Gaillard R. Propriétés pharmacologiques de la vortioxétine et leurs conséquences précliniques. Encephale. 2016;42(1 Suppl 1):1S12-23.",
+      "doi": "10.1016/S0013-7006(16)30015-X",
+      "pmid": "26879252",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "racagni2011": {
+      "citation": "Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87.",
+      "doi": "10.3109/15622975.2011.595823",
+      "pmid": "21999473",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "dubovsky2009": {
+      "citation": "Dubovsky SL, Warren C. Agomelatine, a melatonin agonist with antidepressant properties. Expert Opin Investig Drugs. 2009;18(10):1533-40.",
+      "doi": "10.1517/13543780903292634",
+      "pmid": "19758108",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "cross2016": {
+      "citation": "Cross AJ, Widzowski D, Maciag C, et al. Quetiapine and its metabolite norquetiapine: translation from in vitro pharmacology to in vivo efficacy in rodent models. Br J Pharmacol. 2016;173(1):155-66.",
+      "doi": "10.1111/bph.13346",
+      "pmid": "26436896",
+      "pmcid": "PMC4813385",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "prieto2010": {
+      "citation": "Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32.",
+      "doi": null,
+      "pmid": "20931407",
+      "doi_verifie": null,
+      "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"
+    },
+    "maeda2014": {
+      "citation": "Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14.",
+      "doi": "10.1124/jpet.114.213819",
+      "pmid": "24947464",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)",
+      "note": "Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base."
+    },
+    "ishibashi2010": {
+      "citation": "Ishibashi T, Horisawa T, Tokuda K, et al. Pharmacological profile of lurasidone, a novel antipsychotic agent with potent 5-HT7 and 5-HT1A receptor activity. J Pharmacol Exp Ther. 2010;334(1):171-81.",
+      "doi": "10.1124/jpet.110.167346",
+      "pmid": "20404009",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "urban2007": {
+      "citation": "Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77.",
+      "doi": "10.1038/sj.npp.1301071",
+      "pmid": "16554739",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "bymaster1996": {
+      "citation": "Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96.",
+      "doi": "10.1016/0893-133X(94)00129-N",
+      "pmid": "8822531",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "schotte1996": {
+      "citation": "Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73.",
+      "doi": "10.1007/BF02245606",
+      "pmid": "8935801",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "cummings2014": {
+      "citation": "Cummings J, Isaacson S, Mills R, et al. Pimavanserin for patients with Parkinson's disease psychosis: a randomised, placebo-controlled phase 3 trial. Lancet. 2014;383(9916):533-40.",
+      "doi": "10.1016/S0140-6736(13)62106-6",
+      "pmid": "24183563",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)",
+      "note": "Une correction est publiée (Lancet. 2014;384(9937):28)."
+    },
+    "stahl2009": {
+      "citation": "Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46.",
+      "doi": "10.1017/s1092852900024020",
+      "pmid": "20095366",
+      "doi_verifie": true,
+      "lecture": "non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019"
+    },
+    "cuomo2019": {
+      "citation": "Cuomo A, Ballerini A, Bruni AC, et al. Clinical guidance for the use of trazodone in major depressive disorder and concomitant conditions: pharmacology and clinical practice. Riv Psichiatr. 2019;54(4):137-149.",
+      "doi": "10.1708/3202.31796",
+      "pmid": "31379379",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "celada2013": {
+      "citation": "Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16.",
+      "doi": "10.1007/s40263-013-0071-0",
+      "pmid": "23757185",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "ferrescoy2013": {
+      "citation": "Ferrés-Coy A, Santana N, Castañé A, et al. Acute 5-HT1A autoreceptor knockdown increases antidepressant responses and serotonin release in stressful conditions. Psychopharmacology (Berl). 2013;225(1):61-74.",
+      "doi": "10.1007/s00213-012-2795-9",
+      "pmid": "22820867",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "deboer1996": {
+      "citation": "de Boer T. The pharmacologic profile of mirtazapine. J Clin Psychiatry. 1996;57 Suppl 4:19-25.",
+      "doi": null,
+      "pmid": "8636062",
+      "doi_verifie": null,
+      "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"
+    },
+    "westenberg1999": {
+      "citation": "Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8.",
+      "doi": null,
+      "pmid": "10446734",
+      "doi_verifie": null,
+      "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"
+    },
+    "owens1997": {
+      "citation": "Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22.",
+      "doi": null,
+      "pmid": "9400006",
+      "doi_verifie": null,
+      "lecture": "résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID"
+    },
+    "kroeze2003": {
+      "citation": "Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26.",
+      "doi": "10.1038/sj.npp.1300027",
+      "pmid": "12629531",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "kim2007": {
+      "citation": "Kim SF, Huang AS, Snowman AM, Teuscher C, Snyder SH. Antipsychotic drug-induced weight gain mediated by histamine H1 receptor-linked activation of hypothalamic AMP-kinase. Proc Natl Acad Sci U S A. 2007;104(9):3456-9.",
+      "doi": "10.1073/pnas.0611417104",
+      "pmid": "17360666",
+      "pmcid": "PMC1805549",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "buckland2005": {
+      "citation": "Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5.",
+      "doi": "10.1176/appi.ajp.162.3.613",
+      "pmid": "15741483",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "duric2017": {
+      "citation": "Duric V, Banasr M, Franklin T, et al. Cariprazine exhibits anxiolytic and dopamine D3 receptor-dependent antidepressant effects in the chronic stress model. Int J Neuropsychopharmacol. 2017;20(10):788-796.",
+      "doi": "10.1093/ijnp/pyx038",
+      "pmid": "28531264",
+      "pmcid": "PMC5632312",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "abbas2009": {
+      "citation": "Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28.",
+      "doi": "10.1007/s00213-009-1521-8",
+      "pmid": "19337725",
+      "pmcid": "PMC2821721",
+      "doi_verifie": true,
+      "lecture": "lu en entier (texte intégral PubMed Central)"
+    },
+    "wesolowska2006": {
+      "citation": "Wesołowska A, Nikiforuk A, Stachowicz K. Potential anxiolytic and antidepressant effects of the selective 5-HT7 receptor antagonist SB 269970 after intrahippocampal administration to rats. Eur J Pharmacol. 2006;553(1-3):185-90.",
+      "doi": "10.1016/j.ejphar.2006.09.064",
+      "pmid": "17097082",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "wood2001": {
+      "citation": "Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99.",
+      "doi": "10.1016/s0028-3908(01)00054-5",
+      "pmid": "11489455",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "palvimaki1998": {
+      "citation": "Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104.",
+      "doi": "10.1007/s002130050544",
+      "pmid": "9551765",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C"
+    },
+    "bagdy2001": {
+      "citation": "Bagdy G, Graf M, Anheuer ZE, Modos EA, Kantor S. Anxiety-like effects induced by acute fluoxetine, sertraline or m-CPP treatment are reversed by pretreatment with the 5-HT2C receptor antagonist SB-242084 but not the 5-HT1A receptor antagonist WAY-100635. Int J Neuropsychopharmacol. 2001;4(4):399-408.",
+      "doi": "10.1017/S1461145701002632",
+      "pmid": "11806866",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "guay2012": {
+      "citation": "Guay DR. Vilazodone hydrochloride, a combined SSRI and 5-HT1A receptor agonist for major depressive disorder. Consult Pharm. 2012;27(12):857-67.",
+      "doi": "10.4140/TCP.n.2012.857",
+      "pmid": "23229074",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "chembl2026": {
+      "citation": "ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026.",
+      "doi": null,
+      "pmid": null,
+      "doi_verifie": null,
+      "lecture": "base de données, non un article"
+    },
+    "wayment2001": {
+      "citation": "Wayment HK, Schenk JO, Sorg BA. Characterization of extracellular dopamine clearance in the medial prefrontal cortex: role of monoamine uptake and monoamine oxidase inhibition. J Neurosci. 2001;21(1):35-44.",
+      "doi": "10.1523/JNEUROSCI.21-01-00035.2001",
+      "pmid": "11150317",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "williams2004": {
+      "citation": "Williams JM, Steketee JD. Characterization of dopamine transport in crude synaptosomes prepared from rat medial prefrontal cortex. J Neurosci Methods. 2004;137(2):161-5.",
+      "doi": "10.1016/j.jneumeth.2004.02.022",
+      "pmid": "15262056",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "cass1995": {
+      "citation": "Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7.",
+      "doi": "10.1046/j.1471-4159.1995.65010201.x",
+      "pmid": "7790861",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    }
   }
 }
