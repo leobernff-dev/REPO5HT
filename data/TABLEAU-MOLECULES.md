@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 26 molécules, 30 références.
+Compagnon lisible de `data/medicaments.json`. 26 molécules, 33 références.
 
 ## Comment lire le tableau
 
@@ -62,6 +62,12 @@ Aucune action directe sur les récepteurs 5-HT : tout passe par la hausse de 5-H
 | 3 | ind | ++ | Nausées, diarrhée et gêne digestive du début de traitement, par 5-HT3 central et entérique. S'atténue en une à deux semaines. |
 | 7 | ind | + | Activation modeste. Le traitement prolongé régule à la baisse les récepteurs 5-HT7 hypothalamiques, ce qui va dans le même sens qu'un antagonisme. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Mécanisme primaire unique ; tout le profil réceptoriel en découle. |
+
 **Effets cliniques.**
 
 - ↑ **humeur** — Effet antidépresseur retardé de deux à quatre semaines, le temps que l'autorécepteur 1A se désensibilise. *(démontré chez l'humain)*
@@ -77,6 +83,12 @@ Aucune action directe sur les récepteurs 5-HT : tout passe par la hausse de 5-H
 *ISRS*
 
 L'ISRS le plus sélectif du SERT : son profil est presque exactement l'effet de classe, sans action réceptorielle directe notable.
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Très forte sélectivité ; peu d'affinité pour les récepteurs aminergiques. |
 
 **Effets cliniques.**
 
@@ -94,6 +106,12 @@ ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent
 | 2C | ant | + | Antagonisme direct faible qui s'ajoute à la stimulation indirecte. Sa traduction clinique reste discutée : en aigu, l'anxiété induite par la fluoxétine chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce reste une stimulation 5-HT2C. |
 | 2A | ant | + | Affinité 5-HT2A mesurable mais faible aux doses cliniques. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Demi-vie longue, avec un métabolite actif : pas de syndrome d'arrêt. |
+
 **Effets cliniques.**
 
 - ↓ **appetit** — Plutôt neutre ou amaigrissant, à la différence de la paroxétine. *(démontré chez l'humain)*
@@ -105,6 +123,14 @@ ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent
 *ISRS*
 
 ISRS le plus puissant sur le SERT, mais aussi le moins « sélectif » : affinité notable pour le NET et effet antimuscarinique.
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Affinité la plus élevée de la classe. |
+| NET | inhibiteur | ++ | Affinité NET modérément élevée, contrairement à l'idée reçue d'une sélectivité pure pour le SERT. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| M1 | ant | ++ | Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué. |
 
 **Effets cliniques.**
 
@@ -118,6 +144,13 @@ ISRS le plus puissant sur le SERT, mais aussi le moins « sélectif » : affinit
 
 ISRS avec une inhibition faible du DAT et une affinité sigma-1, sans action réceptorielle 5-HT directe significative.
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Profil de classe. |
+| DAT | inhibiteur | + | Inhibition faible, parfois invoquée pour son profil légèrement activant. |
+
 **Effets cliniques.**
 
 - ↑ **digestif** — Diarrhée plus fréquente qu'avec les autres ISRS. *(démontré chez l'humain)*
@@ -130,6 +163,13 @@ ISRS avec une inhibition faible du DAT et une affinité sigma-1, sans action ré
 ISRS à faible dose ; l'effet noradrénergique n'apparaît qu'aux doses plus élevées.
 
 **Dépendance à la dose.** À faible dose, le profil est celui d'un ISRS pur ; l'inhibition du NET ne devient cliniquement significative qu'aux paliers supérieurs. C'est l'exemple type d'un mécanisme dépendant de la dose.
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Forte affinité. |
+| NET | inhibiteur | ++ | Affinité NET faible in vitro : l'effet noradrénergique n'est atteint qu'aux doses hautes. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
 
 **Effets cliniques.**
 
@@ -146,6 +186,15 @@ Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A expl
 |---|---|---|---|
 | 2A | ant | ++ | Neutralise d'emblée la stimulation 5-HT2A produite par la hausse de 5-HT : sommeil lent profond préservé, pas d'akathisie, moins d'anorgasmie que sous ISRS. |
 | 1A auto | ind | ++ | Même rétrocontrôle initial que les ISRS. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT et NET | inhibiteur | +++ | Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| H1 | ant | +++ | Sédation et prise de poids. |
+| M1 | ant | +++ | Effets anticholinergiques, confusion chez le sujet âgé. |
+| alpha1 | ant | +++ | Hypotension orthostatique, chutes. |
 
 **Effets cliniques.**
 
@@ -169,6 +218,13 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 | 2C | ant | +++ | Deux conséquences opposées : levée du frein 5-HT2C sur les voies DA et NA préfrontales, utile sur l'humeur et l'anxiété, et stimulation de l'appétit, qui s'ajoute à l'effet H1. |
 | 3 | ant | +++ | Pas de nausées en début de traitement, et effet antiémétique utilisable en pratique. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| alpha2 (auto et hétérorécepteurs) | ant | +++ | Mécanisme primaire : lève le frein alpha2 sur les neurones NA du locus coeruleus et sur les terminaisons 5-HT, augmentant les deux transmissions sans inhiber le moindre transporteur. |
+| H1 | ant | +++ | Sédation et prise de poids ; l'affinité H1 est le meilleur prédicteur connu de la prise de poids sous psychotropes. |
+
 **Effets cliniques.**
 
 - ↑ **sommeil** — Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A. *(démontré chez l'humain)*
@@ -188,6 +244,14 @@ Prédécesseur de la mirtazapine : même antagonisme alpha2, 5-HT2A, 5-HT2C et H
 |---|---|---|---|
 | 2A | ant | +++ | Sommeil lent profond augmenté. |
 | 2C | ant | ++ | Contribue à l'appétit et à la levée du frein DA et NA préfrontal. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| alpha2 | ant | +++ | Mécanisme primaire. |
+| H1 | ant | +++ | Sédation marquée. |
+| Hématologique | surveillance | — | Risque d'agranulocytose, à la différence de la mirtazapine : surveillance hématologique. |
 
 **Effets cliniques.**
 
@@ -211,6 +275,13 @@ Le seul antidépresseur conçu pour agir simultanément sur le SERT et sur cinq 
 | 7 | ant | ++ | Antagonisme 5-HT7, associé chez l'animal à un effet antidépresseur propre et à une normalisation de l'architecture du sommeil. |
 | 2A | ind | + | Stimulation indirecte seulement, et modeste : peu de dysfonction sexuelle et peu de troubles du sommeil comparés aux ISRS. |
 | 2C | ind | + | Stimulation indirecte modeste. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Occupation forte sur toute la plage de doses cliniques. |
+| 5-HT1D | ant | ++ | Hors du périmètre du modèle : autre autorécepteur terminal, même logique de levée de frein. |
 
 **Effets cliniques.**
 
@@ -236,6 +307,14 @@ Le cas d'école de la pharmacologie dépendante de la dose : hypnotique à faibl
 | 1A auto | ind | ++ | Seulement aux doses antidépressives, quand le SERT est réellement inhibé. |
 | 1A post | ind | ++ | Idem : versant thérapeutique aux doses hautes. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | ++ | Affinité modérée : il faut une dose élevée pour une occupation utile. |
+| H1 | ant | +++ | Sédation, occupé dès les faibles doses. |
+| alpha1 | ant | +++ | Hypotension orthostatique et chutes chez le sujet âgé ; priapisme, rare mais caractéristique. |
+
 **Effets cliniques.**
 
 - ↑ **sommeil** — Amélioration de l'insomnie, en particulier associée à la dépression, sans tolérance ni dépendance. *(démontré chez l'humain)*
@@ -253,6 +332,13 @@ Pas d'action sur le SERT du tout : l'effet antidépresseur est attribué à la s
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
 | 2C | ant | +++ | Seule action 5-HT du profil : lève le frein 5-HT2C sur les voies DA et NA du cortex frontal. Chez l'animal, ni le blocage 5-HT2C seul ni la mélatonine seule ne reproduisent les effets cellulaires de l'agomélatine — la synergie des deux est nécessaire. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| MT1 et MT2 | ag | +++ | Resynchronisation des rythmes circadiens, amélioration du sommeil sans sédation diurne. |
+| Hépatique | surveillance | — | Hors pharmacologie réceptorielle : surveillance des transaminases imposée par le RCP. |
 
 **Effets cliniques.**
 
@@ -272,6 +358,12 @@ Inhibition du SERT plus agonisme partiel 5-HT1A dans la même molécule, pour li
 |---|---|---|---|
 | 1A auto | ap | +++ | Logique de conception : occuper l'autorécepteur avec un agoniste partiel limite l'inhibition induite par la 5-HT accumulée, comme le fait l'adjonction de pindolol. |
 | 1A post | ap | ++ | Versant thérapeutique attendu. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Profil ISRS. |
 
 **Effets cliniques.**
 
@@ -312,6 +404,15 @@ Trois médicaments en un, selon la dose : hypnotique, antidépresseur puis antip
 | 2C | ant | ++ | Porté par la norquétiapine : levée du frein DA et NA préfrontal, et contribution à la prise de poids. |
 | 7 | ant | ++ | Antagonisme 5-HT7, cohérent avec l'efficacité dans la dépression bipolaire. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| H1 | ant | +++ | Sédation, occupée dès le palier le plus bas ; principal moteur de la prise de poids. |
+| NET | inhibiteur | +++ | Propriété de la norquétiapine seule, d'une puissance équivalente à celle des antidépresseurs établis, avec une occupation NET significative aux doses comportementalement actives. La quétiapine mère est inactive sur le NET. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| D2 | ant | ++ | Affinité D2 faible, avec dissociation rapide : occupation antipsychotique seulement au palier haut. |
+| alpha1 | ant | ++ | Hypotension orthostatique, titration nécessaire. |
+
 **Effets cliniques.**
 
 - ↑ **sommeil** — Sédation marquée dès les faibles doses, par H1 et 5-HT2A. *(démontré chez l'humain)*
@@ -334,6 +435,13 @@ Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et anta
 | 2C | ap | + | Action faible, cohérente avec sa quasi-neutralité pondérale. |
 | 7 | ant | + | Antagonisme modeste. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 et D3 | ap | +++ | Pas un simple agoniste partiel : ligand fonctionnellement sélectif, qui active différemment les voies de signalisation du D2 (AMPc, MAPK, acide arachidonique) et n'internalise pas le récepteur. D'où un comportement variable selon la région et le système étudiés. |
+| H1 | ant | + | Faible : peu de sédation et peu de prise de poids. |
+
 **Effets cliniques.**
 
 - ↓ **perception** — Effet antipsychotique sans blocage D2 complet. *(démontré chez l'humain)*
@@ -353,6 +461,14 @@ Rééquilibrage de l'aripiprazole vers la sérotonine : agonisme partiel 5-HT1A 
 | 1A post | ap | +++ | Composante majeure du profil. Chez le rat, la correction par le brexpiprazole du déficit cognitif induit par la phencyclidine est annulée par un antagoniste 5-HT1A sélectif, ce qui en fait un médiateur direct de l'effet procognitif. |
 | 2A | ant | +++ | Antagonisme puissant, qui concourt à l'effet procognitif et au faible risque extrapyramidal. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 et D3 | ap | +++ | Activité intrinsèque plus faible que l'aripiprazole : moins d'akathisie. |
+| alpha1B et alpha2C | ant | ++ | Antagonisme adrénergique puissant, qui participe au profil. |
+| H1 | ant | ++ | Plus sédatif et plus pourvoyeur de poids que l'aripiprazole. |
+
 **Effets cliniques.**
 
 - ↑ **cognition** — Effets procognitifs dans des modèles animaux pertinents, supérieurs à ceux de l'aripiprazole ; la transposition clinique reste à établir. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
@@ -370,6 +486,13 @@ Seule molécule de la classe à privilégier le récepteur D3 sur le D2, avec un
 |---|---|---|---|
 | 1A post | ap | ++ | Composante sérotoninergique du profil. |
 | 2A | ant | + | Antagonisme faible par rapport aux autres antipsychotiques de seconde génération. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D3 puis D2 | ap | +++ | Mécanisme principal. Chez la souris invalidée pour le D3, l'effet antianhédonique de la cariprazine disparaît, alors qu'il persiste chez l'animal sauvage : la voie D3 est nécessaire. |
+| 5-HT2B | ant | ++ | Hors du périmètre du modèle, mais pertinent pour la sécurité valvulaire. |
 
 **Effets cliniques.**
 
@@ -390,6 +513,14 @@ Le profil 5-HT7 le plus net de la classe : antagoniste D2, 5-HT2A et 5-HT7 puiss
 | 1A post | ap | ++ | Agoniste partiel démontré en test fonctionnel : contribue aux effets sur l'humeur et la cognition. |
 | 2C | ant | + | Affinité faible : c'est un des motifs de sa neutralité pondérale. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 | ant | +++ | Antagoniste, non agoniste partiel. |
+| H1 et muscariniques | — | — | Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable. |
+| alpha2C | ant | ++ | Contribue à l'augmentation du renouvellement de la dopamine dans le cortex frontal, préférentiellement au striatum. |
+
 **Effets cliniques.**
 
 - ↑ **humeur** — Efficacité dans la dépression bipolaire ; chez l'animal, amélioration dans les modèles d'anxiété et de dépression. *(démontré chez l'humain)*
@@ -409,6 +540,14 @@ Profil très large, calqué sur celui de la clozapine : forte affinité pour D1,
 | 2C | ant | +++ | Forte affinité : facteur majeur de la prise de poids, avec le H1. L'allèle -759C du gène HTR2C, associé à une moindre expression du récepteur, est lié à la prise de poids sous antipsychotique. |
 | 3 | ant | ++ | Blocage 5-HT3, qui sous-tend son usage antiémétique hors psychiatrie. |
 | 1A post | — | — | Affinité relativement faible pour les récepteurs 5-HT1. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| H1 | ant | +++ | Déterminant principal de la prise de poids : l'affinité H1 classe correctement les antipsychotiques entre ceux qui font prendre du poids et les autres, et l'effet orexigène passe par l'activation de l'AMP-kinase hypothalamique, abolie chez la souris sans récepteur H1. |
+| D2 | ant | ++ | Occupation suffisante pour l'effet antipsychotique, avec peu d'effets extrapyramidaux. |
+| M1 à M5 | ant | +++ | Effets anticholinergiques, constipation, troubles cognitifs. |
 
 **Effets cliniques.**
 
@@ -431,6 +570,16 @@ Le profil le plus large de la pharmacopée psychiatrique, avec une affinité D2 
 | 3 | ant | ++ | Blocage 5-HT3. |
 | 7 | ant | ++ | Affinité 5-HT7 notable, une des premières décrites pour un antipsychotique. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D4 plus que D2 | ant | ++ | Affinité D4 supérieure à l'affinité D2, et affinité D2 globalement faible. |
+| H1 | ant | +++ | Occupation H1 prédominante : sédation et prise de poids majeures. |
+| Muscariniques | mixte | +++ | Occupation muscarinique d'une puissance comparable au D2 ; antagonisme M1 et agonisme partiel M4, ce dernier expliquant l'hypersialorrhée paradoxale. |
+| alpha1 | ant | +++ | Hypotension, titration lente obligatoire. |
+| Hématologique | surveillance | — | Agranulocytose : surveillance de la numération imposée. |
+
 **Effets cliniques.**
 
 - ↓ **perception** — Seul antipsychotique dont la supériorité dans la schizophrénie résistante est établie. *(démontré chez l'humain)*
@@ -450,6 +599,14 @@ Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 p
 | 2A | ant | +++ | Affinité subnanomolaire pour le 5-HT2A humain, et rapport de puissance in vivo 5-HT2A sur D2 de l'ordre de vingt. Ce blocage prédominant est considéré comme un facteur de l'effet sur les symptômes négatifs et du faible risque extrapyramidal aux doses modérées. |
 | 2C | ant | ++ | Affinité modérée : prise de poids intermédiaire. |
 | 7 | ant | ++ | Affinité 5-HT7 notable. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 | ant | +++ | Occupation D2 plus graduelle que celle des autres antipsychotiques de l'étude de référence ; au-delà d'un certain palier, les effets extrapyramidaux et l'hyperprolactinémie apparaissent. Le métabolite actif 9-OH-rispéridone, la palipéridone, a le même profil. |
+| alpha1 et alpha2 | ant | ++ | Hypotension orthostatique. |
+| H1 | ant | ++ | Sédation et poids intermédiaires. |
 
 **Effets cliniques.**
 
@@ -474,6 +631,14 @@ Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7
 | 1A post | — | — | Pas d'affinité mesurable. |
 | 3 | — | — | Pas d'affinité mesurable. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 et D3 | ant | +++ | Antagoniste sélectif et puissant, avec une préférence limbique par rapport au striatum. |
+| 5-HT2B | ant | +++ | Cible non décrite auparavant, mise en évidence dans le même criblage. Antagoniste, donc a priori sans risque valvulaire, contrairement aux agonistes 5-HT2B. |
+| H1, muscariniques, alpha1, transporteurs | — | — | Aucune affinité mesurable : pas de sédation, pas d'effet anticholinergique, pas de prise de poids d'origine H1. |
+
 **Effets cliniques.**
 
 - ↑ **humeur** — Efficacité antidépressive établie chez l'humain dans la dysthymie et la dépression caractérisée, à dose basse ; le mécanisme en est l'antagonisme 5-HT7, non le blocage D2 et D3. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
@@ -493,6 +658,13 @@ Comparateur du modèle : forte affinité D2, affinité 5-HT2A faible. C'est l'ab
 | 2A | ant | + | Affinité 5-HT2A inférieure à l'affinité D2, à l'inverse de tous les antipsychotiques de seconde génération : rien ne vient désinhiber les voies DA nigrostriées. |
 | 2C | — | — | Pas d'action notable : pas de prise de poids d'origine 5-HT2C. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 | ant | +++ | Blocage D2 puissant, sans contrepoids sérotoninergique. |
+| H1 | ant | + | Faible : pas de prise de poids notable. |
+
 **Effets cliniques.**
 
 - ↑ **moteur** — Syndrome extrapyramidal et dyskinésies tardives : le blocage D2 n'est pas compensé par un blocage 5-HT2A. *(démontré chez l'humain)*
@@ -511,6 +683,12 @@ Le seul antipsychotique sans aucune action dopaminergique : il traite la psychos
 | 2A | ai | +++ | Agoniste inverse sélectif : il ne se contente pas de bloquer, il réduit l'activité constitutive du récepteur. Démonstration clinique sur six semaines contre placebo dans la psychose de la maladie de Parkinson, sans aggravation de la fonction motrice, alors même qu'aucun traitement antipsychotique concomitant n'était autorisé. |
 | 2C | ai | + | Action 5-HT2C accessoire. |
 
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| D2 | — | — | Aucune action dopaminergique : c'est tout l'intérêt chez le parkinsonien. |
+
 **Effets cliniques.**
 
 - ↓ **perception** — Réduction des hallucinations et des idées délirantes de la maladie de Parkinson, significative contre placebo, avec une taille d'effet moyenne. *(démontré chez l'humain)*
@@ -527,6 +705,12 @@ Antagoniste 5-HT2A et 5-HT2C plus H1 : utilisé comme antidote, pour corriger l'
 |---|---|---|---|
 | 2A | ant | +++ | Blocage qui lève l'effet 5-HT2A : base pharmacologique de son usage dans le syndrome sérotoninergique et dans l'anorgasmie induite par les ISRS. |
 | 2C | ant | +++ | Blocage qui, avec le H1, stimule l'appétit. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| H1 | ant | +++ | Sédation et stimulation de l'appétit. |
 
 **Effets cliniques.**
 
@@ -549,6 +733,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `bagdy2001` Bagdy G, Graf M, Anheuer ZE, Modos EA, Kantor S. Anxiety-like effects induced by acute fluoxetine, sertraline or m-CPP treatment are reversed by pretreatment with the 5-HT2C receptor antagonist SB-242084 but not the 5-HT1A receptor antagonist WAY-100635. Int J Neuropsychopharmacol. 2001;4(4):399-408. [DOI](https://doi.org/10.1017/S1461145701002632) *(résumé seulement (non lu en entier))*
 - `buckland2005` Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5. [DOI](https://doi.org/10.1176/appi.ajp.162.3.613) *(résumé seulement (non lu en entier))*
 - `bymaster1996` Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96. [DOI](https://doi.org/10.1016/0893-133X%2894%2900129-N) *(résumé seulement (non lu en entier))*
+- `cass1995` Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7. [DOI](https://doi.org/10.1046/j.1471-4159.1995.65010201.x) *(résumé seulement (non lu en entier))*
 - `celada2013` Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16. [DOI](https://doi.org/10.1007/s40263-013-0071-0) *(résumé seulement (non lu en entier))*
 - `chembl2026` ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026. *(base de données, non un article)*
 - `cross2016` Cross AJ, Widzowski D, Maciag C, et al. Quetiapine and its metabolite norquetiapine: translation from in vitro pharmacology to in vivo efficacy in rodent models. Br J Pharmacol. 2016;173(1):155-66. [DOI](https://doi.org/10.1111/bph.13346) *(résumé seulement (non lu en entier))*
@@ -572,8 +757,10 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `schotte1996` Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73. [DOI](https://doi.org/10.1007/BF02245606) *(résumé seulement (non lu en entier))*
 - `stahl2009` Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46. [DOI](https://doi.org/10.1017/s1092852900024020) *(non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019)*
 - `urban2007` Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77. [DOI](https://doi.org/10.1038/sj.npp.1301071) *(résumé seulement (non lu en entier))*
+- `wayment2001` Wayment HK, Schenk JO, Sorg BA. Characterization of extracellular dopamine clearance in the medial prefrontal cortex: role of monoamine uptake and monoamine oxidase inhibition. J Neurosci. 2001;21(1):35-44. [DOI](https://doi.org/10.1523/JNEUROSCI.21-01-00035.2001) *(résumé seulement (non lu en entier))*
 - `wesolowska2006` Wesołowska A, Nikiforuk A, Stachowicz K. Potential anxiolytic and antidepressant effects of the selective 5-HT7 receptor antagonist SB 269970 after intrahippocampal administration to rats. Eur J Pharmacol. 2006;553(1-3):185-90. [DOI](https://doi.org/10.1016/j.ejphar.2006.09.064) *(résumé seulement (non lu en entier))*
 - `westenberg1999` Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10446734/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
+- `williams2004` Williams JM, Steketee JD. Characterization of dopamine transport in crude synaptosomes prepared from rat medial prefrontal cortex. J Neurosci Methods. 2004;137(2):161-5. [DOI](https://doi.org/10.1016/j.jneumeth.2004.02.022) *(résumé seulement (non lu en entier))*
 - `wood2001` Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99. [DOI](https://doi.org/10.1016/s0028-3908%2801%2900054-5) *(résumé seulement (non lu en entier))*
 
 Métadonnées et résumés issus de PubMed ; mécanismes d'action recoupés avec ChEMBL v34 (EMBL-EBI).
