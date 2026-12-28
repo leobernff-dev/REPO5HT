@@ -152,10 +152,7 @@ footer p{max-width:74ch}
         <circle cx="440" cy="214" r="4"/><circle cx="458" cy="208" r="3.4"/><circle cx="466" cy="226" r="4"/>
         <circle cx="444" cy="240" r="3.4"/><circle cx="460" cy="248" r="4"/><circle cx="430" cy="230" r="3"/>
       </g>
-      <g id="cleft" fill="#4ad7ff" opacity=".6">
-        <circle cx="508" cy="186" r="3"/><circle cx="520" cy="212" r="3"/><circle cx="512" cy="248" r="3"/>
-        <circle cx="528" cy="286" r="3"/><circle cx="506" cy="330" r="3"/><circle cx="526" cy="352" r="2.6"/>
-      </g>
+      <g id="cleft" fill="#4ad7ff"></g>
       <text x="452" y="156" text-anchor="middle" fill="#8d97b4" font-size="13" font-weight="600">Terminaison</text>
       <ellipse cx="104" cy="236" rx="52" ry="42" fill="url(#gSoma)" stroke="#3f5ba8" stroke-width="2"/>
       <path d="M62 206 L26 176 M62 266 L26 296 M104 194 L104 158" stroke="#3f5ba8" stroke-width="5" stroke-linecap="round" fill="none"/>
@@ -213,7 +210,7 @@ let DATA = null, DOM = null, RECS = null, MED = null, MOLS = null;
 const TL = ['les premiers jours', 'deux semaines', 'quatre à six semaines'];
 const PHASE = { aigu: 'surtout les premiers jours', chronique: 'surtout après quelques semaines', tous: '' };
 const ACTC = { stimulation: 'var(--stim)', blocage: 'var(--bloc)', modulation: 'var(--mod)', aucun: 'var(--faint)' };
-const ACTN = { agoniste: 'Agoniste', agoniste_partiel: 'Agoniste partiel', antagoniste: 'Antagoniste', agoniste_inverse: 'Agoniste inverse', indirect: 'Indirect, via la 5-HT', aucune: 'Aucune affinité', inhibiteur: 'Inhibiteur' };
+const ACTN = { agoniste: 'Agoniste', agoniste_partiel: 'Agoniste partiel', antagoniste: 'Antagoniste', agoniste_inverse: 'Agoniste inverse', indirect: 'Blocage du SERT', aucune: 'Aucune affinité', inhibiteur: 'Inhibiteur' };
 
 const phaseWeight = e => e.phase === 'tous' ? 1 : e.phase === 'aigu' ? [1, .7, .42][state.t] : [.3, .78, 1][state.t];
 
@@ -463,6 +460,11 @@ function fleche(x, v, couleur) {
     <path d="M ${x - 7} ${bas ? y1 - 1 : y1 + 1} L ${x + 7} ${bas ? y1 - 1 : y1 + 1} L ${x} ${yp} Z" fill="${couleur}"/></g>`;
 }
 
+// Positions fixes des billes de sérotonine dans la fente : on en affiche les n premières.
+const CLEFT = [[512,248,3],[508,186,3],[526,352,2.6],[520,212,3],[528,286,3],[506,330,3],
+  [534,168,2.6],[514,308,2.8],[530,230,2.8],[504,266,2.6],[522,372,2.6],[536,206,2.6],
+  [500,222,2.4],[532,324,2.8],[510,146,2.6],[538,262,2.4],[518,160,2.4],[502,296,2.6]];
+
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
   let h = '';
@@ -480,7 +482,10 @@ function renderDynamique() {
       + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
   }
   $('#dyn').innerHTML = h;
-  $('#cleft').setAttribute('opacity', Math.max(0.12, Math.min(1, 0.6 + ht / 90)).toFixed(2));
+  // le nombre de billes de sérotonine dans la fente suit la quantité disponible
+  const n = Math.max(1, Math.min(CLEFT.length, Math.round(4 + ht * 0.28)));
+  $('#cleft').innerHTML = CLEFT.slice(0, n).map(([x, y, r]) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.8"/>`).join('');
 }
 
 function renderNodes() {
@@ -493,15 +498,22 @@ function renderNodes() {
     g.setAttribute('class', 'node'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
     g.setAttribute('aria-label', r.nom);
     const left = r.id === '2c' ? true : r.pos.x < 350 && r.id !== '1a-auto';
-    let fill = '#0b1020', stroke = '#4ad7ff', rad = 12, bold = false, sfx = '';
+    let fill = '#0b1020', stroke = '#4ad7ff', rad = 12, bold = false, sfx = '', glyphe = '';
     if (pf) {
       const x = pf.find(p => p.recepteur === r.id), n = x ? x.intensite || 0 : 0;
       const c = x && n ? ({ stimulation: '#ff3b30', blocage: '#4ad7ff', modulation: '#b79cf5' }[x.sens_fonctionnel] || '#6e7691') : '#39415c';
       stroke = c; fill = n ? c : '#0b1020'; rad = n ? 9 + n * 2.4 : 8; bold = n >= 2;
       sfx = n ? ' ' + '+'.repeat(n) : '';
-    } else { const sel = r.id === state.rec; fill = sel ? '#4ad7ff' : '#0b1020'; rad = sel ? 15 : 12; bold = sel; }
+      glyphe = n ? ({ stimulation: '+', blocage: '\u2212', modulation: '\u00b1' }[x.sens_fonctionnel] || '') : '';
+    } else {
+      const sel = r.id === state.rec;
+      const c = state.act === 'antagoniste' ? '#4ad7ff' : '#ff3b30';
+      fill = sel ? c : '#0b1020'; stroke = sel ? c : '#4ad7ff'; rad = sel ? 15 : 12; bold = sel;
+      glyphe = sel ? (state.act === 'antagoniste' ? '\u2212' : '+') : '';
+    }
     const sub = r.id === '1a-auto' ? 'autorécepteur' : r.id === '1a-post' ? 'postsynaptique' : r.id === '1b' ? 'terminal' : '';
     g.innerHTML = `<circle cx="${r.pos.x}" cy="${r.pos.y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+      ${glyphe ? `<text x="${r.pos.x}" y="${r.pos.y + 5}" text-anchor="middle" font-size="${Math.round(rad * 1.25)}" font-weight="800" fill="#0b1020" pointer-events="none">${glyphe}</text>` : ''}
       <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="13.5" font-weight="${bold ? 800 : 600}" fill="${bold ? '#eef1f9' : '#a3abc2'}">${esc(r.sigle + sfx)}</text>
       <text x="${r.pos.x + (left ? -22 : 22)}" y="${r.pos.y + 20}" text-anchor="${left ? 'end' : 'start'}" font-size="10.5" fill="#6e7691">${sub}</text>`;
     const pick = () => { state.mode = 'recepteur'; state.rec = r.id; draw(); };
@@ -523,7 +535,7 @@ function renderMatrix() {
 function draw() {
   $('#tps-l').textContent = TL[state.t];
   $('#svgnote').textContent = state.mode === 'molecule'
-    ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge pour une stimulation, bleu pour un blocage, violet pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
+    ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
   $('#svgnote').textContent += ' La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA montrent ce que le frein 5-HT2, relayé par le GABA, fait à la dopamine et à la noradrénaline.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
