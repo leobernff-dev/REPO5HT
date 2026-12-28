@@ -14,7 +14,7 @@
   --bg:#070a12; --panel:#0e1322; --panel2:#141a2c; --line:#242c42;
   --ink:#eef1f9; --dim:#a3abc2; --faint:#6e7691;
   --ht:#4ad7ff; --da:#ffb400; --na:#ff6ec7;
-  --stim:#ff9a3c; --bloc:#4ad7ff; --mod:#b79cf5;
+  --stim:#ff3b30; --bloc:#4ad7ff; --mod:#b79cf5;
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -438,7 +438,7 @@ function renderNodes() {
     let fill = '#0b1020', stroke = '#4ad7ff', rad = 12, bold = false, sfx = '';
     if (pf) {
       const x = pf.find(p => p.recepteur === r.id), n = x ? x.intensite || 0 : 0;
-      const c = x && n ? ({ stimulation: '#ff9a3c', blocage: '#4ad7ff', modulation: '#b79cf5' }[x.sens_fonctionnel] || '#6e7691') : '#39415c';
+      const c = x && n ? ({ stimulation: '#ff3b30', blocage: '#4ad7ff', modulation: '#b79cf5' }[x.sens_fonctionnel] || '#6e7691') : '#39415c';
       stroke = c; fill = n ? c : '#0b1020'; rad = n ? 9 + n * 2.4 : 8; bold = n >= 2;
       sfx = n ? ' ' + '+'.repeat(n) : '';
     } else { const sel = r.id === state.rec; fill = sel ? '#4ad7ff' : '#0b1020'; rad = sel ? 15 : 12; bold = sel; }
@@ -465,7 +465,7 @@ function renderMatrix() {
 function draw() {
   $('#tps-l').textContent = TL[state.t];
   $('#svgnote').textContent = state.mode === 'molecule'
-    ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : orange pour une stimulation, bleu pour un blocage, violet pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
+    ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge pour une stimulation, bleu pour un blocage, violet pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
   renderNodes(); renderPanel(); renderGauges();
 }
