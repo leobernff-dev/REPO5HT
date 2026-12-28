@@ -138,7 +138,7 @@ footer p{max-width:74ch}
 
 <section class="wrap scene">
   <div class="card">
-    <svg class="synapse" viewBox="0 0 700 460" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
+    <svg class="synapse" viewBox="0 0 700 540" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
       <defs>
         <linearGradient id="gAx" x1="0" x2="1"><stop offset="0" stop-color="#2a3a6b"/><stop offset="1" stop-color="#3f5ba8"/></linearGradient>
         <radialGradient id="gSoma"><stop offset="0" stop-color="#2b4480"/><stop offset="1" stop-color="#16204a"/></radialGradient>
@@ -166,6 +166,10 @@ footer p{max-width:74ch}
       <circle cx="204" cy="392" r="30" fill="#3a2a10" stroke="#ffb400" stroke-width="2"/>
       <text x="204" y="397" text-anchor="middle" fill="#ffc94d" font-size="12" font-weight="700">DA / NA</text>
       <text x="204" y="440" text-anchor="middle" fill="#6e7691" font-size="11.5">ATV, locus coeruleus</text>
+      <rect x="18" y="456" width="664" height="76" rx="14" fill="#0d1322" stroke="#242c42"/>
+      <text x="34" y="476" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison dopaminergique et noradrénergique, cortex préfrontal</text>
+      <text x="222" y="503" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffb400">DA</text>
+      <text x="222" y="523" text-anchor="end" font-size="11.5" font-weight="700" fill="#ff6ec7">NA</text>
       <g id="dyn"></g>
     </svg>
     <p id="svgnote" class="note">Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.</p>
@@ -270,7 +274,7 @@ function horsCompte(m) {
   return out;
 }
 
-function nt() {
+function nt(brut) {
   const sum = { ht: 0, da: 0, na: 0 };
   const add = o => { for (const n of ['ht', 'da', 'na']) sum[n] += o[n]; };
   if (state.mode === 'recepteur') {
@@ -284,7 +288,7 @@ function nt() {
     const hc = horsCompte(m);
     hc.forEach(h => add(h.d));
     // le blocage des récepteurs D2 décide du résultat dopaminergique, quelle que soit la libération
-    hc.filter(h => h.gate).forEach(h => { sum.da = sum.da * h.gate.garde + h.gate.offset; });
+    if (!brut) hc.filter(h => h.gate).forEach(h => { sum.da = sum.da * h.gate.garde + h.gate.offset; });
   }
   return sum;
 }
@@ -465,6 +469,33 @@ const CLEFT = [[512,248,3],[508,186,3],[526,352,2.6],[520,212,3],[528,286,3],[50
   [534,168,2.6],[514,308,2.8],[530,230,2.8],[504,266,2.6],[522,372,2.6],[536,206,2.6],
   [500,222,2.4],[532,324,2.8],[510,146,2.6],[538,262,2.4],[518,160,2.4],[502,296,2.6]];
 
+function chip(x, y, nom, bloque, w) {
+  const c = bloque ? '#4ad7ff' : '#39415c', fg = bloque ? '#7fe3ff' : '#6e7691';
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="22" rx="7" fill="${bloque ? '#4ad7ff1f' : '#0d1322'}" stroke="${c}" stroke-width="1.5"/>
+    <text x="${x + w / 2}" y="${y + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${fg}">${nom}</text></g>`;
+}
+
+// Un transporteur est-il bloqué par la molécule affichée ?
+function transportBloque(nom) {
+  if (state.mode !== 'molecule') return false;
+  return horsModele(MOLS[state.mol]).some(h =>
+    h.cible.toUpperCase().includes(nom) && h.action === 'inhibiteur' && h.intensite);
+}
+
+// Les récepteurs D2 sont-ils bloqués ou stabilisés ?
+function etatD2() {
+  if (state.mode !== 'molecule') return null;
+  const h = horsModele(MOLS[state.mol]).find(x => /\bD2\b|\bD3\b|D4/.test(x.cible.toUpperCase()) && x.intensite);
+  if (!h) return null;
+  return h.action === 'antagoniste' ? 'D2 bloqué' : h.action === 'agoniste_partiel' ? 'D2 stabilisé' : null;
+}
+
+function billes(x0, y, n, couleur) {
+  let h = '';
+  for (let i = 0; i < n; i++) h += `<circle cx="${x0 + i * 19}" cy="${y - 4 + (i % 2 ? 3 : -3)}" r="3.2" fill="${couleur}" opacity="0.85"/>`;
+  return h;
+}
+
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
   let h = '';
@@ -486,6 +517,16 @@ function renderDynamique() {
   const n = Math.max(1, Math.min(CLEFT.length, Math.round(4 + ht * 0.28)));
   $('#cleft').innerHTML = CLEFT.slice(0, n).map(([x, y, r]) =>
     `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.8"/>`).join('');
+
+  // transporteurs, et billes de dopamine et de noradrénaline dans leur propre fente
+  const brut = nt(true), d2 = etatD2();
+  let t = chip(466, 404, 'SERT' + (transportBloque('SERT') ? ' \u2212' : ''), transportBloque('SERT'), 62)
+    + chip(34, 489, 'NET' + (transportBloque('NET') ? ' \u2212' : ''), transportBloque('NET'), 62)
+    + chip(104, 489, 'DAT' + (transportBloque('DAT') ? ' \u2212' : ''), transportBloque('DAT'), 62)
+    + billes(240, 500, Math.max(0, Math.min(14, Math.round(3 + brut.da * 0.26))), '#ffb400')
+    + billes(240, 520, Math.max(0, Math.min(14, Math.round(3 + brut.na * 0.26))), '#ff6ec7');
+  if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
+  $('#dyn').innerHTML += t;
 }
 
 function renderNodes() {
@@ -537,7 +578,7 @@ function draw() {
   $('#svgnote').textContent = state.mode === 'molecule'
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
-  $('#svgnote').textContent += ' La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA montrent ce que le frein 5-HT2, relayé par le GABA, fait à la dopamine et à la noradrénaline.';
+  $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et le nombre de billes suit la dopamine et la noradrénaline libérées. Une pastille « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA montrent ce que le frein 5-HT2, relayé par le GABA, fait à la dopamine et à la noradrénaline.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 
