@@ -152,7 +152,7 @@ footer p{max-width:74ch}
         <circle cx="440" cy="214" r="4"/><circle cx="458" cy="208" r="3.4"/><circle cx="466" cy="226" r="4"/>
         <circle cx="444" cy="240" r="3.4"/><circle cx="460" cy="248" r="4"/><circle cx="430" cy="230" r="3"/>
       </g>
-      <g fill="#4ad7ff" opacity=".6">
+      <g id="cleft" fill="#4ad7ff" opacity=".6">
         <circle cx="508" cy="186" r="3"/><circle cx="520" cy="212" r="3"/><circle cx="512" cy="248" r="3"/>
         <circle cx="528" cy="286" r="3"/><circle cx="506" cy="330" r="3"/><circle cx="526" cy="352" r="2.6"/>
       </g>
@@ -169,6 +169,7 @@ footer p{max-width:74ch}
       <circle cx="204" cy="392" r="30" fill="#3a2a10" stroke="#ffb400" stroke-width="2"/>
       <text x="204" y="397" text-anchor="middle" fill="#ffc94d" font-size="12" font-weight="700">DA / NA</text>
       <text x="204" y="440" text-anchor="middle" fill="#6e7691" font-size="11.5">ATV, locus coeruleus</text>
+      <g id="dyn"></g>
     </svg>
     <p id="svgnote" class="note">Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.</p>
 
@@ -425,6 +426,63 @@ function renderPanel() {
   });
 }
 
+// Force du frein exercé sur un autorécepteur : positive quand il est stimulé, négative quand il est bloqué.
+// Un frein stimulé s'atténue avec le temps, parce que l'autorécepteur se désensibilise ; un blocage, lui, ne se désensibilise pas.
+function frein(rid) {
+  const reste = [1, 0.45, 0.15][state.t];
+  let v = 0;
+  if (state.mode === 'recepteur') {
+    if (state.rec === rid) v = state.act === 'agoniste' ? 1 : -1;
+  } else {
+    const x = profil(MOLS[state.mol]).find(p => p.recepteur === rid);
+    if (x && x.intensite) v = (x.sens_fonctionnel === 'stimulation' ? 1 : x.sens_fonctionnel === 'blocage' ? -1 : 0) * x.intensite / 3;
+  }
+  return v > 0 ? v * reste : v;
+}
+
+// Ce que les hétérorécepteurs 5-HT2 font seuls à la dopamine et à la noradrénaline, par le relais GABA.
+function croise() {
+  const s = { da: 0, na: 0 };
+  const prendre = (rid, sens, k) => { const o = ntFor(rid, sens, k); s.da += o.da; s.na += o.na; };
+  if (state.mode === 'recepteur') {
+    if (state.rec === '2a' || state.rec === '2c') prendre(state.rec, state.act === 'antagoniste' ? 'blocage' : 'stimulation', 1);
+  } else {
+    profil(MOLS[state.mol]).forEach(x => {
+      if ((x.recepteur === '2a' || x.recepteur === '2c') && x.intensite && x.sens_fonctionnel !== 'aucun')
+        prendre(x.recepteur, x.sens_fonctionnel, x.intensite / 3 * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1));
+    });
+  }
+  return s;
+}
+
+function fleche(x, v, couleur) {
+  if (Math.abs(v) < 1.5) return '';
+  const m = Math.min(1, Math.abs(v) / 26), bas = v < 0, o = (0.45 + 0.55 * m).toFixed(2), w = (3 + 3 * m).toFixed(1);
+  const y0 = bas ? 326 : 362, y1 = bas ? 352 : 336, yp = bas ? 362 : 326;
+  return `<g opacity="${o}"><line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${couleur}" stroke-width="${w}" stroke-linecap="round"/>
+    <path d="M ${x - 7} ${bas ? y1 - 1 : y1 + 1} L ${x + 7} ${bas ? y1 - 1 : y1 + 1} L ${x} ${yp} Z" fill="${couleur}"/></g>`;
+}
+
+function renderDynamique() {
+  const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
+  let h = '';
+  if (Math.abs(f) > 0.06) {
+    const pose = f > 0, o = Math.min(1, Math.abs(f)).toFixed(2);
+    const sous = pose ? ['frein actif', 'frein qui se lève', 'frein presque levé'][state.t] : 'frein bloqué d\u2019emblée';
+    h += `<g opacity="${o}">
+      <line x1="196" y1="214" x2="196" y2="258" stroke="${pose ? '#ff3b30' : '#4ad7ff'}" stroke-width="7" stroke-linecap="round"${pose ? '' : ' stroke-dasharray="5 7"'}/>
+      ${pose ? '' : '<line x1="180" y1="262" x2="212" y2="210" stroke="#4ad7ff" stroke-width="3" stroke-linecap="round"/>'}
+      <text x="196" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="${pose ? '#ff6b61' : '#7fe3ff'}">${sous}</text>
+      <text x="196" y="297" text-anchor="middle" font-size="10.5" fill="#6e7691">autorécepteur 5-HT1A</text></g>`;
+  }
+  if (Math.abs(cr.da) > 1.5 || Math.abs(cr.na) > 1.5) {
+    h += `<text x="234" y="312" text-anchor="middle" font-size="11" fill="#8d97b4">frein 5-HT2</text>`
+      + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
+  }
+  $('#dyn').innerHTML = h;
+  $('#cleft').setAttribute('opacity', Math.max(0.12, Math.min(1, 0.6 + ht / 90)).toFixed(2));
+}
+
 function renderNodes() {
   const svg = $('svg.synapse');
   svg.querySelectorAll('.node').forEach(n => n.remove());
@@ -467,7 +525,8 @@ function draw() {
   $('#svgnote').textContent = state.mode === 'molecule'
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge pour une stimulation, bleu pour un blocage, violet pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
-  renderNodes(); renderPanel(); renderGauges();
+  $('#svgnote').textContent += ' La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA montrent ce que le frein 5-HT2, relayé par le GABA, fait à la dopamine et à la noradrénaline.';
+  renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 
 function boot(d, med) {
