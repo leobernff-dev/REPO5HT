@@ -1,15 +1,42 @@
 {
   "_lecture": "Base de données du modèle 5-HT. dom = domaine clinique, dir = sens de l'effet, force 1-3 = ampleur qualitative (+/++/+++), phase = aigu | chronique | tous, preuve = etabli | probable. nt = variation relative de la neurotransmission corticale (5-HT, DA, NA) à occupation maximale, en aigu puis après adaptation.",
   "domaines": {
-    "humeur": { "nom": "Humeur", "couleur": "#ffb400" },
-    "anxiete": { "nom": "Anxiété", "couleur": "#a855f7" },
-    "sommeil": { "nom": "Sommeil", "couleur": "#4a8bff" },
-    "appetit": { "nom": "Appétit / poids", "couleur": "#ff7a1a" },
-    "cognition": { "nom": "Cognition", "couleur": "#22d3ee" },
-    "perception": { "nom": "Perception / psychose", "couleur": "#ff4fa3" },
-    "moteur": { "nom": "Moteur (SEP)", "couleur": "#9ede3a" },
-    "digestif": { "nom": "Digestif / nausées", "couleur": "#12c99a" },
-    "sexualite": { "nom": "Sexualité", "couleur": "#ff5a6e" }
+    "humeur": {
+      "nom": "Humeur",
+      "couleur": "#ffb400"
+    },
+    "anxiete": {
+      "nom": "Anxiété",
+      "couleur": "#a855f7"
+    },
+    "sommeil": {
+      "nom": "Sommeil",
+      "couleur": "#4a8bff"
+    },
+    "appetit": {
+      "nom": "Appétit / poids",
+      "couleur": "#ff7a1a"
+    },
+    "cognition": {
+      "nom": "Cognition",
+      "couleur": "#22d3ee"
+    },
+    "perception": {
+      "nom": "Perception / psychose",
+      "couleur": "#ff4fa3"
+    },
+    "moteur": {
+      "nom": "Moteur (SEP)",
+      "couleur": "#9ede3a"
+    },
+    "digestif": {
+      "nom": "Digestif / nausées",
+      "couleur": "#12c99a"
+    },
+    "sexualite": {
+      "nom": "Sexualité",
+      "couleur": "#ff5a6e"
+    }
   },
   "recepteurs": [
     {
@@ -21,24 +48,90 @@
       "localisation": "Corps cellulaire et dendrites des neurones sérotoninergiques du raphé dorsal",
       "role": "Frein de la décharge des neurones 5-HT : plus il est stimulé, moins de sérotonine est libérée dans tout le cerveau.",
       "retrocontrole": "C'est la boucle centrale du délai d'action des antidépresseurs. Un ISRS augmente d'abord la 5-HT dans le raphé lui-même, ce qui stimule cet autorécepteur et freine la décharge : la 5-HT corticale monte peu. Après deux à quatre semaines l'autorécepteur se désensibilise, le frein se lève et la 5-HT corticale monte vraiment.",
-      "pos": { "x": 152, "y": 196 },
+      "pos": {
+        "x": 152,
+        "y": 196
+      },
       "agoniste": {
         "mecanisme": "Hyperpolarise le neurone du raphé et réduit sa fréquence de décharge, donc la libération terminale de 5-HT.",
-        "meds": ["Buspirone (agoniste partiel)", "Gépirone", "Aripiprazole et brexpiprazole (agonistes partiels)"],
-        "nt": { "aigu": { "ht": -38, "da": 0, "na": 0 }, "chronique": { "ht": -14, "da": 0, "na": 0 } },
+        "meds": [
+          "Buspirone (agoniste partiel)",
+          "Gépirone",
+          "Aripiprazole et brexpiprazole (agonistes partiels)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": -38,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": -14,
+            "da": 0,
+            "na": 0
+          }
+        },
         "effets": [
-          { "dom": "anxiete", "dir": "down", "txt": "Anxiolyse, mais seulement après deux à quatre semaines", "force": 2, "phase": "chronique", "preuve": "etabli" },
-          { "dom": "humeur", "dir": "down", "txt": "Aucun bénéfice thymique rapide : la 5-HT corticale baisse d'abord", "force": 1, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "sexualite", "dir": "up", "txt": "Pas de dysfonction sexuelle ajoutée, contrairement aux ISRS", "force": 1, "phase": "tous", "preuve": "etabli" }
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Anxiolyse, mais seulement après deux à quatre semaines",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Aucun bénéfice thymique rapide : la 5-HT corticale baisse d'abord",
+            "force": 1,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "up",
+            "txt": "Pas de dysfonction sexuelle ajoutée, contrairement aux ISRS",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "etabli"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Lève le frein du raphé : la décharge sérotoninergique et la libération terminale augmentent plus vite.",
-        "meds": ["Pindolol (utilisé hors AMM en potentialisation d'un ISRS)"],
-        "nt": { "aigu": { "ht": 24, "da": 0, "na": 0 }, "chronique": { "ht": 10, "da": 0, "na": 0 } },
+        "meds": [
+          "Pindolol (utilisé hors AMM en potentialisation d'un ISRS)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 24,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": 10,
+            "da": 0,
+            "na": 0
+          }
+        },
         "effets": [
-          { "dom": "humeur", "dir": "up", "txt": "Accélère la réponse antidépressive d'un ISRS en court-circuitant le frein initial", "force": 2, "phase": "aigu", "preuve": "probable" },
-          { "dom": "anxiete", "dir": "up", "txt": "Montée plus rapide de la 5-HT, donc anxiété et agitation initiales plus marquées", "force": 1, "phase": "aigu", "preuve": "probable" }
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Accélère la réponse antidépressive d'un ISRS en court-circuitant le frein initial",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "probable"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Montée plus rapide de la 5-HT, donc anxiété et agitation initiales plus marquées",
+            "force": 1,
+            "phase": "aigu",
+            "preuve": "probable"
+          }
         ]
       }
     },
@@ -51,27 +144,136 @@
       "localisation": "Cortex préfrontal, hippocampe, amygdale, septum",
       "role": "Médiateur principal de l'effet anxiolytique et antidépresseur de la sérotonine.",
       "retrocontrole": "Ne se désensibilise pas comme l'autorécepteur : son activation reste efficace dans la durée, ce qui explique que le bénéfice clinique se maintienne.",
-      "pos": { "x": 566, "y": 150 },
+      "pos": {
+        "x": 566,
+        "y": 150
+      },
       "agoniste": {
-        "mecanisme": "Dans le cortex préfrontal, inhibe des interneurones et facilite la décharge pyramidale, ce qui augmente la libération de dopamine et de noradrénaline ; dans l'hippocampe, soutient la neurogenèse.",
-        "meds": ["Buspirone", "Vortioxétine (agoniste)", "Vilazodone", "Aripiprazole et brexpiprazole (agonistes partiels)"],
-        "nt": { "aigu": { "ht": 0, "da": 7, "na": 6 }, "chronique": { "ht": 0, "da": 9, "na": 7 } },
+        "mecanisme": "Dans le cortex préfrontal, inhibe des interneurones et facilite la décharge pyramidale, ce qui augmente la libération de dopamine ; dans l'hippocampe, soutient la neurogenèse. Chez le rat, l'antagoniste 5-HT1A WAY-100635 supprime en grande partie la hausse de dopamine corticale produite par la clozapine, la mirtazapine ou la quétiapine : c'est bien cette voie qui la porte.",
+        "meds": [
+          "Buspirone",
+          "Vortioxétine (agoniste)",
+          "Vilazodone",
+          "Aripiprazole et brexpiprazole (agonistes partiels)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 7,
+            "na": 6
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 9,
+            "na": 7
+          }
+        },
         "effets": [
-          { "dom": "anxiete", "dir": "down", "txt": "Effet anxiolytique, cœur de l'action des sérotoninergiques", "force": 3, "phase": "tous", "preuve": "etabli" },
-          { "dom": "humeur", "dir": "up", "txt": "Effet antidépresseur, avec soutien de la neurogenèse hippocampique", "force": 3, "phase": "chronique", "preuve": "etabli" },
-          { "dom": "cognition", "dir": "up", "txt": "Libération préfrontale de dopamine et de noradrénaline", "force": 1, "phase": "tous", "preuve": "probable" },
-          { "dom": "sexualite", "dir": "up", "txt": "Atténue la dysfonction sexuelle induite par les ISRS", "force": 2, "phase": "tous", "preuve": "probable" }
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique, cœur de l'action des sérotoninergiques",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur, avec soutien de la neurogenèse hippocampique",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Augmente la dopamine du cortex préfrontal : voie que plusieurs auteurs tiennent pour le cœur de l'effet antidépresseur",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "probable"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Dopamine et noradrénaline préfrontales en hausse : vigilance et motivation",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "probable"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "up",
+            "txt": "Atténue la dysfonction sexuelle induite par les ISRS",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "probable"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Bloque la cible anxiolytique de la sérotonine : aucune molécule psychiatrique ne recherche cet effet.",
-        "meds": ["Aucun médicament utilisé pour cela ; propriété parasite de certaines molécules"],
-        "nt": { "aigu": { "ht": 0, "da": -6, "na": -5 }, "chronique": { "ht": 0, "da": -7, "na": -6 } },
+        "meds": [
+          "Aucun médicament utilisé pour cela ; propriété parasite de certaines molécules"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": -6,
+            "na": -5
+          },
+          "chronique": {
+            "ht": 0,
+            "da": -7,
+            "na": -6
+          }
+        },
         "effets": [
-          { "dom": "anxiete", "dir": "up", "txt": "Supprime l'anxiolyse sérotoninergique", "force": 2, "phase": "tous", "preuve": "etabli" },
-          { "dom": "humeur", "dir": "down", "txt": "Bloque la voie antidépressive principale", "force": 2, "phase": "chronique", "preuve": "probable" }
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Supprime l'anxiolyse sérotoninergique",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Bloque la voie antidépressive principale",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "probable"
+          }
         ]
-      }
+      },
+      "references": [
+        {
+          "id": "rollema1997",
+          "citation": "Rollema H, Lu Y, Schmidt AW, Zorn SH. Clozapine increases dopamine release in prefrontal cortex by 5-HT1A receptor activation. Eur J Pharmacol. 1997;338(2):R3-5.",
+          "doi": "10.1016/s0014-2999(97)81951-6",
+          "pmid": "9456005"
+        },
+        {
+          "id": "nakayama2004",
+          "citation": "Nakayama K, Sakurai T, Katsu H. Mirtazapine increases dopamine release in prefrontal cortex by 5-HT1A receptor activation. Brain Res Bull. 2004;63(3):237-41.",
+          "doi": "10.1016/j.brainresbull.2004.02.007",
+          "pmid": "15145142"
+        },
+        {
+          "id": "ichikawa2002",
+          "citation": "Ichikawa J, Li Z, Dai J, Meltzer HY. Atypical antipsychotic drugs, quetiapine, iloperidone, and melperone, preferentially increase dopamine and acetylcholine release in rat medial prefrontal cortex: role of 5-HT1A receptor agonism. Brain Res. 2002;956(2):349-57.",
+          "doi": "10.1016/s0006-8993(02)03570-9",
+          "pmid": "12445705"
+        },
+        {
+          "id": "morita2011",
+          "citation": "Morita M, Nakayama K. Mirtazapine in combination with perospirone synergistically enhances dopamine release in the rat prefrontal cortex via 5-HT1A receptor activation. Psychiatry Clin Neurosci. 2011;65(3):246-53.",
+          "doi": "10.1111/j.1440-1819.2011.02191.x",
+          "pmid": "21507131"
+        }
+      ],
+      "reserve": "Ces démonstrations sont des microdialyses chez le rat. La hausse de dopamine préfrontale par le 5-HT1A est solide ; dire qu'elle est à elle seule le véritable effet antidépresseur reste une hypothèse de travail, non démontrée chez l'humain."
     },
     {
       "id": "1b",
@@ -82,22 +284,72 @@
       "localisation": "Terminaisons sérotoninergiques (autorécepteur) et terminaisons GABA, glutamate et acétylcholine (hétérorécepteur)",
       "role": "Frein local de la libération, situé sur la terminaison et non sur le corps cellulaire.",
       "retrocontrole": "Se désensibilise lui aussi sous ISRS prolongé, ce qui contribue à la montée différée de la sérotonine corticale. Le bloquer d'emblée produit le même résultat sans attendre.",
-      "pos": { "x": 480, "y": 180 },
+      "pos": {
+        "x": 480,
+        "y": 180
+      },
       "agoniste": {
         "mecanisme": "Réduit la quantité de sérotonine libérée à chaque potentiel d'action, au niveau même de la terminaison.",
-        "meds": ["Triptans (usage migraineux, peu de pénétration centrale)"],
-        "nt": { "aigu": { "ht": -22, "da": 0, "na": 0 }, "chronique": { "ht": -9, "da": 0, "na": 0 } },
+        "meds": [
+          "Triptans (usage migraineux, peu de pénétration centrale)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": -22,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": -9,
+            "da": 0,
+            "na": 0
+          }
+        },
         "effets": [
-          { "dom": "humeur", "dir": "down", "txt": "Moins de sérotonine disponible dans la fente synaptique", "force": 1, "phase": "aigu", "preuve": "probable" }
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Moins de sérotonine disponible dans la fente synaptique",
+            "force": 1,
+            "phase": "aigu",
+            "preuve": "probable"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Supprime le frein terminal : chaque potentiel d'action libère davantage de sérotonine.",
-        "meds": ["Vortioxétine (agoniste partiel, donc frein atténué)"],
-        "nt": { "aigu": { "ht": 18, "da": 0, "na": 0 }, "chronique": { "ht": 24, "da": 2, "na": 2 } },
+        "meds": [
+          "Vortioxétine (agoniste partiel, donc frein atténué)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 18,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": 24,
+            "da": 2,
+            "na": 2
+          }
+        },
         "effets": [
-          { "dom": "humeur", "dir": "up", "txt": "Renforce la transmission sérotoninergique par-dessus l'effet d'un ISRS", "force": 2, "phase": "tous", "preuve": "probable" },
-          { "dom": "cognition", "dir": "up", "txt": "Désinhibe la libération corticale d'acétylcholine et de glutamate", "force": 1, "phase": "chronique", "preuve": "probable" }
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Renforce la transmission sérotoninergique par-dessus l'effet d'un ISRS",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "probable"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Désinhibe la libération corticale d'acétylcholine et de glutamate",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          }
         ]
       }
     },
@@ -110,29 +362,132 @@
       "localisation": "Neurones pyramidaux de la couche V du cortex, et voie nigrostriée (frein de la dopamine)",
       "role": "Récepteur excitateur dont le blocage fait la différence entre antipsychotiques de première et de deuxième génération.",
       "retrocontrole": "Sous ISRS, l'excès de sérotonine stimule ce récepteur : c'est l'origine de l'insomnie, de l'agitation, de l'akathisie et d'une partie de la dysfonction sexuelle des premières semaines. Une désensibilisation partielle explique que ces effets s'atténuent souvent.",
-      "pos": { "x": 566, "y": 226 },
+      "pos": {
+        "x": 566,
+        "y": 226
+      },
       "agoniste": {
         "mecanisme": "Excite les pyramidales corticales et augmente la libération locale de glutamate.",
-        "meds": ["Psilocybine et LSD (recherche clinique)", "Stimulation indirecte par tout ISRS"],
-        "nt": { "aigu": { "ht": 0, "da": 7, "na": 5 }, "chronique": { "ht": 0, "da": 4, "na": 3 } },
+        "meds": [
+          "Psilocybine et LSD (recherche clinique)",
+          "Stimulation indirecte par tout ISRS"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 7,
+            "na": 5
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 4,
+            "na": 3
+          }
+        },
         "effets": [
-          { "dom": "perception", "dir": "up", "txt": "Modification de la perception, effet psychédélique", "force": 3, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "sommeil", "dir": "down", "txt": "Insomnie, réduction du sommeil lent profond", "force": 2, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "anxiete", "dir": "up", "txt": "Anxiété et agitation de début de traitement", "force": 2, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "moteur", "dir": "up", "txt": "Akathisie, par frein de la dopamine nigrostriée", "force": 1, "phase": "aigu", "preuve": "probable" },
-          { "dom": "sexualite", "dir": "down", "txt": "Contribution à la dysfonction sexuelle des ISRS", "force": 2, "phase": "tous", "preuve": "etabli" }
+          {
+            "dom": "perception",
+            "dir": "up",
+            "txt": "Modification de la perception, effet psychédélique",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Insomnie, réduction du sommeil lent profond",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Anxiété et agitation de début de traitement",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "moteur",
+            "dir": "up",
+            "txt": "Akathisie, par frein de la dopamine nigrostriée",
+            "force": 1,
+            "phase": "aigu",
+            "preuve": "probable"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "down",
+            "txt": "Contribution à la dysfonction sexuelle des ISRS",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "etabli"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Lève l'excitation corticale et le frein sérotoninergique sur la dopamine nigrostriée. Certaines molécules sont des agonistes inverses : elles éteignent en plus l'activité constitutive du récepteur.",
-        "meds": ["Mirtazapine", "Trazodone", "Quétiapine et olanzapine", "Pimavansérine (agoniste inverse)"],
-        "nt": { "aigu": { "ht": 0, "da": 11, "na": 3 }, "chronique": { "ht": 0, "da": 12, "na": 4 } },
+        "meds": [
+          "Mirtazapine",
+          "Trazodone",
+          "Quétiapine et olanzapine",
+          "Pimavansérine (agoniste inverse)"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 11,
+            "na": 3
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 12,
+            "na": 4
+          }
+        },
         "effets": [
-          { "dom": "sommeil", "dir": "up", "txt": "Augmentation du sommeil lent profond et de sa continuité", "force": 3, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "perception", "dir": "down", "txt": "Réduction des hallucinations, y compris dans la psychose de la maladie de Parkinson", "force": 2, "phase": "chronique", "preuve": "etabli" },
-          { "dom": "moteur", "dir": "down", "txt": "Moins de symptômes extrapyramidaux pour un même blocage D2", "force": 2, "phase": "tous", "preuve": "etabli" },
-          { "dom": "anxiete", "dir": "down", "txt": "Effet anxiolytique et sédatif", "force": 2, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "sexualite", "dir": "up", "txt": "Corrige en partie la dysfonction sexuelle d'un ISRS associé", "force": 2, "phase": "tous", "preuve": "probable" }
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Augmentation du sommeil lent profond et de sa continuité",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "perception",
+            "dir": "down",
+            "txt": "Réduction des hallucinations, y compris dans la psychose de la maladie de Parkinson",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "moteur",
+            "dir": "down",
+            "txt": "Moins de symptômes extrapyramidaux pour un même blocage D2",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique et sédatif",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "up",
+            "txt": "Corrige en partie la dysfonction sexuelle d'un ISRS associé",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "probable"
+          }
         ]
       }
     },
@@ -145,28 +500,126 @@
       "localisation": "Interneurones GABA de l'aire tegmentale ventrale et du locus coeruleus, hypothalamus, plexus choroïde",
       "role": "Frein sérotoninergique sur la dopamine et la noradrénaline : la sérotonine excite un interneurone GABA, qui inhibe le neurone dopaminergique ou noradrénergique.",
       "retrocontrole": "Un ISRS stimule ce récepteur et renforce donc le frein GABA sur la dopamine et la noradrénaline préfrontales : c'est un mécanisme crédible de l'émoussement affectif et de la perte de motivation sous ISRS. Le bloquer produit l'inverse.",
-      "pos": { "x": 368, "y": 366 },
+      "pos": {
+        "x": 368,
+        "y": 366
+      },
       "agoniste": {
         "mecanisme": "Excite l'interneurone GABA, qui inhibe les neurones dopaminergiques et noradrénergiques, et active les voies hypothalamiques de la satiété.",
-        "meds": ["Lorcasérine (retirée du marché)", "Fenfluramine (épilepsie)", "Stimulation indirecte par tout ISRS"],
-        "nt": { "aigu": { "ht": 0, "da": -27, "na": -20 }, "chronique": { "ht": 0, "da": -20, "na": -15 } },
+        "meds": [
+          "Lorcasérine (retirée du marché)",
+          "Fenfluramine (épilepsie)",
+          "Stimulation indirecte par tout ISRS"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": -27,
+            "na": -20
+          },
+          "chronique": {
+            "ht": 0,
+            "da": -20,
+            "na": -15
+          }
+        },
         "effets": [
-          { "dom": "appetit", "dir": "down", "txt": "Baisse de l'appétit et du poids", "force": 2, "phase": "tous", "preuve": "etabli" },
-          { "dom": "anxiete", "dir": "up", "txt": "Anxiété aiguë, bien démontrée chez l'humain", "force": 2, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "humeur", "dir": "down", "txt": "Émoussement affectif et perte de motivation, par frein dopaminergique", "force": 2, "phase": "chronique", "preuve": "probable" },
-          { "dom": "cognition", "dir": "down", "txt": "Moins de dopamine et de noradrénaline préfrontales, donc moins de vigilance", "force": 1, "phase": "chronique", "preuve": "probable" }
+          {
+            "dom": "appetit",
+            "dir": "down",
+            "txt": "Baisse de l'appétit et du poids",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Anxiété aiguë, bien démontrée chez l'humain",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Émoussement affectif et perte de motivation, par frein dopaminergique",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "probable"
+          },
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Moins de dopamine et de noradrénaline préfrontales, donc moins de vigilance",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Supprime le frein GABA : la dopamine et la noradrénaline préfrontales remontent. C'est l'un des rares mécanismes qui augmente ces deux transmetteurs sans agir sur leur transporteur.",
-        "meds": ["Mirtazapine et miansérine", "Agomélatine", "Quétiapine et olanzapine", "Fluoxétine à posologie élevée", "Trazodone"],
-        "nt": { "aigu": { "ht": 0, "da": 28, "na": 22 }, "chronique": { "ht": 0, "da": 30, "na": 24 } },
+        "meds": [
+          "Mirtazapine et miansérine",
+          "Agomélatine",
+          "Quétiapine et olanzapine",
+          "Fluoxétine à posologie élevée",
+          "Trazodone"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 28,
+            "na": 22
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 30,
+            "na": 24
+          }
+        },
         "effets": [
-          { "dom": "humeur", "dir": "up", "txt": "Effet antidépresseur par désinhibition dopaminergique et noradrénergique", "force": 3, "phase": "chronique", "preuve": "etabli" },
-          { "dom": "appetit", "dir": "up", "txt": "Augmentation de l'appétit et prise de poids, effet limitant du traitement", "force": 3, "phase": "tous", "preuve": "etabli" },
-          { "dom": "anxiete", "dir": "down", "txt": "Effet anxiolytique", "force": 2, "phase": "tous", "preuve": "probable" },
-          { "dom": "cognition", "dir": "up", "txt": "Meilleure vigilance et meilleure motivation", "force": 1, "phase": "chronique", "preuve": "probable" },
-          { "dom": "sommeil", "dir": "up", "txt": "Contribue à l'effet hypnotique, en association avec le blocage 5-HT2A et H1", "force": 1, "phase": "aigu", "preuve": "probable" }
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur par désinhibition dopaminergique et noradrénergique",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "appetit",
+            "dir": "up",
+            "txt": "Augmentation de l'appétit et prise de poids, effet limitant du traitement",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "probable"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Meilleure vigilance et meilleure motivation",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Contribue à l'effet hypnotique, en association avec le blocage 5-HT2A et H1",
+            "force": 1,
+            "phase": "aigu",
+            "preuve": "probable"
+          }
         ]
       }
     },
@@ -179,24 +632,90 @@
       "localisation": "Area postrema, nerf vague, tube digestif, et interneurones GABA corticaux",
       "role": "Seul récepteur sérotoninergique à réponse immédiate : il explique les effets digestifs des sérotoninergiques dès la première prise.",
       "retrocontrole": "Sa désensibilisation partielle rend compte de la nausée des premiers jours sous ISRS, qui s'estompe ensuite sans changer de dose.",
-      "pos": { "x": 566, "y": 356 },
+      "pos": {
+        "x": 566,
+        "y": 356
+      },
       "agoniste": {
         "mecanisme": "Dépolarise les afférences vagales et l'area postrema ; dans le cortex, excite des interneurones GABA qui freinent les pyramidales.",
-        "meds": ["Stimulation indirecte par tout ISRS, dès la première prise"],
-        "nt": { "aigu": { "ht": 0, "da": 0, "na": 0 }, "chronique": { "ht": 0, "da": 0, "na": 0 } },
+        "meds": [
+          "Stimulation indirecte par tout ISRS, dès la première prise"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 0,
+            "na": 0
+          }
+        },
         "effets": [
-          { "dom": "digestif", "dir": "up", "txt": "Nausées, vomissements, diarrhée des premiers jours", "force": 3, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "cognition", "dir": "down", "txt": "Frein GABA sur les pyramidales corticales", "force": 1, "phase": "tous", "preuve": "probable" }
+          {
+            "dom": "digestif",
+            "dir": "up",
+            "txt": "Nausées, vomissements, diarrhée des premiers jours",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Frein GABA sur les pyramidales corticales",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "probable"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Bloque la voie vagale de la nausée, et lève en même temps le frein GABA cortical, ce qui augmente l'acétylcholine et le glutamate.",
-        "meds": ["Mirtazapine et miansérine", "Vortioxétine", "Ondansétron"],
-        "nt": { "aigu": { "ht": 0, "da": 0, "na": 0 }, "chronique": { "ht": 0, "da": 3, "na": 2 } },
+        "meds": [
+          "Mirtazapine et miansérine",
+          "Vortioxétine",
+          "Ondansétron"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": 0,
+            "da": 3,
+            "na": 2
+          }
+        },
         "effets": [
-          { "dom": "digestif", "dir": "down", "txt": "Effet antiémétique franc, et tolérance digestive nettement meilleure", "force": 3, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "digestif", "dir": "up", "txt": "Constipation possible par ralentissement du transit", "force": 1, "phase": "tous", "preuve": "etabli" },
-          { "dom": "cognition", "dir": "up", "txt": "Libération corticale d'acétylcholine et de glutamate", "force": 1, "phase": "chronique", "preuve": "probable" }
+          {
+            "dom": "digestif",
+            "dir": "down",
+            "txt": "Effet antiémétique franc, et tolérance digestive nettement meilleure",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "digestif",
+            "dir": "up",
+            "txt": "Constipation possible par ralentissement du transit",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Libération corticale d'acétylcholine et de glutamate",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          }
         ]
       }
     },
@@ -209,24 +728,91 @@
       "localisation": "Noyau suprachiasmatique, thalamus, hippocampe, cortex préfrontal",
       "role": "Récepteur des rythmes circadiens et du sommeil paradoxal, devenu une cible explicite des molécules récentes.",
       "retrocontrole": "Le bloquer augmente la libération de sérotonine et de glutamate dans le cortex préfrontal, ce qui ajoute un effet antidépresseur indépendant du transporteur.",
-      "pos": { "x": 566, "y": 292 },
+      "pos": {
+        "x": 566,
+        "y": 292
+      },
       "agoniste": {
         "mecanisme": "Active la voie AMP cyclique dans l'horloge circadienne et allonge le sommeil paradoxal.",
-        "meds": ["Aucune molécule psychiatrique ne recherche cet effet"],
-        "nt": { "aigu": { "ht": 0, "da": 0, "na": 0 }, "chronique": { "ht": -4, "da": -3, "na": 0 } },
+        "meds": [
+          "Aucune molécule psychiatrique ne recherche cet effet"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 0,
+            "da": 0,
+            "na": 0
+          },
+          "chronique": {
+            "ht": -4,
+            "da": -3,
+            "na": 0
+          }
+        },
         "effets": [
-          { "dom": "sommeil", "dir": "down", "txt": "Sommeil paradoxal augmenté et rythme circadien décalé", "force": 1, "phase": "tous", "preuve": "probable" }
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Sommeil paradoxal augmenté et rythme circadien décalé",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "probable"
+          }
         ]
       },
       "antagoniste": {
         "mecanisme": "Normalise le sommeil paradoxal, resynchronise l'horloge circadienne et augmente la transmission préfrontale.",
-        "meds": ["Vortioxétine", "Lurasidone", "Amisulpride à faible posologie", "Quétiapine"],
-        "nt": { "aigu": { "ht": 5, "da": 6, "na": 3 }, "chronique": { "ht": 8, "da": 8, "na": 4 } },
+        "meds": [
+          "Vortioxétine",
+          "Lurasidone",
+          "Amisulpride à faible posologie",
+          "Quétiapine"
+        ],
+        "nt": {
+          "aigu": {
+            "ht": 5,
+            "da": 6,
+            "na": 3
+          },
+          "chronique": {
+            "ht": 8,
+            "da": 8,
+            "na": 4
+          }
+        },
         "effets": [
-          { "dom": "humeur", "dir": "up", "txt": "Effet antidépresseur propre, indépendant du transporteur de la sérotonine", "force": 2, "phase": "chronique", "preuve": "probable" },
-          { "dom": "sommeil", "dir": "up", "txt": "Allongement de la latence du sommeil paradoxal, qui revient vers la normale", "force": 2, "phase": "aigu", "preuve": "etabli" },
-          { "dom": "cognition", "dir": "up", "txt": "Amélioration de la mémoire et de l'apprentissage", "force": 1, "phase": "chronique", "preuve": "probable" },
-          { "dom": "anxiete", "dir": "down", "txt": "Effet anxiolytique", "force": 1, "phase": "chronique", "preuve": "probable" }
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur propre, indépendant du transporteur de la sérotonine",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "probable"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Allongement de la latence du sommeil paradoxal, qui revient vers la normale",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "etabli"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Amélioration de la mémoire et de l'apprentissage",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique",
+            "force": 1,
+            "phase": "chronique",
+            "preuve": "probable"
+          }
         ]
       }
     }

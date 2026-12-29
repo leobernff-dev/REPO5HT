@@ -60,7 +60,8 @@ b.v{color:var(--ink);font-weight:600}
 .track{position:relative;height:14px;border-radius:8px;background:#ffffff12;overflow:hidden}
 .track i{position:absolute;inset-block:0;display:block;border-radius:8px;transition:left .3s,width .3s}
 .base{position:absolute;inset-block:-4px;left:50%;width:2px;background:#ffffff3d}
-.gauge .vl{font-size:13px;color:var(--dim);width:7.6em;text-align:right}
+.gauge .vl{font-size:13.5px;color:var(--dim);width:8.6em;text-align:right;line-height:1.25}
+.gauge .vl em{display:block;font-style:normal;font-size:11px;color:var(--faint)}
 
 .ph{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-bottom:10px}
 .ph h2{font-size:clamp(22px,2.5vw,29px)}
@@ -167,7 +168,7 @@ footer p{max-width:74ch}
       <text x="204" y="397" text-anchor="middle" fill="#ffc94d" font-size="12" font-weight="700">DA / NA</text>
       <text x="204" y="440" text-anchor="middle" fill="#6e7691" font-size="11.5">ATV, locus coeruleus</text>
       <rect x="18" y="456" width="664" height="76" rx="14" fill="#0d1322" stroke="#242c42"/>
-      <text x="34" y="476" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison dopaminergique et noradrénergique, cortex préfrontal</text>
+      <text x="34" y="476" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison DA / NA du cortex préfrontal — 6 billes vides = sans traitement</text>
       <text x="222" y="503" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffb400">DA</text>
       <text x="222" y="523" text-anchor="end" font-size="11.5" font-weight="700" fill="#ff6ec7">NA</text>
       <g id="dyn"></g>
@@ -208,7 +209,12 @@ footer p{max-width:74ch}
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state = { mode: 'recepteur', rec: '1a-post', act: 'agoniste', mol: 'mirtazapine', t: 0 };
+const state = { mode: 'recepteur', rec: '1a-post', act: 'agoniste', mol: 'mirtazapine', t: 0, dose: 1 };
+const DOSEL = ['faible', 'moyenne', 'haute'];
+// À dose faible, seules les cibles de plus forte affinité sont occupées ; à dose haute, les plus faibles entrent en jeu.
+const effDose = i => Math.max(0, Math.min(3, (i || 0) + state.dose - 1));
+// Pour le calcul, la dose haute dépasse le plafond d'affichage : une cible déjà à +++ agit encore plus fort.
+const effNum = i => Math.max(0, (i || 0) + state.dose - 1) / 3;
 let DATA = null, DOM = null, RECS = null, MED = null, MOLS = null;
 
 const TL = ['les premiers jours', 'deux semaines', 'quatre à six semaines'];
@@ -223,14 +229,15 @@ function profil(m) {
   const out = new Map();
   base.forEach(x => out.set(x.recepteur, Object.assign({}, x, { _h: true })));
   (m.recepteurs || []).forEach(x => out.set(x.recepteur, x));
-  return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean);
+  return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean)
+    .map(x => Object.assign({}, x, { eff: effDose(x.intensite), effN: effNum(x.intensite) }));
 }
 
 function horsModele(m) {
   const out = new Map();
   ((m.herite_de && MOLS[m.herite_de] ? MOLS[m.herite_de].hors_modele : null) || []).forEach(h => out.set(h.cible, Object.assign({}, h, { _h: true })));
   (m.hors_modele || []).forEach(h => out.set(h.cible, h));
-  return [...out.values()];
+  return [...out.values()].map(h => Object.assign({}, h, { eff: effDose(h.intensite), effN: effNum(h.intensite) }));
 }
 
 // effets cliniques : ceux de la classe, puis les différences propres à la molécule
@@ -253,7 +260,7 @@ function ntFor(rid, sens, scale) {
 function horsCompte(m) {
   const out = [];
   horsModele(m).forEach(h => {
-    const c = h.cible.toUpperCase(), a = h.action, i = (h.intensite || 0) / 3;
+    const c = h.cible.toUpperCase(), a = h.action, i = h.effN;
     if (!i || a === 'aucune' || a === 'surveillance') return;
     const d = { ht: 0, da: 0, na: 0 };
     let txt = '';
@@ -282,8 +289,8 @@ function nt(brut) {
   } else {
     const m = MOLS[state.mol];
     profil(m).forEach(x => {
-      if (!x.intensite || x.sens_fonctionnel === 'aucun') return;
-      add(ntFor(x.recepteur, x.sens_fonctionnel, x.intensite / 3 * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1)));
+      if (!x.effN || x.sens_fonctionnel === 'aucun') return;
+      add(ntFor(x.recepteur, x.sens_fonctionnel, x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1)));
     });
     const hc = horsCompte(m);
     hc.forEach(h => add(h.d));
@@ -293,9 +300,12 @@ function nt(brut) {
   return sum;
 }
 
+// L'échelle : ×1 = état sans traitement, ×2 = le double au bout à droite, 0 = plus rien au bout à gauche.
+const PLEIN = 45;
+const facteur = v => Math.max(0, Math.min(2, 1 + v / PLEIN));
 function mot(v) {
   const w = Math.abs(v);
-  if (w < 2.5) return 'inchangée';
+  if (w < 2.5) return 'comme sans traitement';
   const f = w < 12 ? 'légère ' : w < 26 ? 'nette ' : 'forte ';
   return (f + (v > 0 ? 'hausse' : 'baisse')).replace('nette hausse', 'hausse nette').replace('nette baisse', 'baisse nette');
 }
@@ -303,23 +313,25 @@ function mot(v) {
 function renderGauges() {
   const d = nt(), names = { ht: ['Sérotonine', 'var(--ht)'], da: ['Dopamine', 'var(--da)'], na: ['Noradrénaline', 'var(--na)'] };
   $('#gauges').innerHTML = ['ht', 'da', 'na'].map(k => {
-    const v = Math.max(-45, Math.min(45, d[k])), w = Math.abs(v), left = v >= 0 ? 50 : 50 - w;
+    const v = Math.max(-PLEIN, Math.min(PLEIN, d[k])), w = Math.abs(v), left = v >= 0 ? 50 : 50 - w;
+    const f = facteur(d[k]);
     return `<div class="gauge"><span class="nm">${names[k][0]}</span>
       <span class="track"><i style="left:${left}%;width:${Math.max(w, 0.6)}%;background:${names[k][1]};opacity:${w < 2.5 ? .25 : .95}"></i><span class="base"></span></span>
-      <span class="vl">${mot(v)}</span></div>`;
-  }).join('');
+      <span class="vl"><b style="color:var(--ink)">×${f.toFixed(2).replace('.', ',')}</b><em>${mot(v)}</em></span></div>`;
+  }).join('') + `<div class="gauge"><span class="nm"></span>
+    <span style="display:flex;justify-content:space-between;font-size:11px;color:var(--faint)"><span>0</span><span>×1 sans traitement</span><span>×2</span></span><span class="vl"></span></div>`;
 
   let n;
   if (state.mode === 'molecule') {
     const hc = horsCompte(MOLS[state.mol]);
-    n = 'Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris, comparé à avant traitement.'
+    n = 'Échelle commune à tous les médicaments : ×1 est l\u2019état sans traitement, le trait central ; ×2, le bout de la barre, est le double. Peu de molécules en approchent, et aucune ne le dépasse, parce que la barre est volontairement bornée au doublement. Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris.'
       + (hc.length ? ' En plus des récepteurs 5-HT, sont comptés ici : ' + hc.map(h => h.cible + ' (' + h.txt + ')').join(' ; ') + '.' : '')
       + ' Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
   } else {
     const pre = state.rec === '1a-auto' || state.rec === '1b';
-    n = pre
+    n = 'Échelle commune : ×1 est l\u2019état sans traitement, ×2 le double. ' + (pre
       ? 'Ce récepteur est situé avant la synapse : agir sur lui change la quantité de sérotonine libérée dans tout le cerveau.'
-      : 'La sérotonine ne bouge pas, et c\u2019est normal : ce récepteur est postsynaptique. Il change ce que la sérotonine fait, pas la quantité libérée. Seuls l\u2019autorécepteur 5-HT1A et le 5-HT1B, situés avant la synapse, modifient cette quantité. La dopamine et la noradrénaline, elles, bougent, car des récepteurs 5-HT les commandent à distance.';
+      : 'La sérotonine ne bouge pas, et c\u2019est normal : ce récepteur est postsynaptique. Il change ce que la sérotonine fait, pas la quantité libérée. Seuls l\u2019autorécepteur 5-HT1A et le 5-HT1B, situés avant la synapse, modifient cette quantité. La dopamine et la noradrénaline, elles, bougent, car des récepteurs 5-HT les commandent à distance.');
   }
   $('#gnote').textContent = n;
 }
@@ -350,7 +362,17 @@ function panelRecepteur() {
     ${blocRecepteur(r, 'agoniste', 'Si on le stimule', 'agoniste')}
     ${blocRecepteur(r, 'antagoniste', 'Si on le bloque', 'antagoniste')}
     <div class="retro"><b>Rétrocontrôle déclenché</b><p>${esc(r.retrocontrole)}</p></div>
+    ${r.reserve ? `<p class="small"><b>Réserve sur le niveau de preuve.</b> ${esc(r.reserve)}</p>` : ''}
+    ${r.references ? `<details><summary>Références (${r.references.length})</summary><ul class="refs">${r.references.map(x =>
+      `<li>${esc(x.citation)}${x.doi ? ` <a href="https://doi.org/${encodeURIComponent(x.doi)}">doi</a>` : ''}</li>`).join('')}</ul></details>` : ''}
     <p class="small"><b>Couplage.</b> ${esc(r.couplage)}<br><b>Localisation.</b> ${esc(r.localisation)}</p>`;
+}
+
+// Posologie indicative, si la base la donne pour cette molécule.
+function doseMg() {
+  const d = MOLS[state.mol].doses;
+  const k = ['faible', 'moyenne', 'haute'][state.dose];
+  return d && d[k] ? ` · <span style="color:var(--dim)">${esc(d[k])}</span>` : '';
 }
 
 function panelMolecule() {
@@ -360,7 +382,8 @@ function panelMolecule() {
     ${m.a_retenir ? `<div class="retro" style="margin-bottom:18px"><b>À retenir</b><p>${esc(m.a_retenir)}</p></div>` : ''}
     <h3 class="hd" style="margin-top:0">Effets cliniques attendus</h3>
     <div class="pastilles">${effetsCliniques(m).map(e => pastille(e.domaine, e.sens, e.texte, e._h ? 'Effet de classe' : '')).join('')}</div>
-    ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}`;
+    ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}
+    <p class="small"><b>Règle du curseur de dose.</b> À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p>`;
 }
 
 function detailMolecule() {
@@ -369,7 +392,7 @@ function detailMolecule() {
     const x = pf.find(p => p.recepteur === r.id);
     if (!x) return `<div class="pr-row nul"><span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:var(--faint);border-color:var(--line)">Non documentée</span><span class="bars">${'<span style="background:#ffffff1f"></span>'.repeat(3)}</span><span class="pr-n"></span></div>`;
-    const c = ACTC[x.sens_fonctionnel] || 'var(--faint)', n = x.intensite || 0;
+    const c = ACTC[x.sens_fonctionnel] || 'var(--faint)', n = x.eff;
     return `<div class="pr-row${n ? '' : ' nul'}" data-rec="${esc(r.id)}" role="button" tabindex="0" style="cursor:pointer">
       <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
@@ -385,7 +408,7 @@ function detailMolecule() {
     <p class="sub">Cliquez une ligne pour ouvrir le récepteur et voir ce que ce blocage ou cette stimulation produit.</p>
     <div class="prof">${rows}</div>
     ${hors.length ? `<h3 class="hd">Cibles hors du modèle 5-HT</h3><div class="hm">${hors.map(h =>
-      `<span><b>${esc(h.cible)}</b> · ${esc(ACTN[h.action] || h.action)} ${'+'.repeat(h.intensite || 0)}<br>${esc(h.note)}</span>`).join('')}</div>` : ''}
+      `<span><b>${esc(h.cible)}</b> · ${esc(ACTN[h.action] || h.action)} ${'+'.repeat(h.eff) || '—'}<br>${esc(h.note)}</span>`).join('')}</div>` : ''}
     ${refIds.size ? `<details><summary>Références (${refIds.size})</summary><ul class="refs">${[...refIds].map(id => {
       const r = MED.references[id]; if (!r) return '';
       return `<li>${esc(r.citation)}${r.doi ? ` <a href="https://doi.org/${encodeURIComponent(r.doi)}">doi</a>` : ''}</li>`;
@@ -398,8 +421,13 @@ function renderPanel() {
       <button id="m-rec" aria-pressed="${!mol}">Un récepteur</button>
       <button id="m-mol" aria-pressed="${mol}">Un médicament</button></div></div>
     ${mol ? '<div class="ctl"><label for="mol">Médicament</label><select id="mol"></select></div>' : ''}
+    ${mol ? `<div class="ctl"><label for="dose">Dose : <b class="v">${DOSEL[state.dose]}</b>${doseMg()}</label>
+      <input type="range" id="dose" min="0" max="2" step="1" value="${state.dose}">
+      <div class="rangeval"><span>faible</span><span>moyenne</span><span>haute</span></div></div>` : ''}
     ${mol ? panelMolecule() : panelRecepteur()}`;
 
+  const sd = p.querySelector('#dose');
+  if (sd) sd.addEventListener('input', e => { state.dose = +e.target.value; draw(); });
   p.querySelector('#m-rec').addEventListener('click', () => { state.mode = 'recepteur'; draw(); });
   p.querySelector('#m-mol').addEventListener('click', () => { state.mode = 'molecule'; draw(); });
   const sel = p.querySelector('#mol');
@@ -436,7 +464,7 @@ function frein(rid) {
     if (state.rec === rid) v = state.act === 'agoniste' ? 1 : -1;
   } else {
     const x = profil(MOLS[state.mol]).find(p => p.recepteur === rid);
-    if (x && x.intensite) v = (x.sens_fonctionnel === 'stimulation' ? 1 : x.sens_fonctionnel === 'blocage' ? -1 : 0) * x.intensite / 3;
+    if (x && x.effN) v = (x.sens_fonctionnel === 'stimulation' ? 1 : x.sens_fonctionnel === 'blocage' ? -1 : 0) * x.effN;
   }
   return v > 0 ? v * reste : v;
 }
@@ -449,8 +477,8 @@ function croise() {
     if (state.rec === '2a' || state.rec === '2c') prendre(state.rec, state.act === 'antagoniste' ? 'blocage' : 'stimulation', 1);
   } else {
     profil(MOLS[state.mol]).forEach(x => {
-      if ((x.recepteur === '2a' || x.recepteur === '2c') && x.intensite && x.sens_fonctionnel !== 'aucun')
-        prendre(x.recepteur, x.sens_fonctionnel, x.intensite / 3 * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1));
+      if ((x.recepteur === '2a' || x.recepteur === '2c') && x.effN && x.sens_fonctionnel !== 'aucun')
+        prendre(x.recepteur, x.sens_fonctionnel, x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1));
     });
   }
   return s;
@@ -479,22 +507,26 @@ function chip(x, y, nom, bloque, w) {
 function transportBloque(nom) {
   if (state.mode !== 'molecule') return false;
   return horsModele(MOLS[state.mol]).some(h =>
-    h.cible.toUpperCase().includes(nom) && h.action === 'inhibiteur' && h.intensite);
+    h.cible.toUpperCase().includes(nom) && h.action === 'inhibiteur' && h.eff);
 }
 
 // Les récepteurs D2 sont-ils bloqués ou stabilisés ?
 function etatD2() {
   if (state.mode !== 'molecule') return null;
-  const h = horsModele(MOLS[state.mol]).find(x => /\bD2\b|\bD3\b|D4/.test(x.cible.toUpperCase()) && x.intensite);
+  const h = horsModele(MOLS[state.mol]).find(x => /\bD2\b|\bD3\b|D4/.test(x.cible.toUpperCase()) && x.eff);
   if (!h) return null;
   return h.action === 'antagoniste' ? 'D2 bloqué' : h.action === 'agoniste_partiel' ? 'D2 stabilisé' : null;
 }
 
+// BASE billes = état sans traitement ; au-delà, la molécule en a ajouté, en deçà elle en a retiré.
+const BASE = 6;
 function billes(x0, y, n, couleur) {
   let h = '';
-  for (let i = 0; i < n; i++) h += `<circle cx="${x0 + i * 19}" cy="${y - 4 + (i % 2 ? 3 : -3)}" r="3.2" fill="${couleur}" opacity="0.85"/>`;
+  for (let i = 0; i < BASE; i++) h += `<circle cx="${x0 + i * 19}" cy="${y - 4 + (i % 2 ? 3 : -3)}" r="3.4" fill="none" stroke="#39415c" stroke-width="1"/>`;
+  for (let i = 0; i < n; i++) h += `<circle cx="${x0 + i * 19}" cy="${y - 4 + (i % 2 ? 3 : -3)}" r="3.2" fill="${couleur}" opacity="0.9"/>`;
   return h;
 }
+const nBilles = v => Math.max(0, Math.min(12, Math.round(BASE * facteur(v))));
 
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
@@ -509,22 +541,30 @@ function renderDynamique() {
       <text x="196" y="297" text-anchor="middle" font-size="10.5" fill="#6e7691">autorécepteur 5-HT1A</text></g>`;
   }
   if (Math.abs(cr.da) > 1.5 || Math.abs(cr.na) > 1.5) {
-    h += `<text x="234" y="312" text-anchor="middle" font-size="11" fill="#8d97b4">frein 5-HT2</text>`
+    h += `<text x="186" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffb400">2C</text>
+      <text x="222" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ff6ec7">2A</text>
+      <text x="242" y="316" font-size="10.5" fill="#8d97b4">frein via le GABA</text>`
       + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
   }
   $('#dyn').innerHTML = h;
   // le nombre de billes de sérotonine dans la fente suit la quantité disponible
-  const n = Math.max(1, Math.min(CLEFT.length, Math.round(4 + ht * 0.28)));
-  $('#cleft').innerHTML = CLEFT.slice(0, n).map(([x, y, r]) =>
-    `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.8"/>`).join('');
+  const n = nBilles(ht);
+  $('#cleft').innerHTML = CLEFT.slice(0, BASE).map(([x, y, r]) =>
+      `<circle cx="${x}" cy="${y}" r="${r + 0.2}" fill="none" stroke="#39415c" stroke-width="1"/>`).join('')
+    + CLEFT.slice(0, n).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.85"/>`).join('');
 
   // transporteurs, et billes de dopamine et de noradrénaline dans leur propre fente
   const brut = nt(true), d2 = etatD2();
   let t = chip(466, 404, 'SERT' + (transportBloque('SERT') ? ' \u2212' : ''), transportBloque('SERT'), 62)
     + chip(34, 489, 'NET' + (transportBloque('NET') ? ' \u2212' : ''), transportBloque('NET'), 62)
     + chip(104, 489, 'DAT' + (transportBloque('DAT') ? ' \u2212' : ''), transportBloque('DAT'), 62)
-    + billes(240, 500, Math.max(0, Math.min(14, Math.round(3 + brut.da * 0.26))), '#ffb400')
-    + billes(240, 520, Math.max(0, Math.min(14, Math.round(3 + brut.na * 0.26))), '#ff6ec7');
+    + billes(240, 500, nBilles(brut.da), '#ffb400')
+    + billes(240, 520, nBilles(brut.na), '#ff6ec7');
+  const a1 = state.mode === 'molecule'
+    ? (profil(MOLS[state.mol]).find(x => x.recepteur === '1a-post' && x.eff && x.sens_fonctionnel === 'stimulation') || {}).eff
+    : (state.rec === '1a-post' && state.act === 'agoniste' ? 3 : 0);
+  if (a1) t += `<g><rect x="452" y="461" width="214" height="21" rx="7" fill="#ffb4001f" stroke="#ffb400" stroke-width="1.5"/>
+    <text x="559" y="476" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffc94d">5-HT1A → ↑ dopamine corticale</text></g>`;
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   $('#dyn').innerHTML += t;
 }
@@ -541,7 +581,7 @@ function renderNodes() {
     const left = r.id === '2c' ? true : r.pos.x < 350 && r.id !== '1a-auto';
     let fill = '#0b1020', stroke = '#4ad7ff', rad = 12, bold = false, sfx = '', glyphe = '';
     if (pf) {
-      const x = pf.find(p => p.recepteur === r.id), n = x ? x.intensite || 0 : 0;
+      const x = pf.find(p => p.recepteur === r.id), n = x ? x.eff : 0;
       const c = x && n ? ({ stimulation: '#ff3b30', blocage: '#4ad7ff', modulation: '#b79cf5' }[x.sens_fonctionnel] || '#6e7691') : '#39415c';
       stroke = c; fill = n ? c : '#0b1020'; rad = n ? 9 + n * 2.4 : 8; bold = n >= 2;
       sfx = n ? ' ' + '+'.repeat(n) : '';
