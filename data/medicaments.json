@@ -3456,7 +3456,7 @@
       "id": "cyamemazine",
       "nom": "Cyamémazine",
       "classe": "Phénothiazine, antipsychotique à profil anxiolytique",
-      "resume": "Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) est quatre fois supérieure à celle pour le D2, et son effet anxiolytique vient du blocage 5-HT2C, non du 5-HT3 pour lequel elle est pratiquement inactive.",
+      "resume": "Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) est quatre fois supérieure à celle pour le D2, et son effet anxiolytique s'explique mieux par le blocage 5-HT2C que par le 5-HT3, pour lequel elle est pratiquement inactive.",
       "disponibilite_fr": "commercialisée (TERCIAN et génériques)",
       "doses": {
         "faible": "25 à 50 mg/j",
@@ -3482,8 +3482,8 @@
           "action": "antagoniste",
           "intensite": 3,
           "sens_fonctionnel": "blocage",
-          "note": "Blocage puissant, désigné par les auteurs comme le mécanisme de son effet anxiolytique chez l'humain.",
-          "preuve": "quasi_prouve",
+          "note": "Blocage puissant. Les auteurs en déduisent, à partir des seules affinités mesurées, que l'anxiolyse observée en clinique peut s'expliquer par cette cible et non par le 5-HT3 : c'est une inférence in vitro, pas une démonstration.",
+          "preuve": "mecanistique",
           "refs": [
             "hameg2003"
           ]
@@ -3566,7 +3566,7 @@
         {
           "domaine": "anxiete",
           "sens": "baisse",
-          "texte": "Effet anxiolytique démontré en clinique, rapporté par les auteurs au blocage 5-HT2C.",
+          "texte": "Effet anxiolytique observé en clinique ; son rattachement au blocage 5-HT2C est une inférence tirée des affinités, le 5-HT3 étant écarté parce que l'affinité y est très faible.",
           "preuve": "quasi_prouve",
           "refs": [
             "hameg2003"
@@ -3610,7 +3610,7 @@
           ]
         }
       ],
-      "a_retenir": "L'anxiolyse passe par le 5-HT2C, pas par le 5-HT3 : c'est l'exemple le plus net, dans ce modèle, d'un effet clinique attribué au mauvais récepteur par habitude."
+      "a_retenir": "L'anxiolyse s'explique mieux par le 5-HT2C que par le 5-HT3, pour lequel la molécule est pratiquement inactive. L'argument est celui des affinités comparées, pas d'un essai dédié : à présenter comme une hypothèse solide, pas comme un fait démontré."
     },
     {
       "id": "methylphenidate",

@@ -1048,7 +1048,7 @@ Tricyclique sédatif d'inhibition mixte, dont les données de liaison sont ancie
 ### Cyamémazine
 *Phénothiazine, antipsychotique à profil anxiolytique*
 
-Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) est quatre fois supérieure à celle pour le D2, et son effet anxiolytique vient du blocage 5-HT2C, non du 5-HT3 pour lequel elle est pratiquement inactive.
+Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) est quatre fois supérieure à celle pour le D2, et son effet anxiolytique s'explique mieux par le blocage 5-HT2C que par le 5-HT3, pour lequel elle est pratiquement inactive.
 
 **France.** Commercialisée (TERCIAN et génériques).
 
@@ -1059,7 +1059,7 @@ Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) es
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
 | 2A | ant | +++ | Affinité la plus élevée de son profil, quatre fois supérieure à l'affinité D2 : c'est ce qui explique sa faible propension aux effets extrapyramidaux malgré sa nature de phénothiazine. |
-| 2C | ant | +++ | Blocage puissant, désigné par les auteurs comme le mécanisme de son effet anxiolytique chez l'humain. |
+| 2C | ant | +++ | Blocage puissant. Les auteurs en déduisent, à partir des seules affinités mesurées, que l'anxiolyse observée en clinique peut s'expliquer par cette cible et non par le 5-HT3 : c'est une inférence in vitro, pas une démonstration. |
 | 7 | ant | ++ | Affinité notable pour le 5-HT7, du même ordre que celle de plusieurs antipsychotiques atypiques. |
 | 3 | — | — | Affinité très faible : l'hypothèse d'un effet anxiolytique passant par le 5-HT3 est écartée par les données sur récepteur humain recombinant. |
 | 1A post | — | — | Pas d'affinité notable pour le 5-HT1A. |
@@ -1075,13 +1075,13 @@ Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) es
 
 **Effets cliniques.**
 
-- ↓ **anxiete** — Effet anxiolytique démontré en clinique, rapporté par les auteurs au blocage 5-HT2C. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Effet anxiolytique observé en clinique ; son rattachement au blocage 5-HT2C est une inférence tirée des affinités, le 5-HT3 étant écarté parce que l'affinité y est très faible. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↓ **perception** — Effet antipsychotique par le blocage D2. *(démontré chez l'humain)*
 - ↑ **sommeil** — Sédation marquée, d'origine H1 et 5-HT2A. *(démontré chez l'humain)*
 - = **moteur** — Effets extrapyramidaux peu fréquents pour une phénothiazine, en raison du rapport 5-HT2A sur D2 favorable. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **appetit** — Prise de poids, d'origine H1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
-> **À retenir.** L'anxiolyse passe par le 5-HT2C, pas par le 5-HT3 : c'est l'exemple le plus net, dans ce modèle, d'un effet clinique attribué au mauvais récepteur par habitude.
+> **À retenir.** L'anxiolyse s'explique mieux par le 5-HT2C que par le 5-HT3, pour lequel la molécule est pratiquement inactive. L'argument est celui des affinités comparées, pas d'un essai dédié : à présenter comme une hypothèse solide, pas comme un fait démontré.
 
 ### Méthylphénidate
 *Psychostimulant, inhibiteur du NET et du DAT*
