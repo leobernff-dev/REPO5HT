@@ -40,17 +40,21 @@ A("Compagnon lisible de `data/medicaments.json`. " + str(len(d['molecules'])) +
   " molécules, " + str(len(d['references'])) + " références.\n")
 A("## Comment lire le tableau\n")
 A("**Action** : `ag` agoniste · `ap` agoniste partiel · `ant` antagoniste · `ai` agoniste inverse · "
-  "`ind` action indirecte, par la hausse de 5-HT due à l'inhibition du SERT · `—` pas d'action notable (affinité mesurée et négligeable) · case vide : action non caractérisée ou sans portée clinique pour cette molécule.\n")
+  "`ind` action indirecte, par la hausse de 5-HT due à l'inhibition du SERT · `—` pas d'action notable (affinité mesurée et négligeable) · case vide : action non caractérisée ou sans portée clinique pour cette molécule. La colonne des cibles hors modèle ne liste que celles dont l'occupation compte aux doses cliniques ; une cible mesurée mais négligeable, comme le SERT sous bupropion, figure seulement dans la fiche.\n")
 A("**Intensité**, occupation relative aux doses cliniques usuelles : `+` faible et inconstante · "
   "`++` nette et habituellement visible · `+++` dominante dans le profil.\n")
 A("Une case **entre parenthèses** reprend le profil de classe (ISRS) dont la molécule hérite.\n")
-A("Les Ki ne sont pas affichés : l'échelle est qualitative et relative, et aucune posologie n'est donnée.\n")
+A("Les Ki ne sont pas affichés : l'échelle est qualitative et relative.\n")
+A("**Posologies** : les trois crans (faible, moyenne, haute) viennent de la rubrique 4.2 du RCP français, ou de la "
+  "rubrique *Dosage and Administration* de la notice FDA pour les molécules non commercialisées en France. Ils situent "
+  "le curseur de dose de la page et ne remplacent ni le RCP ni le jugement clinique.\n")
 
 A("## Matrice molécule × récepteur\n")
 A("| Molécule | " + " | ".join(ENTETE[r] for r in RECS) + " | Cibles hors modèle |")
 A("|---|" + "---|" * len(RECS) + "---|")
 for m in d['molecules']:
-    hm = ", ".join(h['cible'] for h in m.get('hors_modele', []) if h['action'] not in ('surveillance', 'aucune'))
+    hm = ", ".join(h['cible'] for h in m.get('hors_modele', [])
+                    if h['action'] not in ('surveillance', 'aucune') and h['intensite'])
     A("| **" + m['nom'] + "** | " + " | ".join(case(m, r) for r in RECS) + " | " + (hm or "—") + " |")
 A("")
 
@@ -59,6 +63,11 @@ for m in d['molecules']:
     A("### " + m['nom'])
     A("*" + m['classe'] + "*\n")
     A(m['resume'] + "\n")
+    if m.get('disponibilite_fr'):
+        A("**France.** " + m['disponibilite_fr'][0].upper() + m['disponibilite_fr'][1:] + ".\n")
+    if m.get('doses'):
+        A("**Posologie.** Dose faible " + m['doses']['faible'] + " · dose moyenne " + m['doses']['moyenne'] +
+          " · dose haute " + m['doses']['haute'] + ". *Source : " + m['doses_source'] + ".*\n")
     if m.get('dose_dependance'):
         A("**Dépendance à la dose.** " + m['dose_dependance'] + "\n")
     if m['recepteurs']:
@@ -93,8 +102,10 @@ for k, v in d['meta']['niveaux_preuve'].items():
 A("")
 
 A("## Références\n")
+sans_doi = [k for k, r in d['references'].items() if not r.get('doi') and r.get('pmid')]
 A("Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre, premier auteur, année) ; "
-  "aucun article n'est rétracté. Trois références anciennes n'ont pas de DOI et sont identifiées par leur PMID. "
+  "aucun article n'est rétracté. " + str(len(sans_doi)) + " références anciennes n'ont pas de DOI et sont "
+  "identifiées par leur PMID. "
   "Sauf mention contraire, les articles ont été lus au niveau du résumé, pas du texte intégral.\n")
 for k in sorted(d['references']):
     r = d['references'][k]

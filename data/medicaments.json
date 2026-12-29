@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.0",
-    "date": "2026-12-18",
+    "version": "1.2",
+    "date": "2026-12-29",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
       "1a-auto",
@@ -17,7 +17,8 @@
       "agoniste_partiel": "Active partiellement : stabilisateur, agoniste si la 5-HT est basse, antagoniste fonctionnel si elle est haute",
       "antagoniste": "Bloque sans effet propre",
       "agoniste_inverse": "Réduit l'activité constitutive du récepteur, en deçà du niveau basal",
-      "indirect": "Pas de liaison au récepteur : l'action vient de la hausse de 5-HT synaptique par inhibition du SERT"
+      "indirect": "Pas de liaison au récepteur : l'action vient de la hausse de 5-HT synaptique par inhibition du SERT",
+      "aucune": "Affinité mesurée mais négligeable aux doses cliniques : le récepteur est documenté comme non touché, ce qui est une information en soi"
     },
     "echelle_intensite": {
       "1": "+ : occupation faible aux doses cliniques, effet inconstant",
@@ -40,8 +41,8 @@
       "quasi_prouve": "Mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise",
       "mecanistique": "Mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail"
     },
-    "avertissement": "Outil pédagogique. Les intensités sont relatives et qualitatives, estimées aux doses cliniques usuelles ; aucune posologie n'est donnée. Ne remplace ni le RCP ni le jugement clinique.",
-    "sources": "Références vérifiées par DOI (Crossref). Mécanismes recoupés avec ChEMBL v34 (entrées curées à partir des notices DailyMed) et PubMed."
+    "avertissement": "Outil pédagogique destiné aux cliniciens et aux internes. Les posologies sont celles du résumé des caractéristiques du produit français, ou de la notice professionnelle FDA pour les molécules non commercialisées en France, et ne servent qu'à situer les trois crans du curseur de dose : elles ne remplacent ni le RCP ni le jugement clinique. Les intensités sont qualitatives et n'autorisent aucune comparaison chiffrée.",
+    "sources": "Références vérifiées par DOI (Crossref). Mécanismes recoupés avec ChEMBL v34 (entrées curées à partir des notices DailyMed) et PubMed. Posologies : base de données publique des médicaments (ANSM, HAS, UNCAM), rubrique 4.2 des RCP, et notices professionnelles de la FDA (openFDA, rubrique Dosage and Administration) pour les molécules non commercialisées en France ; consultées le 29 décembre 2026."
   },
   "molecules": [
     {
@@ -207,6 +208,13 @@
       "nom": "Escitalopram",
       "classe": "ISRS",
       "resume": "L'ISRS le plus sélectif du SERT : son profil est presque exactement l'effet de classe, sans action réceptorielle directe notable.",
+      "disponibilite_fr": "commercialisé",
+      "doses": {
+        "faible": "5 mg/j",
+        "moyenne": "10 mg/j",
+        "haute": "20 mg/j"
+      },
+      "doses_source": "RCP escitalopram 10 mg, rubrique 4.2 (CIS 65988086) : 10 mg/j usuels, au plus 20 mg/j",
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
@@ -238,6 +246,13 @@
       "nom": "Fluoxétine",
       "classe": "ISRS",
       "resume": "ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent invoqué pour expliquer son profil plus activant et la neutralité pondérale.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "10 mg/j",
+        "moyenne": "20 mg/j",
+        "haute": "40 à 60 mg/j"
+      },
+      "doses_source": "RCP fluoxétine 20 mg, rubrique 4.2 (CIS 63686057) : 20 mg/j usuels, 60 mg/j dans la boulimie, au plus 60 mg/j",
       "herite_de": "isrs-classe",
       "recepteurs": [
         {
@@ -301,6 +316,13 @@
       "nom": "Paroxétine",
       "classe": "ISRS",
       "resume": "ISRS le plus puissant sur le SERT, mais aussi le moins « sélectif » : affinité notable pour le NET et effet antimuscarinique.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "10 mg/j",
+        "moyenne": "20 mg/j",
+        "haute": "40 à 60 mg/j"
+      },
+      "doses_source": "RCP DEROXAT 20 mg, rubrique 4.2 (CIS 60160707) : 20 mg/j, 40 mg/j dans le TOC et au plus 60 mg/j, au plus 40 mg/j chez le sujet âgé",
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
@@ -362,6 +384,13 @@
       "nom": "Sertraline",
       "classe": "ISRS",
       "resume": "ISRS avec une inhibition faible du DAT et une affinité sigma-1, sans action réceptorielle 5-HT directe significative.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "25 à 50 mg/j",
+        "moyenne": "50 à 100 mg/j",
+        "haute": "150 à 200 mg/j"
+      },
+      "doses_source": "RCP sertraline 50 mg, rubrique 4.2 (CIS 68728154) : début 50 mg/j (25 mg dans le trouble panique), paliers de 50 mg, au plus 200 mg/j",
       "herite_de": "isrs-classe",
       "recepteurs": [],
       "hors_modele": [
@@ -402,6 +431,13 @@
       "nom": "Venlafaxine",
       "classe": "IRSNa",
       "resume": "ISRS à faible dose ; l'effet noradrénergique n'apparaît qu'aux doses plus élevées.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "37,5 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "225 mg/j"
+      },
+      "doses_source": "RCP venlafaxine LP, rubrique 4.2 (CIS 66430942) : 75 mg/j d'emblée (37,5 mg les 7 premiers jours), au plus 225 mg/j",
       "herite_de": "isrs-classe",
       "dose_dependance": "À faible dose, le profil est celui d'un ISRS pur ; l'inhibition du NET ne devient cliniquement significative qu'aux paliers supérieurs. C'est l'exemple type d'un mécanisme dépendant de la dose.",
       "recepteurs": [],
@@ -446,6 +482,13 @@
       "nom": "Amitriptyline (antidépresseurs tricycliques)",
       "classe": "Antidépresseur tricyclique",
       "resume": "Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A explique pourquoi les tricycliques ne donnent ni insomnie ni akathisie, contrairement aux ISRS.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "10 à 25 mg/j",
+        "moyenne": "50 à 100 mg/j",
+        "haute": "150 mg/j"
+      },
+      "doses_source": "RCP amitriptyline 40 mg/mL, rubrique 4.2 (CIS 67100659) : dépression 50 mg/j puis 150 mg/j ; douleurs 10 à 25 mg/j puis 75 mg/j le soir",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -539,6 +582,13 @@
       "nom": "Mirtazapine",
       "classe": "Antidépresseur noradrénergique et sérotoninergique spécifique",
       "resume": "L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sans toucher au SERT, puis bloque les récepteurs 5-HT2A, 5-HT2C et 5-HT3 pour que la 5-HT disponible n'agisse plus que sur le 5-HT1A.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "15 mg/j",
+        "moyenne": "30 mg/j",
+        "haute": "45 mg/j"
+      },
+      "doses_source": "RCP mirtazapine 15 mg, rubrique 4.2 (CIS 65512856) : 15 à 45 mg/j, début à 15 ou 30 mg/j",
       "dose_dependance": "À faible dose, l'antagonisme H1 domine et la sédation est maximale ; en montant, l'antagonisme alpha2 prend le dessus et la sédation diminue paradoxalement.",
       "recepteurs": [
         {
@@ -677,6 +727,13 @@
       "nom": "Miansérine",
       "classe": "Antidépresseur tétracyclique",
       "resume": "Prédécesseur de la mirtazapine : même antagonisme alpha2, 5-HT2A, 5-HT2C et H1, mais sans blocage 5-HT3 significatif.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "30 mg/j",
+        "moyenne": "60 mg/j",
+        "haute": "90 mg/j"
+      },
+      "doses_source": "RCP miansérine 30 mg, rubrique 4.2 (CIS 62667488) : 30 à 90 mg/j",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -748,6 +805,13 @@
       "nom": "Vortioxétine",
       "classe": "Antidépresseur multimodal",
       "resume": "Le seul antidépresseur conçu pour agir simultanément sur le SERT et sur cinq récepteurs 5-HT : agoniste 1A, agoniste partiel 1B, antagoniste 1D, 3 et 7.",
+      "disponibilite_fr": "commercialisée (BRINTELLIX)",
+      "doses": {
+        "faible": "5 mg/j",
+        "moyenne": "10 mg/j",
+        "haute": "20 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de la vortioxétine, rubrique Dosage and Administration : début 10 mg/j, puis 20 mg/j, 5 mg/j si mauvaise tolérance, au plus 10 mg/j chez le métaboliseur lent du CYP2D6 (le RCP européen retient le même intervalle)",
       "dose_dependance": "Au palier bas, seuls le SERT et le 5-HT3 sont occupés de façon notable ; au palier haut, l'ensemble des cibles l'est à un niveau fonctionnellement pertinent. C'est le seul antidépresseur dont le profil réceptoriel change vraiment avec la dose.",
       "recepteurs": [
         {
@@ -909,6 +973,13 @@
       "nom": "Trazodone",
       "classe": "Antagoniste 5-HT2 et inhibiteur de la recapture",
       "resume": "Le cas d'école de la pharmacologie dépendante de la dose : hypnotique à faible dose par blocage 5-HT2A, H1 et alpha1, antidépresseur seulement quand la dose devient suffisante pour inhiber le SERT.",
+      "disponibilite_fr": "non commercialisée en France",
+      "doses": {
+        "faible": "150 mg/j",
+        "moyenne": "200 à 300 mg/j",
+        "haute": "400 à 600 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de la trazodone, rubrique Dosage and Administration : début 150 mg/j en doses fractionnées, paliers de 50 mg, au plus 400 mg/j en ambulatoire et 600 mg/j en hospitalisation. Les doses hypnotiques de 25 à 100 mg/j employées ailleurs ne figurent dans aucune notice",
       "dose_dependance": "À faible dose, seuls le 5-HT2A, le H1 et l'alpha1 sont occupés : c'est un hypnotique. L'inhibition du SERT, et donc l'effet antidépresseur, ne s'obtient qu'aux doses nettement plus élevées. Prescrire la dose hypnotique en attendant un effet antidépresseur est l'erreur la plus courante.",
       "recepteurs": [
         {
@@ -1032,6 +1103,13 @@
       "nom": "Agomélatine",
       "classe": "Agoniste mélatoninergique et antagoniste 5-HT2C",
       "resume": "Pas d'action sur le SERT du tout : l'effet antidépresseur est attribué à la synergie entre l'agonisme MT1 et MT2 et le blocage 5-HT2C.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "25 mg/j",
+        "moyenne": "25 mg/j",
+        "haute": "50 mg/j"
+      },
+      "doses_source": "RCP agomélatine 25 mg, rubrique 4.2 (CIS 64798333) : 25 mg/j le soir, augmentation possible à 50 mg/j",
       "recepteurs": [
         {
           "recepteur": "2c",
@@ -1112,6 +1190,13 @@
       "nom": "Vilazodone",
       "classe": "ISRS et agoniste partiel 5-HT1A",
       "resume": "Inhibition du SERT plus agonisme partiel 5-HT1A dans la même molécule, pour limiter le rétrocontrôle autorécepteur dès le début du traitement.",
+      "disponibilite_fr": "non commercialisée en France",
+      "doses": {
+        "faible": "10 mg/j",
+        "moyenne": "20 mg/j",
+        "haute": "40 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de la vilazodone, rubrique Dosage and Administration : 10 mg/j pendant 7 jours, puis 20 mg/j, jusqu'à 40 mg/j",
       "recepteurs": [
         {
           "recepteur": "1a-auto",
@@ -1175,6 +1260,13 @@
       "nom": "Buspirone",
       "classe": "Anxiolytique agoniste partiel 5-HT1A",
       "resume": "Le seul anxiolytique purement sérotoninergique de pratique courante, et le meilleur outil pédagogique pour séparer autorécepteur et récepteur postsynaptique.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "10 mg/j",
+        "moyenne": "15 à 20 mg/j",
+        "haute": "30 à 60 mg/j"
+      },
+      "doses_source": "RCP buspirone 10 mg, rubrique 4.2 (CIS 63305905) : 15 à 20 mg/j usuels, paliers de 5 mg, au plus 60 mg/j",
       "recepteurs": [
         {
           "recepteur": "1a-auto",
@@ -1236,6 +1328,13 @@
       "nom": "Quétiapine et norquétiapine",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Trois médicaments en un, selon la dose : hypnotique, antidépresseur puis antipsychotique. Le métabolite norquétiapine porte une part essentielle de l'effet thymique.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "50 à 150 mg/j",
+        "moyenne": "300 mg/j",
+        "haute": "600 à 800 mg/j"
+      },
+      "doses_source": "RCP quétiapine LP 300 mg, rubrique 4.2 (CIS 62650834) : dépression bipolaire 50 puis 300 mg/j ; schizophrénie 300 puis 600 mg/j, intervalle efficace 400 à 800 mg/j",
       "dose_dependance": "Au palier bas, l'antagonisme H1 domine : c'est un hypnotique. Au palier intermédiaire, l'inhibition du NET par la norquétiapine, l'agonisme 5-HT1A et l'antagonisme 5-HT2C et 5-HT7 donnent l'effet antidépresseur. Il faut le palier haut pour une occupation D2 antipsychotique.",
       "recepteurs": [
         {
@@ -1384,6 +1483,13 @@
       "nom": "Aripiprazole",
       "classe": "Antipsychotique agoniste partiel dopaminergique",
       "resume": "Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et antagoniste 5-HT2A : stabilise la dopamine au lieu de la bloquer.",
+      "disponibilite_fr": "commercialisé",
+      "doses": {
+        "faible": "2 à 5 mg/j",
+        "moyenne": "10 à 15 mg/j",
+        "haute": "30 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de l'aripiprazole, rubrique Dosage and Administration : dose cible 10 ou 15 mg/j, intervalle évalué 10 à 30 mg/j, sans gain démontré au-delà de 15 mg/j (le RCP européen retient le même intervalle)",
       "recepteurs": [
         {
           "recepteur": "1a-post",
@@ -1496,6 +1602,13 @@
       "nom": "Brexpiprazole",
       "classe": "Modulateur de l'activité sérotonine-dopamine",
       "resume": "Rééquilibrage de l'aripiprazole vers la sérotonine : agonisme partiel 5-HT1A plus marqué et antagonisme 5-HT2A puissant, pour une activité intrinsèque D2 plus faible.",
+      "disponibilite_fr": "non commercialisé en France",
+      "doses": {
+        "faible": "0,5 à 1 mg/j",
+        "moyenne": "2 mg/j",
+        "haute": "3 à 4 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA du brexpiprazole (REXULTI), rubrique Dosage and Administration : dépression 0,5 à 1 mg/j puis 2 mg/j, au plus 3 mg/j ; schizophrénie 2 à 4 mg/j, au plus 4 mg/j",
       "recepteurs": [
         {
           "recepteur": "1a-post",
@@ -1585,6 +1698,13 @@
       "nom": "Cariprazine",
       "classe": "Agoniste partiel D3 préférentiel",
       "resume": "Seule molécule de la classe à privilégier le récepteur D3 sur le D2, avec un agonisme partiel 5-HT1A : d'où l'intérêt sur les symptômes négatifs et l'anhédonie.",
+      "disponibilite_fr": "non commercialisée en France",
+      "doses": {
+        "faible": "1,5 mg/j",
+        "moyenne": "3 mg/j",
+        "haute": "6 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de la cariprazine (VRAYLAR), rubrique Dosage and Administration : début 1,5 mg/j, 1,5 à 6 mg/j dans la schizophrénie, au plus 3 mg/j dans la dépression bipolaire et en association",
       "recepteurs": [
         {
           "recepteur": "1a-post",
@@ -1656,6 +1776,13 @@
       "nom": "Lurasidone",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Le profil 5-HT7 le plus net de la classe : antagoniste D2, 5-HT2A et 5-HT7 puissant, agoniste partiel 5-HT1A, avec une affinité H1 et muscarinique négligeable.",
+      "disponibilite_fr": "non commercialisée en France",
+      "doses": {
+        "faible": "20 mg/j",
+        "moyenne": "40 à 80 mg/j",
+        "haute": "120 à 160 mg/j"
+      },
+      "doses_source": "Notice professionnelle FDA de la lurasidone, rubrique Dosage and Administration : schizophrénie 40 mg/j puis 40 à 160 mg/j ; dépression bipolaire 20 mg/j puis 20 à 120 mg/j",
       "recepteurs": [
         {
           "recepteur": "7",
@@ -1770,6 +1897,13 @@
       "nom": "Olanzapine",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Profil très large, calqué sur celui de la clozapine : forte affinité pour D1, D2, D4, 5-HT2A, 5-HT2C, 5-HT3, alpha1, H1 et cinq sous-types muscariniques.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "5 mg/j",
+        "moyenne": "10 mg/j",
+        "haute": "20 mg/j"
+      },
+      "doses_source": "RCP olanzapine 10 mg, rubrique 4.2 (CIS 63202499) : 10 mg/j d'emblée, adaptation entre 5 et 20 mg/j, 5 mg/j chez le sujet âgé",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -1884,6 +2018,13 @@
       "nom": "Clozapine",
       "classe": "Antipsychotique de seconde génération, résistance thérapeutique",
       "resume": "Le profil le plus large de la pharmacopée psychiatrique, avec une affinité D2 faible : la référence à laquelle tous les autres ont été comparés.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "12,5 à 50 mg/j",
+        "moyenne": "200 à 450 mg/j",
+        "haute": "600 à 900 mg/j"
+      },
+      "doses_source": "RCP clozapine 100 mg, rubrique 4.2 (CIS 68735825) : début 12,5 mg, 200 à 450 mg/j usuels, au plus 900 mg/j ; 25 à 37,5 mg/j et au plus 100 mg/j dans la maladie de Parkinson",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -2038,6 +2179,13 @@
       "nom": "Rispéridone et palipéridone",
       "classe": "Antipsychotique de seconde génération",
       "resume": "Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 progressive : efficace sur les symptômes positifs, mais hyperprolactinémiant.",
+      "disponibilite_fr": "commercialisée",
+      "doses": {
+        "faible": "1 mg/j",
+        "moyenne": "2 à 6 mg/j",
+        "haute": "8 à 10 mg/j"
+      },
+      "doses_source": "RCP RISPERDAL 1 mg, rubrique 4.2 (CIS 63605525) : 1 à 2 mg deux fois par jour ; pas de bénéfice au-delà de 10 mg/j, tolérance non évaluée au-delà de 16 mg/j",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -2138,6 +2286,13 @@
       "nom": "Amisulpride",
       "classe": "Benzamide, antagoniste D2 et D3",
       "resume": "Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7 puissant, et c'est cette propriété qui porte son effet antidépresseur.",
+      "disponibilite_fr": "commercialisé",
+      "doses": {
+        "faible": "50 à 150 mg/j",
+        "moyenne": "400 à 800 mg/j",
+        "haute": "800 à 1200 mg/j"
+      },
+      "doses_source": "RCP amisulpride 400 mg, rubrique 4.2 (CIS 67781613) : 50 à 300 mg/j sur les symptômes négatifs, 400 à 800 mg/j dans les états psychotiques aigus, jusqu'à 1200 mg/j",
       "dose_dependance": "À faible dose, le blocage préférentiel des autorécepteurs dopaminergiques présynaptiques et l'antagonisme 5-HT7 dominent : c'est le registre antidépresseur et « désinhibiteur ». L'effet antipsychotique demande des doses nettement plus élevées.",
       "recepteurs": [
         {
@@ -2271,6 +2426,13 @@
       "nom": "Halopéridol",
       "classe": "Antipsychotique de première génération",
       "resume": "Comparateur du modèle : forte affinité D2, affinité 5-HT2A faible. C'est l'absence de blocage 5-HT2A qui explique les effets extrapyramidaux.",
+      "disponibilite_fr": "commercialisé",
+      "doses": {
+        "faible": "1 à 2 mg/j",
+        "moyenne": "2 à 10 mg/j",
+        "haute": "10 à 20 mg/j"
+      },
+      "doses_source": "RCP HALDOL 1 mg, rubrique 4.2 (CIS 61490049) : 2 à 10 mg/j, au plus 20 mg/j selon l'indication, au plus 5 mg/j chez le sujet âgé",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -2352,6 +2514,13 @@
       "nom": "Pimavansérine",
       "classe": "Agoniste inverse sélectif 5-HT2A",
       "resume": "Le seul antipsychotique sans aucune action dopaminergique : il traite la psychose en abaissant l'activité du 5-HT2A sous son niveau basal.",
+      "disponibilite_fr": "non commercialisée en France",
+      "doses": {
+        "faible": "10 mg/j",
+        "moyenne": "34 mg/j",
+        "haute": "34 mg/j (pas de titration)"
+      },
+      "doses_source": "Notice professionnelle FDA de la pimavansérine (NUPLAZID), rubrique Dosage and Administration : 34 mg/j en une prise sans titration, 10 mg/j en cas d'association à un inhibiteur puissant du CYP3A4",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -2414,6 +2583,13 @@
       "nom": "Cyproheptadine",
       "classe": "Antagoniste 5-HT2 et antihistaminique",
       "resume": "Antagoniste 5-HT2A et 5-HT2C plus H1 : utilisé comme antidote, pour corriger l'anorgasmie des ISRS et dans le syndrome sérotoninergique.",
+      "disponibilite_fr": "commercialisée (PERIACTINE)",
+      "doses": {
+        "faible": "4 mg/j",
+        "moyenne": "12 mg/j",
+        "haute": "20 mg/j"
+      },
+      "doses_source": "Notice PERIACTINE 4 mg (CIS 67231270) : 1 à 5 comprimés par jour au maximum chez l'adulte, en général 3 comprimés répartis dans la journée",
       "recepteurs": [
         {
           "recepteur": "2a",
@@ -2470,6 +2646,1316 @@
         }
       ],
       "a_retenir": "L'antidote qui démontre le mécanisme : bloquer le 5-HT2A corrige l'effet sexuel des ISRS."
+    },
+    {
+      "id": "clomipramine",
+      "nom": "Clomipramine",
+      "classe": "Antidépresseur tricyclique, le plus sérotoninergique",
+      "resume": "Le tricyclique qui se rapproche le plus d'un ISRS puissant : l'inhibition du SERT est la plus forte de la classe. Son métabolite déméthylé est, lui, noradrénergique, de sorte que le profil réel du patient traité est mixte.",
+      "disponibilite_fr": "commercialisée (ANAFRANIL et génériques)",
+      "doses": {
+        "faible": "25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "150 à 250 mg/j (TOC)"
+      },
+      "doses_source": "RCP ANAFRANIL 25 mg, rubrique 4.2 (CIS 69235342)",
+      "dose_dependance": "L'occupation du SERT est déjà presque complète à 75 mg : au-delà, ce sont surtout le métabolite noradrénergique et les effets anticholinergiques et quinidine-like qui montent. C'est pourquoi les doses du TOC (jusqu'à 250 mg/j) se paient en tolérance plus qu'en gain sérotoninergique.",
+      "recepteurs": [
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 3,
+          "sens_fonctionnel": "stimulation",
+          "note": "Même frein initial que sous ISRS : la 5-HT s'accumule d'abord au niveau du raphé et ralentit la décharge sérotoninergique, d'où le délai d'action.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997",
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 3,
+          "sens_fonctionnel": "stimulation",
+          "note": "Une fois l'autorécepteur désensibilisé, la 5-HT monte dans le cortex et l'hippocampe et stimule le 5-HT1A postsynaptique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997",
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité nette pour le 5-HT2A sur cortex frontal humain, mais second par rapport à l'inhibition du SERT : contribue à la sédation et explique l'absence d'akathisie.",
+          "preuve": "prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Inhibition la plus puissante des imipraminiques, du même ordre que celle des ISRS.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Essentiellement par la N-desméthylclomipramine, qui s'accumule et devient majoritaire en traitement prolongé. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "owens1997",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Sédation et prise de poids, moindres que sous amitriptyline.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Bouche sèche, constipation, troubles de l'accommodation, confusion chez le sujet âgé.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur retardé de deux à quatre semaines, comme sous ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997",
+            "celada2013"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Référence historique du trouble obsessionnel compulsif, à des doses plus fortes que dans la dépression.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "baisse",
+          "texte": "Anorgasmie très fréquente, directement liée à l'intensité de l'inhibition du SERT : c'est la molécule qui a servi à décrire cet effet.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Constipation anticholinergique, souvent limitante.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "cognition",
+          "sens": "baisse",
+          "texte": "Trouble attentionnel et risque confusionnel chez le sujet âgé, d'origine muscarinique.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation modérée, surtout en début de traitement.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "a_retenir": "Si l'on veut une inhibition forte du SERT avec un tricyclique, c'est celle-là ; mais on prend en même temps un blocage muscarinique de rang 3 et, au fil des semaines, un métabolite noradrénergique qui change le profil."
+    },
+    {
+      "id": "imipramine",
+      "nom": "Imipramine",
+      "classe": "Antidépresseur tricyclique, inhibition mixte",
+      "resume": "La molécule fondatrice. Inhibition mixte du SERT et du NET, l'équilibre se déplaçant vers la noradrénaline par la désipramine, son métabolite.",
+      "disponibilite_fr": "commercialisée (TOFRANIL)",
+      "doses": {
+        "faible": "10 à 25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "jusqu'à 300 mg/j (douleurs neuropathiques)"
+      },
+      "doses_source": "RCP TOFRANIL 25 mg, rubrique 4.2 (CIS 67117128) : 75 à 150 mg/j dans la dépression, 25 à 300 mg/j dans les douleurs neuropathiques",
+      "dose_dependance": "Dans la dépression le RCP ne dépasse pas 150 mg/j ; la fourchette haute n'existe que pour les douleurs neuropathiques, où l'on vise d'abord l'effet noradrénergique spinal.",
+      "recepteurs": [
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Le frein autorécepteur existe mais est moins marqué que sous clomipramine, l'inhibition du SERT étant plus modérée.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997",
+            "celada2013"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Hausse de 5-HT corticale après adaptation, à laquelle s'ajoute l'effet noradrénergique du métabolite.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité mesurée sur cortex frontal humain, du même ordre que celle de l'amitriptyline.",
+          "preuve": "prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition modérée, nettement inférieure à celle de la clomipramine.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Forte, et renforcée par la désipramine qui est un inhibiteur sélectif du NET. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "owens1997",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Sédation modérée.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Effets anticholinergiques marqués.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur de référence historique, retardé de deux à quatre semaines.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Constipation et bouche sèche anticholinergiques.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "cognition",
+          "sens": "baisse",
+          "texte": "Risque confusionnel chez le sujet âgé.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation modérée en début de traitement.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "a_retenir": "Le profil noradrénergique l'emporte au fil du traitement, par la désipramine ; c'est un antidépresseur mixte qui devient surtout noradrénergique."
+    },
+    {
+      "id": "trimipramine",
+      "nom": "Trimipramine",
+      "classe": "Antidépresseur tricyclique atypique",
+      "resume": "Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocage H1, muscarinique, 5-HT2A et, fait rare pour un antidépresseur, D2 : en pratique un sédatif d'architecture presque neuroleptique.",
+      "disponibilite_fr": "commercialisée (SURMONTIL)",
+      "doses": {
+        "faible": "25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "150 mg/j"
+      },
+      "doses_source": "RCP SURMONTIL 25 mg, rubrique 4.2 (CIS 63344192) : 75 à 150 mg/j, posologie initiale 75 mg",
+      "dose_dependance": "Aux doses hypnotiques, les effets H1 et 5-HT2A dominent sans inhibition notable de la recapture ; c'est seulement aux doses antidépressives que le blocage D2 et muscarinique devient perceptible.",
+      "recepteurs": [
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage du 5-HT2A : approfondissement du sommeil lent, sans la perte de sommeil paradoxal des autres tricycliques.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Inhibition du SERT trop faible pour produire le frein autorécepteur net des autres imipraminiques : ce n'est pas par là que la molécule agit.",
+          "preuve": "mecanistique",
+          "refs": [
+            "owens1997"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Inhibition faible : la trimipramine est l'exception parmi les imipraminiques.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Inhibition faible également.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Blocage puissant : c'est le mécanisme principal de son effet hypnotique.",
+          "refs": [
+            "cusack1994",
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Effets anticholinergiques marqués.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Affinité D2 mesurable, inhabituelle pour un antidépresseur : elle explique les rares dyskinésies rapportées et fait considérer la molécule comme un antipsychotique faible.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Effet hypnotique rapide, par H1 et 5-HT2A ; particularité connue de respecter l'architecture du sommeil paradoxal.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "cusack1994",
+            "wander1986"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids, d'origine H1.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Constipation et bouche sèche anticholinergiques.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "cognition",
+          "sens": "baisse",
+          "texte": "Sédation diurne et trouble attentionnel.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "a_retenir": "Prescrite comme antidépresseur, elle agit surtout comme un antihistaminique puissant : si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule."
+    },
+    {
+      "id": "doxepine",
+      "nom": "Doxépine",
+      "classe": "Antidépresseur tricyclique, antihistaminique de référence",
+      "resume": "L'antagoniste H1 le plus puissant de toute la pharmacopée psychiatrique : dans l'étude de Cusack, aucun des dix antihistaminiques testés n'était plus puissant que la doxépine sur le récepteur H1.",
+      "disponibilite_fr": "commercialisée (QUITAXON)",
+      "doses": {
+        "faible": "10 à 25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "jusqu'à 300 mg/j"
+      },
+      "doses_source": "RCP QUITAXON 50 mg, rubrique 4.2 (CIS 63940790) : 10 à 300 mg/j selon l'indication et la sévérité",
+      "dose_dependance": "Sous 10 mg, l'effet est purement antihistaminique : c'est le principe de son usage comme hypnotique. Les effets anticholinergiques et le blocage 5-HT2A n'apparaissent qu'aux doses antidépressives.",
+      "recepteurs": [
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage du 5-HT2A qui s'ajoute à l'effet H1 sur le sommeil lent profond.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        },
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 1,
+          "sens_fonctionnel": "stimulation",
+          "note": "Frein autorécepteur faible, l'inhibition du SERT étant modeste : le délai d'action attendu est surtout celui de la composante noradrénergique.",
+          "preuve": "mecanistique",
+          "refs": [
+            "owens1997"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Inhibition faible.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition modérée. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "owens1997",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Affinité la plus élevée de tous les antidépresseurs, supérieure à celle des antihistaminiques eux-mêmes : sédation puissante et prise de poids.",
+          "refs": [
+            "cusack1994",
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Effets anticholinergiques marqués aux doses antidépressives.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Effet hypnotique puissant, mesurable dès les très faibles doses, d'origine H1.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994",
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids parmi les plus marquées, prédite par l'affinité H1.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Constipation anticholinergique aux doses antidépressives.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "domaine": "cognition",
+          "sens": "baisse",
+          "texte": "Somnolence diurne et trouble attentionnel.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "a_retenir": "Molécule à lire par la dose : hypnotique antihistaminique pur en bas, tricyclique complet en haut."
+    },
+    {
+      "id": "maprotiline",
+      "nom": "Maprotiline",
+      "classe": "Antidépresseur tétracyclique, noradrénergique sélectif",
+      "resume": "Le plus proche d'un inhibiteur sélectif du NET parmi les anciens antidépresseurs : il ne touche quasiment pas le SERT. Son intérêt pour le modèle est négatif : il montre ce qu'un antidépresseur fait sans sérotonine.",
+      "disponibilite_fr": "commercialisée (LUDIOMIL)",
+      "doses": {
+        "faible": "25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "150 mg/j (au-delà déconseillé)"
+      },
+      "doses_source": "RCP LUDIOMIL 75 mg, rubrique 4.2 (CIS 67798274) : 75 à 150 mg/j, au-delà de 150 mg/j déconseillé",
+      "dose_dependance": "Le risque convulsif et l'effet sédatif H1 augmentent avec la dose sans gain sérotoninergique : le RCP déconseille de dépasser 150 mg/j.",
+      "recepteurs": [
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 1,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité faible pour le 5-HT2A : contrairement aux imipraminiques, le blocage n'est pas un élément de son profil clinique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Inhibition puissante et quasi sélective. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "owens1997",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 0,
+          "note": "Affinité mesurée mais négligeable aux doses cliniques : la sérotonine n'intervient pas dans son mécanisme.",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation et prise de poids.",
+          "refs": [
+            "cusack1994",
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Effets anticholinergiques plus faibles que ceux des imipraminiques.",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur obtenu sans action sérotoninergique, par la seule voie noradrénergique.",
+          "preuve": "prouve",
+          "refs": [
+            "owens1997"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation d'origine H1.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994",
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids, d'origine H1.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Abaissement du seuil épileptogène, plus marqué que sous imipraminiques, surtout en montant les doses.",
+          "preuve": "prouve",
+          "refs": [
+            "cusack1994"
+          ]
+        }
+      ],
+      "a_retenir": "Antidépresseur noradrénergique presque pur : utile quand on veut raisonner sur la noradrénaline sans la sérotonine, à condition d'accepter le risque convulsif."
+    },
+    {
+      "id": "dosulepine",
+      "nom": "Dosulépine",
+      "classe": "Antidépresseur tricyclique sédatif",
+      "resume": "Tricyclique sédatif d'inhibition mixte, dont les données de liaison sont anciennes et moins précises que celles des autres imipraminiques. Sa cardiotoxicité en surdose est la plus élevée de la classe.",
+      "disponibilite_fr": "commercialisée (PROTHIADEN)",
+      "doses": {
+        "faible": "25 mg/j",
+        "moyenne": "75 à 150 mg/j",
+        "haute": "150 mg/j"
+      },
+      "doses_source": "RCP PROTHIADEN 75 mg, rubrique 4.2 (CIS 69699339) : 75 à 150 mg/j, posologie initiale 75 mg",
+      "dose_dependance": "Le rapport entre dose efficace et dose toxique est le plus étroit de la classe : monter les doses expose surtout au risque cardiaque.",
+      "recepteurs": [
+        {
+          "recepteur": "1a-auto",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "L'inhibition de la recapture de la 5-HT produit le même frein autorécepteur initial que les autres imipraminiques.",
+          "preuve": "mecanistique",
+          "refs": [
+            "fulton1982"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "Hausse de 5-HT disponible après adaptation de l'autorécepteur.",
+          "preuve": "mecanistique",
+          "refs": [
+            "fulton1982"
+          ]
+        },
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Le traitement prolongé réduit le nombre de sites 5-HT2 corticaux chez le rat ; l'affinité directe est documentée en micromolaire sur des préparations anciennes, donc à lire comme un ordre de grandeur.",
+          "preuve": "mecanistique",
+          "refs": [
+            "diggory1985",
+            "fulton1982"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition de la recapture de la 5-HT démontrée sur plaquettes humaines, de type compétitif ; le métabolite northiadène est moins puissant.",
+          "refs": [
+            "fulton1982"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition mixte, comme les autres imipraminiques. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation marquée : c'est son usage principal en pratique.",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Effets anticholinergiques.",
+          "refs": [
+            "fulton1982"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation marquée, raison habituelle de sa prescription.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids, d'origine H1.",
+          "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "digestif",
+          "sens": "baisse",
+          "texte": "Constipation anticholinergique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "fulton1982"
+          ]
+        }
+      ],
+      "a_retenir": "Peu de données modernes de liaison et la marge toxique la plus étroite : il n'y a pas de raison mécanistique de la préférer à l'amitriptyline."
+    },
+    {
+      "id": "cyamemazine",
+      "nom": "Cyamémazine",
+      "classe": "Phénothiazine, antipsychotique à profil anxiolytique",
+      "resume": "Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) est quatre fois supérieure à celle pour le D2, et son effet anxiolytique vient du blocage 5-HT2C, non du 5-HT3 pour lequel elle est pratiquement inactive.",
+      "disponibilite_fr": "commercialisée (TERCIAN et génériques)",
+      "doses": {
+        "faible": "25 à 50 mg/j",
+        "moyenne": "50 à 300 mg/j",
+        "haute": "300 à 600 mg/j"
+      },
+      "doses_source": "RCP TERCIAN 25 mg, rubrique 4.2 (CIS 63400513) : 50 à 300 mg/j, exceptionnellement 600 mg/j ; 25 à 100 mg/j dans l'anxiété ; au plus 100 mg/j chez le sujet âgé",
+      "dose_dependance": "Aux doses anxiolytiques (25 à 100 mg/j), ce sont les récepteurs 5-HT2A et 5-HT2C qui sont occupés les premiers ; le blocage D2 antipsychotique ne devient dominant qu'aux doses élevées. C'est l'inverse de l'ordre habituel chez les antipsychotiques de première génération.",
+      "recepteurs": [
+        {
+          "recepteur": "2a",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité la plus élevée de son profil, quatre fois supérieure à l'affinité D2 : c'est ce qui explique sa faible propension aux effets extrapyramidaux malgré sa nature de phénothiazine.",
+          "preuve": "prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "recepteur": "2c",
+          "action": "antagoniste",
+          "intensite": 3,
+          "sens_fonctionnel": "blocage",
+          "note": "Blocage puissant, désigné par les auteurs comme le mécanisme de son effet anxiolytique chez l'humain.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "recepteur": "7",
+          "action": "antagoniste",
+          "intensite": 2,
+          "sens_fonctionnel": "blocage",
+          "note": "Affinité notable pour le 5-HT7, du même ordre que celle de plusieurs antipsychotiques atypiques.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "recepteur": "3",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Affinité très faible : l'hypothèse d'un effet anxiolytique passant par le 5-HT3 est écartée par les données sur récepteur humain recombinant.",
+          "preuve": "prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Pas d'affinité notable pour le 5-HT1A.",
+          "preuve": "prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "D2",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Blocage à l'origine de l'effet antipsychotique ; le métabolite monodesméthylé a la même affinité et prolonge l'action.",
+          "refs": [
+            "hameg2003",
+            "benyamina2008"
+          ]
+        },
+        {
+          "cible": "H1",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Sédation, renforcée par le métabolite sulfoxyde dont l'affinité H1 est élevée.",
+          "refs": [
+            "hameg2003",
+            "benyamina2008"
+          ]
+        },
+        {
+          "cible": "alpha1",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "cible": "M1",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Effets anticholinergiques modérés.",
+          "refs": [
+            "hameg2003"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique démontré en clinique, rapporté par les auteurs au blocage 5-HT2C.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Effet antipsychotique par le blocage D2.",
+          "preuve": "prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation marquée, d'origine H1 et 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "hameg2003",
+            "benyamina2008"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "neutre",
+          "texte": "Effets extrapyramidaux peu fréquents pour une phénothiazine, en raison du rapport 5-HT2A sur D2 favorable.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "hameg2003"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "hausse",
+          "texte": "Prise de poids, d'origine H1.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        }
+      ],
+      "a_retenir": "L'anxiolyse passe par le 5-HT2C, pas par le 5-HT3 : c'est l'exemple le plus net, dans ce modèle, d'un effet clinique attribué au mauvais récepteur par habitude."
+    },
+    {
+      "id": "methylphenidate",
+      "nom": "Méthylphénidate",
+      "classe": "Psychostimulant, inhibiteur du NET et du DAT",
+      "resume": "Bloqueur des transporteurs de la noradrénaline et de la dopamine, sans aucune affinité pour le SERT. Son affinité pour le NET dépasse même celle pour le DAT, ce qui est contraire à l'image d'un médicament purement dopaminergique.",
+      "disponibilite_fr": "commercialisé (CONCERTA LP, RITALINE, QUASYM et autres)",
+      "doses": {
+        "faible": "18 mg/j",
+        "moyenne": "36 à 54 mg/j",
+        "haute": "54 à 72 mg/j"
+      },
+      "doses_source": "RCP CONCERTA LP 36 mg, rubrique 4.2 (CIS 63930084) : paliers de 18 mg, au plus 54 mg/j chez l'enfant et 72 mg/j chez l'adulte",
+      "dose_dependance": "Les formes à libération prolongée visent une occupation stable des transporteurs : c'est la vitesse de montée de la concentration, plus que la dose, qui fait la différence entre effet thérapeutique et effet renforçateur.",
+      "recepteurs": [
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Une affinité directe pour le 5-HT1A et le 5-HT2B a été mesurée pour l'isomère d, mais le travail est exploratoire et ne dit pas s'il s'agit d'un agonisme ou d'un antagonisme : c'est une donnée de liaison, sans traduction clinique établie.",
+          "preuve": "mecanistique",
+          "refs": [
+            "markowitz2006"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Affinité élevée, supérieure à celle pour le DAT, portée par l'isomère d. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "markowitz2006",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "DAT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Blocage à l'origine de l'effet sur l'attention et de l'essentiel du potentiel d'abus.",
+          "refs": [
+            "markowitz2006"
+          ]
+        },
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 0,
+          "note": "Aucune affinité mesurable : la sérotonine n'est pas concernée.",
+          "refs": [
+            "markowitz2006"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Amélioration de l'attention soutenue, par la hausse de dopamine et de noradrénaline préfrontales.",
+          "preuve": "prouve",
+          "refs": [
+            "markowitz2006"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "baisse",
+          "texte": "Baisse de l'appétit, effet catécholaminergique classique.",
+          "preuve": "prouve",
+          "refs": [
+            "markowitz2006"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "baisse",
+          "texte": "Insomnie d'endormissement si la prise est trop tardive.",
+          "preuve": "prouve",
+          "refs": [
+            "markowitz2006"
+          ]
+        }
+      ],
+      "a_retenir": "Aucun récepteur du modèle n'est touché : il figure ici pour montrer ce qu'une molécule catécholaminergique pure fait aux jauges, et pour rappeler que son affinité NET dépasse son affinité DAT."
+    },
+    {
+      "id": "lisdexamfetamine",
+      "nom": "Lisdexamfétamine",
+      "classe": "Promédicament de la d-amfétamine, libérateur de catécholamines",
+      "resume": "Promédicament clivé par les hématies en d-amfétamine, qui n'est pas un bloqueur mais un libérateur : elle inverse le sens des transporteurs et vide les vésicules. Le mécanisme diffère donc fondamentalement de celui du méthylphénidate.",
+      "disponibilite_fr": "commercialisée (XURTA ; aussi connue sous le nom d'Elvanse à l'étranger)",
+      "doses": {
+        "faible": "20 à 30 mg/j",
+        "moyenne": "30 à 50 mg/j",
+        "haute": "50 à 70 mg/j"
+      },
+      "doses_source": "RCP XURTA 30 mg, rubrique 4.2 (CIS 65874289) : dose initiale 30 mg/j (ou 20 mg), paliers de 10 à 20 mg, au plus 70 mg/j",
+      "dose_dependance": "Le clivage enzymatique plafonne la vitesse d'apparition de la d-amfétamine : c'est ce qui limite le potentiel d'abus et rend la réponse plus linéaire que celle de l'amfétamine immédiate.",
+      "recepteurs": [],
+      "hors_modele": [
+        {
+          "cible": "DAT",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Transport inversé : la dopamine est expulsée dans la fente, et non simplement non recaptée. L'effet sur les jauges est plus fort qu'un simple blocage.",
+          "refs": [
+            "heal2013"
+          ]
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Même mécanisme de libération pour la noradrénaline. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "heal2013",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Composante sérotoninergique faible pour la d-amfétamine, beaucoup plus marquée pour d'autres amfétamines substituées.",
+          "refs": [
+            "heal2013"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Amélioration de l'attention maintenue toute la journée, du fait du profil pharmacocinétique du promédicament.",
+          "preuve": "prouve",
+          "refs": [
+            "heal2013"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "baisse",
+          "texte": "Baisse de l'appétit marquée, à l'origine de l'indication dans l'hyperphagie boulimique à l'étranger.",
+          "preuve": "prouve",
+          "refs": [
+            "heal2013"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "baisse",
+          "texte": "Insomnie, dose-dépendante.",
+          "preuve": "prouve",
+          "refs": [
+            "heal2013"
+          ]
+        }
+      ],
+      "a_retenir": "Libérateur, pas bloqueur : c'est la distinction qui explique que son effet dopaminergique dépasse celui du méthylphénidate à occupation égale des transporteurs."
+    },
+    {
+      "id": "bupropion",
+      "nom": "Bupropion",
+      "classe": "Inhibiteur de la recapture de la noradrénaline et de la dopamine",
+      "resume": "Le seul antidépresseur dépourvu d'action sérotoninergique : sur cortex frontal humain, son affinité pour le 5-HT2A est de l'ordre de 90 µM, c'est-à-dire nulle en pratique. Il est aussi un antagoniste non compétitif des récepteurs nicotiniques.",
+      "disponibilite_fr": "commercialisé, mais dans la seule indication du sevrage tabagique (ZYBAN LP) : l'indication antidépressive n'existe pas en France",
+      "doses": {
+        "faible": "150 mg/j",
+        "moyenne": "300 mg/j",
+        "haute": "300 mg/j (dose maximale)"
+      },
+      "doses_source": "RCP ZYBAN LP 150 mg, rubrique 4.2 (CIS 64556383) : 150 mg/j pendant 6 jours puis 300 mg/j, sans dépasser 300 mg/j",
+      "dose_dependance": "Le RCP français plafonne à 300 mg/j ; le risque convulsif est la raison de ce plafond et croît nettement au-delà.",
+      "recepteurs": [
+        {
+          "recepteur": "2a",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Affinité de l'ordre de 90 µM sur cortex frontal humain : la plus faible des 25 antidépresseurs testés.",
+          "preuve": "prouve",
+          "refs": [
+            "wander1986"
+          ]
+        },
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Affinité de l'ordre de 170 µM : aucune action directe, et aucune action indirecte faute d'inhibition du SERT.",
+          "preuve": "prouve",
+          "refs": [
+            "wander1986",
+            "cusack1994"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition modérée, renforcée par l'hydroxybupropion qui s'accumule. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "stahl2004",
+            "cass1995",
+            "wayment2001",
+            "williams2004"
+          ]
+        },
+        {
+          "cible": "DAT",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Inhibition modérée : c'est l'autre moitié de son mécanisme.",
+          "refs": [
+            "stahl2004"
+          ]
+        },
+        {
+          "cible": "SERT",
+          "action": "inhibiteur",
+          "intensite": 0,
+          "note": "Aucun effet sérotoninergique cliniquement significatif, ni sur le transporteur ni sur les récepteurs postsynaptiques.",
+          "refs": [
+            "stahl2004",
+            "cusack1994"
+          ]
+        },
+        {
+          "cible": "nicotiniques",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Blocage non compétitif des récepteurs alpha3bêta2 et alpha4bêta2, sans déplacement de la nicotine tritiée : c'est le mécanisme de son efficacité dans le sevrage tabagique.",
+          "refs": [
+            "slemmer2000"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur obtenu sans sérotonine, ce qui en fait l'argument le plus net contre l'idée que l'effet antidépresseur exige la voie sérotoninergique.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2004"
+          ]
+        },
+        {
+          "domaine": "sexualite",
+          "sens": "neutre",
+          "texte": "Absence de dysfonction sexuelle, attendue d'une molécule qui n'agit ni sur le SERT ni sur le 5-HT2A.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2004"
+          ]
+        },
+        {
+          "domaine": "appetit",
+          "sens": "baisse",
+          "texte": "Pas de prise de poids, voire baisse de l'appétit.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2004"
+          ]
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "baisse",
+          "texte": "Effet plutôt activateur, insomnie si la prise est tardive.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2004"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "hausse",
+          "texte": "Abaissement du seuil épileptogène, raison du plafond posologique.",
+          "preuve": "prouve",
+          "refs": [
+            "stahl2004"
+          ]
+        }
+      ],
+      "a_retenir": "La preuve vivante qu'un antidépresseur efficace peut ne toucher aucun récepteur de ce modèle : à garder sous la main quand l'effet sérotoninergique est mal toléré."
+    },
+    {
+      "id": "tianeptine",
+      "nom": "Tianeptine",
+      "classe": "Antidépresseur atypique, agoniste des récepteurs opioïdes mu",
+      "resume": "Longtemps décrite comme un « activateur de la recapture de la sérotonine », formulation sans fondement réceptoriel. Sa cible identifiée est le récepteur opioïde mu, dont elle est un agoniste complet d'affinité modérée.",
+      "disponibilite_fr": "commercialisée (STABLON), prescription encadrée en France",
+      "doses": {
+        "faible": "12,5 mg/j",
+        "moyenne": "37,5 mg/j (12,5 mg trois fois par jour)",
+        "haute": "37,5 mg/j (dose maximale)"
+      },
+      "doses_source": "RCP STABLON 12,5 mg, rubrique 4.2 (CIS 65411280)",
+      "dose_dependance": "La dose du RCP ne doit pas être dépassée : l'agonisme mu rend compte des mésusages à fortes doses, avec un tableau de dépendance aux opioïdes.",
+      "recepteurs": [
+        {
+          "recepteur": "1a-post",
+          "action": "aucune",
+          "intensite": 0,
+          "sens_fonctionnel": "aucun",
+          "note": "Aucune action documentée sur les récepteurs 5-HT : après trois décennies de travaux, la cible identifiée est opioïde et non sérotoninergique.",
+          "preuve": "prouve",
+          "refs": [
+            "gassaway2014"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "mu-opioïde",
+          "action": "agoniste",
+          "intensite": 2,
+          "note": "Agoniste efficace du récepteur mu humain (Ki de l'ordre de 380 nM, EC50 de l'ordre de 190 nM), également agoniste delta à concentration bien plus élevée, inactif sur kappa.",
+          "refs": [
+            "gassaway2014"
+          ]
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur et anxiolytique, rapporté par les auteurs à l'activation du récepteur mu.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "gassaway2014"
+          ]
+        }
+      ],
+      "a_retenir": "À connaître pour ce qu'elle n'est pas : elle ne touche aucun récepteur de ce modèle, et le risque de mésusage s'explique par son agonisme opioïde."
     }
   ],
   "references": {
@@ -2709,6 +4195,90 @@
       "pmid": "7790861",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
+    },
+    "cusack1994": {
+      "citation": "Cusack B, Nelson A, Richelson E. Binding of antidepressants to human brain receptors: focus on newer generation compounds. Psychopharmacology (Berl). 1994;114(4):559-65.",
+      "doi": "10.1007/BF02244985",
+      "pmid": "7855217",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "wander1986": {
+      "citation": "Wander TJ, Nelson A, Okazaki H, Richelson E. Antagonism by antidepressants of serotonin S1 and S2 receptors of normal human brain in vitro. Eur J Pharmacol. 1986;132(2-3):115-21.",
+      "doi": "10.1016/0014-2999(86)90596-0",
+      "pmid": "3816971",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "hameg2003": {
+      "citation": "Hameg A, Bayle F, Nuss P, Dupuis P, Garay RP, Dib M. Affinity of cyamemazine, an anxiolytic antipsychotic drug, for human recombinant dopamine vs. serotonin receptor subtypes. Biochem Pharmacol. 2003;65(3):435-40.",
+      "doi": "10.1016/s0006-2952(02)01515-0",
+      "pmid": "12527336",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "benyamina2008": {
+      "citation": "Benyamina A, Arbus C, Nuss P, Garay RP, Neliat G, Hameg A. Affinity of cyamemazine metabolites for serotonin, histamine and dopamine receptor subtypes. Eur J Pharmacol. 2008;578(2-3):142-7.",
+      "doi": "10.1016/j.ejphar.2007.09.025",
+      "pmid": "17936750",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "markowitz2006": {
+      "citation": "Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98.",
+      "doi": "10.1089/cap.2006.16.687",
+      "pmid": "17201613",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "heal2013": {
+      "citation": "Heal DJ, Smith SL, Gosden J, Nutt DJ. Amphetamine, past and present — a pharmacological and clinical perspective. J Psychopharmacol. 2013;27(6):479-96.",
+      "doi": "10.1177/0269881113482532",
+      "pmid": "23539642",
+      "pmcid": "PMC3666194",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "stahl2004": {
+      "citation": "Stahl SM, Pradko JF, Haight BR, Modell JG, Rockett CB, Learned-Coughlin S. A review of the neuropharmacology of bupropion, a dual norepinephrine and dopamine reuptake inhibitor. Prim Care Companion J Clin Psychiatry. 2004;6(4):159-66.",
+      "doi": "10.4088/pcc.v06n0403",
+      "pmid": "15361919",
+      "pmcid": "PMC514842",
+      "doi_verifie": true,
+      "lecture": "résumé",
+      "note": "Revue cofinancée par le fabricant (GlaxoSmithKline) : les données de liaison qu'elle reprend sont confirmées par Cusack 1994 et Wander 1986."
+    },
+    "slemmer2000": {
+      "citation": "Slemmer JE, Martin BR, Damaj MI. Bupropion is a nicotinic antagonist. J Pharmacol Exp Ther. 2000;295(1):321-7.",
+      "doi": null,
+      "pmid": "10991997",
+      "doi_verifie": false,
+      "lecture": "résumé",
+      "note": "Pas de DOI : identifié par son PMID."
+    },
+    "gassaway2014": {
+      "citation": "Gassaway MM, Rives ML, Kruegel AC, Javitch JA, Sames D. The atypical antidepressant and neurorestorative agent tianeptine is a μ-opioid receptor agonist. Transl Psychiatry. 2014;4(7):e411.",
+      "doi": "10.1038/tp.2014.30",
+      "pmid": "25026323",
+      "pmcid": "PMC4119213",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "fulton1982": {
+      "citation": "Fulton A, Norman TR, Cheng H, Burrows GD. Assessment of the antidepressant activity of dothiepin and its metabolites by preclinical tests. J Affect Disord. 1982;4(3):261-9.",
+      "doi": "10.1016/0165-0327(82)90010-6",
+      "pmid": "6215444",
+      "doi_verifie": true,
+      "lecture": "résumé",
+      "note": "Travail ancien : IC50 micromolaires sur homogénats de rat et plaquettes humaines, à ne pas comparer aux Ki nanomolaires des études récentes."
+    },
+    "diggory1985": {
+      "citation": "Diggory GL, Buckett WR. Decreased 5-HT2 but not 5-HT1 receptor binding in cortex of rat after chronic administration of dothiepin. Neuropharmacology. 1985;24(4):275-8.",
+      "doi": "10.1016/0028-3908(85)90131-5",
+      "pmid": "4000405",
+      "doi_verifie": true,
+      "lecture": "résumé",
+      "note": "Chez le rat, après 24 jours de traitement : réduction du nombre de sites 5-HT2 corticaux."
     }
   }
 }

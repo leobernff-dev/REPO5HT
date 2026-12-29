@@ -202,7 +202,7 @@ footer p{max-width:74ch}
 </main>
 
 <footer><div class="wrap">
-  <p><b style="color:var(--dim)">Outil pédagogique.</b> Destiné aux cliniciens et aux internes, il simplifie délibérément les mécanismes. Seuls les effets démontrés chez l'humain ou reposant sur un mécanisme établi sont retenus. Il ne donne aucune posologie, ne remplace ni le résumé des caractéristiques du produit ni le jugement clinique. Les jauges sont une synthèse du modèle, pas une mesure.</p>
+  <p><b style="color:var(--dim)">Outil pédagogique.</b> Destiné aux cliniciens et aux internes, il simplifie délibérément les mécanismes. Seuls les effets démontrés chez l'humain ou reposant sur un mécanisme établi sont retenus. Les posologies affichées sous le curseur de dose viennent de la rubrique 4.2 du résumé des caractéristiques du produit, ou de la notice FDA pour les molécules non commercialisées en France ; elles situent les trois crans et ne remplacent ni le RCP ni le jugement clinique. Les jauges sont une synthèse du modèle, pas une mesure.</p>
 </div></footer>
 
 <script>
@@ -212,9 +212,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const state = { mode: 'recepteur', rec: '1a-post', act: 'agoniste', mol: 'mirtazapine', t: 0, dose: 1 };
 const DOSEL = ['faible', 'moyenne', 'haute'];
 // À dose faible, seules les cibles de plus forte affinité sont occupées ; à dose haute, les plus faibles entrent en jeu.
-const effDose = i => Math.max(0, Math.min(3, (i || 0) + state.dose - 1));
+// Une intensité de 0 veut dire « affinité mesurée et négligeable » : la dose ne la fait pas apparaître.
+const effDose = i => i ? Math.max(0, Math.min(3, i + state.dose - 1)) : 0;
 // Pour le calcul, la dose haute dépasse le plafond d'affichage : une cible déjà à +++ agit encore plus fort.
-const effNum = i => Math.max(0, (i || 0) + state.dose - 1) / 3;
+const effNum = i => i ? Math.max(0, i + state.dose - 1) / 3 : 0;
 let DATA = null, DOM = null, RECS = null, MED = null, MOLS = null;
 
 const TL = ['les premiers jours', 'deux semaines', 'quatre à six semaines'];

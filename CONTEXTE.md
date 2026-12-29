@@ -71,6 +71,6 @@ Humeur, anxiété, sommeil, appétit et poids, cognition, perception et psychose
 
 ## Principes
 
-- Le modèle est un **outil pédagogique** pour les cliniciens. Il ne remplace ni le RCP ni le jugement clinique et ne donne aucune posologie.
+- Le modèle est un **outil pédagogique** pour les cliniciens. Il ne remplace ni le RCP ni le jugement clinique. Depuis le 29 décembre 2026, chaque molécule porte une posologie indicative à trois crans (champ `doses`), reprise de la rubrique 4.2 du RCP français ou de la notice FDA pour les molécules non commercialisées en France, uniquement pour situer le curseur de dose.
 - Il simplifie les mécanismes et l'assume : ce qu'il montre est relatif et schématique.
 - Leo valide le contenu scientifique avant chaque mise en ligne.
