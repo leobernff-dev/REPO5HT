@@ -74,7 +74,7 @@ b.v{color:var(--ink);font-weight:600}
 .mecan{color:var(--dim);font-size:14px;margin:9px 0 12px}
 .pastilles{display:grid;gap:8px}
 .p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;border-radius:11px;padding:9px 12px;border:1px solid;transition:opacity .25s}
-.p.off{opacity:.3}
+.p.off{opacity:.55}
 .arrow{font-weight:800;font-size:17px;line-height:1.2}
 .p .t{display:block;font-size:14.5px}
 .p .d{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:2px}
@@ -146,7 +146,7 @@ footer p{max-width:74ch}
       </defs>
       <rect x="566" y="96" width="122" height="306" rx="22" fill="#14213a" stroke="#31406b"/>
       <text x="688" y="86" text-anchor="end" fill="#8d97b4" font-size="13" font-weight="600">Neurone cible</text>
-      <text x="688" y="420" text-anchor="end" fill="#6e7691" font-size="11.5">cortex préfrontal, hippocampe</text>
+      <text x="688" y="420" text-anchor="end" fill="#6e7691" font-size="11.5">cortex préfrontal</text>
       <path d="M152 236 C 250 236, 330 230, 404 230" stroke="url(#gAx)" stroke-width="15" fill="none" stroke-linecap="round"/>
       <circle cx="452" cy="230" r="42" fill="#1d2b58" stroke="#3f5ba8" stroke-width="2"/>
       <g fill="#4ad7ff" opacity=".85">
@@ -168,7 +168,7 @@ footer p{max-width:74ch}
       <text x="204" y="397" text-anchor="middle" fill="#ffc94d" font-size="12" font-weight="700">DA / NA</text>
       <text x="204" y="440" text-anchor="middle" fill="#6e7691" font-size="11.5">ATV, locus coeruleus</text>
       <rect x="18" y="456" width="664" height="76" rx="14" fill="#0d1322" stroke="#242c42"/>
-      <text x="34" y="476" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison DA / NA du cortex préfrontal — 6 billes vides = sans traitement</text>
+      <text x="34" y="474" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison DA / NA du cortex préfrontal</text>
       <text x="222" y="503" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffb400">DA</text>
       <text x="222" y="523" text-anchor="end" font-size="11.5" font-weight="700" fill="#ff6ec7">NA</text>
       <g id="dyn"></g>
@@ -301,7 +301,7 @@ function nt(brut) {
 }
 
 // L'échelle : ×1 = état sans traitement, ×2 = le double au bout à droite, 0 = plus rien au bout à gauche.
-const PLEIN = 45;
+const PLEIN = 52;
 const facteur = v => Math.max(0, Math.min(2, 1 + v / PLEIN));
 function mot(v) {
   const w = Math.abs(v);
@@ -347,7 +347,9 @@ function pastille(dom, dir, txt, extra, dim) {
 
 function blocRecepteur(r, act, titre, sstitre) {
   const b = r[act], on = state.act === act;
-  const eff = b.effets.slice().sort((x, y) => phaseWeight(y) - phaseWeight(x));
+  // à poids de phase égal, l'humeur passe devant : c'est la question clinique de départ
+  const rang = e => phaseWeight(e) * 10 + (e.dom === 'humeur' ? 2 : 0) + (e.force || 0) / 10;
+  const eff = b.effets.slice().sort((x, y) => rang(y) - rang(x));
   return `<div class="blk${on ? ' on' : ''}" data-act="${act}" role="button" tabindex="0">
     <h3>${titre}<em>${sstitre}</em></h3>
     <p class="mecan">${esc(b.mecanisme)}</p>
@@ -433,7 +435,8 @@ function renderPanel() {
   const sel = p.querySelector('#mol');
   if (sel) {
     const groups = {};
-    MED.molecules.forEach(m => (groups[m.classe] = groups[m.classe] || []).push(m));
+    // le profil de classe des ISRS sert de socle aux molécules, il ne se choisit pas
+    MED.molecules.filter(m => !/-classe$/.test(m.id)).forEach(m => (groups[m.classe] = groups[m.classe] || []).push(m));
     sel.innerHTML = Object.entries(groups).map(([c, l]) =>
       `<optgroup label="${esc(c)}">${l.map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('')}</optgroup>`).join('');
     sel.value = state.mol;
@@ -554,17 +557,30 @@ function renderDynamique() {
     + CLEFT.slice(0, n).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0.85"/>`).join('');
 
   // transporteurs, et billes de dopamine et de noradrénaline dans leur propre fente
+  // Les deux voies sérotoninergiques qui font monter la dopamine du cortex préfrontal.
+  const actif = (rid, sens) => state.mode === 'molecule'
+    ? ((profil(MOLS[state.mol]).find(x => x.recepteur === rid && x.effN && x.sens_fonctionnel === sens) || {}).effN || 0)
+    : (state.rec === rid && (sens === 'stimulation' ? state.act === 'agoniste' : state.act === 'antagoniste') ? 1 : 0);
+  const a1 = actif('1a-post', 'stimulation'), c2 = actif('2c', 'blocage');
+  const voies = [];
+  if (a1) voies.push('5-HT1A stimulé');
+  if (c2) voies.push('5-HT2C bloqué');
   const brut = nt(true), d2 = etatD2();
   let t = chip(466, 404, 'SERT' + (transportBloque('SERT') ? ' \u2212' : ''), transportBloque('SERT'), 62)
     + chip(34, 489, 'NET' + (transportBloque('NET') ? ' \u2212' : ''), transportBloque('NET'), 62)
     + chip(104, 489, 'DAT' + (transportBloque('DAT') ? ' \u2212' : ''), transportBloque('DAT'), 62)
     + billes(240, 500, nBilles(brut.da), '#ffb400')
+    + ((a1 || c2) ? `<circle cx="214" cy="499" r="14" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>` : '')
     + billes(240, 520, nBilles(brut.na), '#ff6ec7');
-  const a1 = state.mode === 'molecule'
-    ? (profil(MOLS[state.mol]).find(x => x.recepteur === '1a-post' && x.eff && x.sens_fonctionnel === 'stimulation') || {}).eff
-    : (state.rec === '1a-post' && state.act === 'agoniste' ? 3 : 0);
-  if (a1) t += `<g><rect x="452" y="461" width="214" height="21" rx="7" fill="#ffb4001f" stroke="#ffb400" stroke-width="1.5"/>
-    <text x="559" y="476" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffc94d">5-HT1A → ↑ dopamine corticale</text></g>`;
+  if (voies.length) {
+    const op = Math.min(1, Math.max(a1, c2)).toFixed(2);
+    if (a1) t += `<path d="M 566 168 C 546 262, 552 352, 506 412 S 466 448, 442 458" fill="none" stroke="#ffb400"
+      stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 452 446 L 436 462 L 456 466 Z" fill="#ffb400" opacity="${op}"/>`;
+    if (c2) t += `<path d="M 362 386 C 346 416, 330 434, 312 456" fill="none" stroke="#ffb400"
+      stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 322 444 L 306 460 L 326 464 Z" fill="#ffb400" opacity="${op}"/>`;
+    t += `<g><rect x="300" y="458" width="366" height="23" rx="8" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>
+      <text x="483" y="474" text-anchor="middle" font-size="12" font-weight="800" fill="#ffc94d">${esc(voies.join(' et '))} → ↑ dopamine corticale</text></g>`;
+  }
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   $('#dyn').innerHTML += t;
 }
@@ -626,7 +642,7 @@ function boot(d, med) {
   DATA = d; DOM = d.domaines; MED = med;
   RECS = Object.fromEntries(d.recepteurs.map(r => [r.id, r]));
   MOLS = Object.fromEntries(med.molecules.map(m => [m.id, m]));
-  if (!MOLS[state.mol]) state.mol = med.molecules[0].id;
+  if (!MOLS[state.mol]) state.mol = med.molecules.find(m => !/-classe$/.test(m.id)).id;
   $('#legend').innerHTML = Object.values(DOM).map(v =>
     `<span class="chip"><span class="dot" style="background:${v.couleur}"></span>${esc(v.nom)}</span>`).join('');
   $('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });

@@ -159,20 +159,20 @@
         "nt": {
           "aigu": {
             "ht": 0,
-            "da": 7,
-            "na": 6
+            "da": 11,
+            "na": 8
           },
           "chronique": {
             "ht": 0,
-            "da": 9,
-            "na": 7
+            "da": 14,
+            "na": 10
           }
         },
         "effets": [
           {
             "dom": "anxiete",
             "dir": "down",
-            "txt": "Augmente la dopamine du cortex préfrontal : voie que plusieurs auteurs tiennent pour une part essentielle de l'effet antidépresseur",
+            "txt": "Effet anxiolytique : c'est la cible principale de l'anxiolyse sérotoninergique",
             "force": 3,
             "phase": "tous",
             "preuve": "etabli"
@@ -189,7 +189,7 @@
             "dom": "humeur",
             "dir": "up",
             "txt": "Augmente la dopamine du cortex préfrontal : voie que plusieurs auteurs tiennent pour le cœur de l'effet antidépresseur",
-            "force": 2,
+            "force": 3,
             "phase": "tous",
             "preuve": "probable"
           },
