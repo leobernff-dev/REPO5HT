@@ -149,7 +149,7 @@
         "y": 150
       },
       "agoniste": {
-        "mecanisme": "Dans le cortex préfrontal, inhibe des interneurones et facilite la décharge pyramidale, ce qui augmente la libération de dopamine ; dans l'hippocampe, soutient la neurogenèse. Chez le rat, l'antagoniste 5-HT1A WAY-100635 supprime en grande partie la hausse de dopamine corticale produite par la clozapine, la mirtazapine ou la quétiapine : c'est bien cette voie qui la porte.",
+        "mecanisme": "Dans le cortex préfrontal, inhibe des interneurones et facilite la décharge pyramidale, ce qui augmente la libération de dopamine ; dans l'hippocampe, soutient la neurogenèse. Chez le rat, bloquer le 5-HT1A par le WAY-100635 réduit cette hausse de dopamine corticale sans l'abolir : environ la moitié de l'effet de la clozapine en dépend, la hausse sous mirtazapine est nettement atténuée, celle sous quétiapine seulement en partie. Cette voie porte donc une part de l'effet, pas la totalité.",
         "meds": [
           "Buspirone",
           "Vortioxétine (agoniste)",
@@ -172,7 +172,7 @@
           {
             "dom": "anxiete",
             "dir": "down",
-            "txt": "Effet anxiolytique, cœur de l'action des sérotoninergiques",
+            "txt": "Augmente la dopamine du cortex préfrontal : voie que plusieurs auteurs tiennent pour une part essentielle de l'effet antidépresseur",
             "force": 3,
             "phase": "tous",
             "preuve": "etabli"
@@ -273,7 +273,7 @@
           "pmid": "21507131"
         }
       ],
-      "reserve": "Ces démonstrations sont des microdialyses chez le rat. La hausse de dopamine préfrontale par le 5-HT1A est solide ; dire qu'elle est à elle seule le véritable effet antidépresseur reste une hypothèse de travail, non démontrée chez l'humain."
+      "reserve": "Ces démonstrations sont des microdialyses chez le rat, et le blocage du 5-HT1A n'y abolit jamais complètement la hausse de dopamine : une part passe par d'autres voies. Que le 5-HT1A monte la dopamine préfrontale est solide ; dire qu'il porte à lui seul le véritable effet antidépresseur reste une hypothèse de travail, non démontrée chez l'humain."
     },
     {
       "id": "1b",
