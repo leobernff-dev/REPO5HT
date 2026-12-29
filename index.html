@@ -579,8 +579,8 @@ function renderDynamique() {
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 452 446 L 436 462 L 456 466 Z" fill="#ffb400" opacity="${op}"/>`;
     if (c2) t += `<path d="M 362 386 C 346 416, 330 434, 312 456" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 322 444 L 306 460 L 326 464 Z" fill="#ffb400" opacity="${op}"/>`;
-    t += `<g><rect x="300" y="458" width="366" height="23" rx="8" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>
-      <text x="483" y="474" text-anchor="middle" font-size="12" font-weight="800" fill="#ffc94d">${esc(voies.join(' et '))} → ↑ dopamine corticale</text></g>`;
+    t += `<g><rect x="${d2 ? 264 : 300}" y="458" width="${d2 ? 402 : 366}" height="23" rx="8" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>
+      <text x="${d2 ? 465 : 483}" y="474" text-anchor="middle" font-size="${d2 ? 11 : 12}" font-weight="800" fill="#ffc94d">${esc(voies.join(' et '))} → ↑ dopamine corticale${d2 ? ', mais D2 bloqué en aval' : ''}</text></g>`;
   }
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   $('#dyn').innerHTML += t;
