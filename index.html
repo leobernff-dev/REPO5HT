@@ -768,7 +768,7 @@ function renderDynamique() {
   // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
   if (b2a) cartels.push({
     txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
-      : '5-HT2A bloqué \u2192 rien sur les niveaux, mais beaucoup en clinique : sommeil lent profond préservé, pas d\u2019akathisie',
+      : '5-HT2A bloqué seul \u2192 rien sur les niveaux : pas de tonus au repos. Le stimuler, lui, monte la dopamine.',
     c: '#4ad7ff', f: '#7fe3ff' });
   t += cartels.map((b, i) => {
     const hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5), MAXW = 606;
