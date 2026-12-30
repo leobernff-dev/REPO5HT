@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.9",
+    "version": "2.0",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -1673,10 +1673,12 @@
         {
           "domaine": "moteur",
           "sens": "hausse",
-          "texte": "Akathisie, effet indésirable caractéristique de l'agonisme partiel D2, à distinguer d'un syndrome extrapyramidal classique.",
+          "texte": "Akathisie fréquente, et c'est le paradoxe de la molécule : tout son profil devrait la protéger, agonisme partiel D2, 5-HT2A bloqué, 5-HT1A partiellement stimulé. L'explication tient à ce que l'akathisie n'est pas un syndrome extrapyramidal : en TEP, l'aripiprazole occupe 40 à 95 % des D2 selon la dose, et au-delà de 90 % aucun syndrome extrapyramidal n'apparaît. C'est donc la rigidité nigrostriée qui est évitée, pas l'akathisie. À cette occupation, la dopamine endogène ne commande plus rien : elle est remplacée par une activité intrinsèque fixe et faible, que rien ne module. L'hypothèse est que l'akathisie est le prix d'un tonus verrouillé, non d'un tonus bloqué. Elle n'est pas démontrée.",
           "preuve": "prouve",
           "refs": [
-            "urban2007"
+            "yokoi2002",
+            "urban2007",
+            "voruganti2004"
           ]
         },
         {
@@ -1708,7 +1710,8 @@
           "phase": "aigu"
         }
       ],
-      "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque."
+      "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque. L'expérience naturelle qui éclaire son akathisie est le brexpiprazole, bâti sur le même squelette avec une activité intrinsèque D2 plus basse et plus de 5-HT1A : moins d'akathisie, ce qui désigne l'activité intrinsèque plutôt que l'occupation.",
+      "dose_dependance": "L'occupation D2 va de 40 à 95 % entre 0,5 et 30 mg par jour, donc le registre utile est atteint très bas : en adjonction dans la dépression, 2 à 5 mg suffisent. Deux pièges de cinétique. La demi-vie est de trois jours, celle du métabolite actif de quatre : l'équilibre demande deux semaines, et une titration rapide fait dépasser la cible longtemps avant qu'on s'en aperçoive. Et l'akathisie, qui cède habituellement à la baisse de dose, met le même temps à céder."
     },
     {
       "id": "brexpiprazole",
@@ -4803,6 +4806,13 @@
       "citation": "Cheng YS, Tseng PT, Wu YC, Tu YK, et al. Therapeutic benefits of pharmacologic and nonpharmacologic treatments for depressive symptoms after traumatic brain injury: a systematic review and network meta-analysis. J Psychiatry Neurosci. 2021;46(1):E196-E207.",
       "doi": "10.1503/jpn.190122",
       "pmid": "33497170",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "yokoi2002": {
+      "citation": "Yokoi F, Gründer G, Biziere K, et al. Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride. Neuropsychopharmacology. 2002;27(2):248-59.",
+      "doi": "10.1016/S0893-133X(02)00304-4",
+      "pmid": "12093598",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }

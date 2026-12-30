@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 61 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 62 références.
 
 ## Comment lire le tableau
 
@@ -511,6 +511,8 @@ Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et anta
 
 **Posologie.** Dose faible 2 à 5 mg/j · dose moyenne 10 à 15 mg/j · dose haute 30 mg/j. *Source : Notice professionnelle FDA de l'aripiprazole, rubrique Dosage and Administration : dose cible 10 ou 15 mg/j, intervalle évalué 10 à 30 mg/j, sans gain démontré au-delà de 15 mg/j (le RCP européen retient le même intervalle).*
 
+**Dépendance à la dose.** L'occupation D2 va de 40 à 95 % entre 0,5 et 30 mg par jour, donc le registre utile est atteint très bas : en adjonction dans la dépression, 2 à 5 mg suffisent. Deux pièges de cinétique. La demi-vie est de trois jours, celle du métabolite actif de quatre : l'équilibre demande deux semaines, et une titration rapide fait dépasser la cible longtemps avant qu'on s'en aperçoive. Et l'akathisie, qui cède habituellement à la baisse de dose, met le même temps à céder.
+
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
 | 1A post | ap | ++ | Contribue à l'effet antidépresseur en adjonction et à l'action sur les symptômes négatifs ; sans doute un facteur du faible taux d'effets extrapyramidaux. |
@@ -528,12 +530,12 @@ Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et anta
 **Effets cliniques.**
 
 - ↓ **perception** — Effet antipsychotique sans blocage D2 complet. *(démontré chez l'humain)*
-- ↑ **moteur** — Akathisie, effet indésirable caractéristique de l'agonisme partiel D2, à distinguer d'un syndrome extrapyramidal classique. *(démontré chez l'humain)*
+- ↑ **moteur** — Akathisie fréquente, et c'est le paradoxe de la molécule : tout son profil devrait la protéger, agonisme partiel D2, 5-HT2A bloqué, 5-HT1A partiellement stimulé. L'explication tient à ce que l'akathisie n'est pas un syndrome extrapyramidal : en TEP, l'aripiprazole occupe 40 à 95 % des D2 selon la dose, et au-delà de 90 % aucun syndrome extrapyramidal n'apparaît. C'est donc la rigidité nigrostriée qui est évitée, pas l'akathisie. À cette occupation, la dopamine endogène ne commande plus rien : elle est remplacée par une activité intrinsèque fixe et faible, que rien ne module. L'hypothèse est que l'akathisie est le prix d'un tonus verrouillé, non d'un tonus bloqué. Elle n'est pas démontrée. *(démontré chez l'humain)*
 - = **appetit** — Profil métabolique favorable : faible affinité H1 et action 5-HT2C limitée. *(démontré chez l'humain)*
 - ↑ **humeur** — Efficacité démontrée en adjonction dans la dépression. *(démontré chez l'humain)*
 - ↑ **anxiete** — Akathisie fréquente les premières semaines, vécue comme une anxiété motrice et souvent confondue avec elle. Elle cède à la baisse de dose. *(démontré chez l'humain)*
 
-> **À retenir.** Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque.
+> **À retenir.** Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque. L'expérience naturelle qui éclaire son akathisie est le brexpiprazole, bâti sur le même squelette avec une activité intrinsèque D2 plus basse et plus de 5-HT1A : moins d'akathisie, ce qui désigne l'activité intrinsèque plutôt que l'occupation.
 
 ### Brexpiprazole
 *Modulateur de l'activité sérotonine-dopamine*
@@ -1317,5 +1319,6 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `wolf2001` Wolf R, Dykierek P, Gattaz WF, et al. Differential effects of trimipramine and fluoxetine on sleep in geriatric depression. Pharmacopsychiatry. 2001;34(2):60-5. [DOI](https://doi.org/10.1055/s-2001-15183) *(résumé seulement (non lu en entier))*
 - `wood2001` Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99. [DOI](https://doi.org/10.1016/s0028-3908%2801%2900054-5) *(résumé seulement (non lu en entier))*
 - `yatham2018` Yatham LN, Kennedy SH, Parikh SV, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. Bipolar Disord. 2018;20(2):97-170. [DOI](https://doi.org/10.1111/bdi.12609) *(résumé)*
+- `yokoi2002` Yokoi F, Gründer G, Biziere K, et al. Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride. Neuropsychopharmacology. 2002;27(2):248-59. [DOI](https://doi.org/10.1016/S0893-133X%2802%2900304-4) *(résumé seulement (non lu en entier))*
 
 Métadonnées et résumés issus de PubMed ; mécanismes d'action recoupés avec ChEMBL v34 (EMBL-EBI).
