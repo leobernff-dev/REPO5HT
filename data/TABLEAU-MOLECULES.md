@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 58 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 59 références.
 
 ## Comment lire le tableau
 
@@ -252,7 +252,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 
 **Posologie.** Dose faible 15 mg/j · dose moyenne 30 mg/j · dose haute 45 mg/j. *Source : RCP mirtazapine 15 mg, rubrique 4.2 (CIS 65512856) : 15 à 45 mg/j, début à 15 ou 30 mg/j.*
 
-**Dépendance à la dose.** À faible dose, l'antagonisme H1 domine et la sédation est maximale ; en montant, l'antagonisme alpha2 prend le dessus et la sédation diminue paradoxalement.
+**Dépendance à la dose.** La sédation n'augmente pas avec la dose, et c'est une affaire d'affinités comparées. Le H1 est de très haute affinité : en TEP, une dose unique de 15 mg occupe déjà 80 à 90 % des récepteurs H1 du néocortex. L'alpha2 est d'affinité bien moindre et reste loin de la saturation à ces doses. En montant de 15 à 45 mg on ajoute donc peu de blocage H1 et beaucoup d'effet noradrénergique : c'est le rapport entre les deux qui bascule, et le patient rapporte l'activation plutôt que la sédation. Ce qui est mesuré et ce qui est déduit : l'occupation H1 n'a été mesurée qu'à 15 mg, où la somnolence subjective suit l'occupation, et aucun essai n'a comparé 7,5 à 15 mg sur la sédation. Que le demi-comprimé sède davantage se déduit des affinités, ce n'est pas démontré.
 
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
@@ -271,7 +271,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 
 **Effets cliniques.**
 
-- ↑ **sommeil** — Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A. *(démontré chez l'humain)*
+- ↑ **sommeil** — Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A. Le blocage H1 est quasi complet dès 15 mg, ce qui lui donne un plafond que la dopamine et la noradrénaline, elles, n'ont pas. *(démontré chez l'humain)*
 - ↑ **appetit** — Augmentation nette de l'appétit et du poids, par H1 et 5-HT2C : un effet recherché en cas d'anorexie ou de dénutrition. *(démontré chez l'humain)*
 - ↓ **anxiete** — Anxiolyse, attribuée au blocage 5-HT2 et 5-HT3. *(démontré chez l'humain)*
 - ↓ **digestif** — Absence de nausées, et antiémétique par blocage 5-HT3. *(démontré chez l'humain)*
@@ -1298,6 +1298,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `racagni2011` Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87. [DOI](https://doi.org/10.3109/15622975.2011.595823) *(résumé seulement (non lu en entier))*
 - `rickels1993` Rickels K, Downing R, Schweizer E, Hassman H. Antidepressants for the treatment of generalized anxiety disorder. A placebo-controlled comparison of imipramine, trazodone, and diazepam. Arch Gen Psychiatry. 1993;50(11):884-95. [DOI](https://doi.org/10.1001/archpsyc.1993.01820230054005) *(résumé)*
 - `sanchez2015` Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57. [DOI](https://doi.org/10.1016/j.pharmthera.2014.07.001) *(résumé seulement (non lu en entier))*
+- `sato2013` Sato H, Ito C, Tashiro M, et al. Histamine H1 receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. Psychopharmacology (Berl). 2013;230(2):227-34. [DOI](https://doi.org/10.1007/s00213-013-3146-1) *(résumé seulement (non lu en entier))*
 - `schotte1996` Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73. [DOI](https://doi.org/10.1007/BF02245606) *(résumé seulement (non lu en entier))*
 - `slemmer2000` Slemmer JE, Martin BR, Damaj MI. Bupropion is a nicotinic antagonist. J Pharmacol Exp Ther. 2000;295(1):321-7. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10991997/) *(résumé)* — Pas de DOI : identifié par son PMID.
 - `sonntag1996` Sonntag A, Rothe B, Guldner J, Yassouridis A, Holsboer F, Steiger A. Trimipramine and imipramine exert different effects on the sleep EEG and on nocturnal hormone secretion during treatment of major depression. Depression. 1996;4(1):1-13. [DOI](https://doi.org/10.1002/%28SICI%291522-7162%281996%294:1<1::AID-DEPR1>3.0.CO;2-S) *(résumé seulement (non lu en entier))*

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.7",
+    "version": "1.8",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -627,7 +627,7 @@
         "haute": "45 mg/j"
       },
       "doses_source": "RCP mirtazapine 15 mg, rubrique 4.2 (CIS 65512856) : 15 à 45 mg/j, début à 15 ou 30 mg/j",
-      "dose_dependance": "À faible dose, l'antagonisme H1 domine et la sédation est maximale ; en montant, l'antagonisme alpha2 prend le dessus et la sédation diminue paradoxalement.",
+      "dose_dependance": "La sédation n'augmente pas avec la dose, et c'est une affaire d'affinités comparées. Le H1 est de très haute affinité : en TEP, une dose unique de 15 mg occupe déjà 80 à 90 % des récepteurs H1 du néocortex. L'alpha2 est d'affinité bien moindre et reste loin de la saturation à ces doses. En montant de 15 à 45 mg on ajoute donc peu de blocage H1 et beaucoup d'effet noradrénergique : c'est le rapport entre les deux qui bascule, et le patient rapporte l'activation plutôt que la sédation. Ce qui est mesuré et ce qui est déduit : l'occupation H1 n'a été mesurée qu'à 15 mg, où la somnolence subjective suit l'occupation, et aucun essai n'a comparé 7,5 à 15 mg sur la sédation. Que le demi-comprimé sède davantage se déduit des affinités, ce n'est pas démontré.",
       "recepteurs": [
         {
           "recepteur": "1a-post",
@@ -714,10 +714,11 @@
         {
           "domaine": "sommeil",
           "sens": "hausse",
-          "texte": "Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A.",
+          "texte": "Endormissement rapide et sommeil lent profond augmenté, par H1 et 5-HT2A. Le blocage H1 est quasi complet dès 15 mg, ce qui lui donne un plafond que la dopamine et la noradrénaline, elles, n'ont pas.",
           "preuve": "prouve",
           "refs": [
-            "deboer1996"
+            "deboer1996",
+            "sato2013"
           ]
         },
         {
@@ -4776,6 +4777,13 @@
       "citation": "Wolf R, Dykierek P, Gattaz WF, et al. Differential effects of trimipramine and fluoxetine on sleep in geriatric depression. Pharmacopsychiatry. 2001;34(2):60-5.",
       "doi": "10.1055/s-2001-15183",
       "pmid": "11302565",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "sato2013": {
+      "citation": "Sato H, Ito C, Tashiro M, et al. Histamine H1 receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. Psychopharmacology (Berl). 2013;230(2):227-34.",
+      "doi": "10.1007/s00213-013-3146-1",
+      "pmid": "23728612",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }
