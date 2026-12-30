@@ -55,7 +55,7 @@
       "couplage": "Gi/o → ouverture des GIRK → hyperpolarisation",
       "localisation": "Corps cellulaire et dendrites des neurones sérotoninergiques du raphé dorsal",
       "role": "Frein de la décharge des neurones 5-HT : plus il est stimulé, moins de sérotonine est libérée dans tout le cerveau.",
-      "retrocontrole": "C'est la boucle centrale du délai d'action des antidépresseurs. Un ISRS augmente d'abord la 5-HT dans le raphé lui-même, ce qui stimule cet autorécepteur et freine la décharge : la 5-HT corticale monte peu. Après deux à quatre semaines l'autorécepteur se désensibilise, le frein se lève et la 5-HT corticale monte vraiment.",
+      "retrocontrole": "C'est la boucle centrale du délai d'action des antidépresseurs. Un ISRS augmente d'abord la 5-HT dans le raphé lui-même, ce qui stimule cet autorécepteur et freine la décharge : la 5-HT corticale monte peu. Après deux à quatre semaines l'autorécepteur se désensibilise, le frein se lève et la 5-HT corticale monte vraiment. Deux vitesses, et c'est tout le modèle : cet autorécepteur lâche AVANT que les récepteurs postsynaptiques ne se désensibilisent, la réponse 5-HT2C étant encore entière à quatorze jours et absente seulement à vingt-huit (Bristow 2000). Entre les deux s'ouvre la fenêtre où la fente est inondée de sérotonine ET où les récepteurs répondent encore à plein. C'est là que s'installe l'effet clinique, et c'est là qu'un antagoniste compétitif de ces mêmes récepteurs, comme la fluoxétine au 5-HT2C, se fait déborder. Faire suivre aux deux la même courbe fermerait cette fenêtre : le curseur du temps en tient donc deux, distinctes.",
       "pos": {
         "x": 152,
         "y": 196
@@ -141,7 +141,15 @@
             "preuve": "probable"
           }
         ]
-      }
+      },
+      "references": [
+        {
+          "id": "bristow2000",
+          "citation": "Bristow LJ, O'Connor D, Watts R, Duxon MS, Hutson PH. Evidence for accelerated desensitisation of 5-HT(2C) receptors following combined treatment with fluoxetine and the 5-HT(1A) receptor antagonist, WAY 100,635, in the rat. Neuropharmacology. 2000;39(7):1222-36.",
+          "doi": "10.1016/s0028-3908(99)00191-4",
+          "pmid": "10760364"
+        }
+      ]
     },
     {
       "id": "1a-post",
@@ -576,7 +584,7 @@
       "couplage": "Gq, avec une forte activité constitutive",
       "localisation": "Interneurones GABA de l'aire tegmentale ventrale et du locus coeruleus ; noyau du lit de la strie terminale et amygdale, où il porte l'anxiété ; hypothalamus, plexus choroïde.",
       "role": "Frein sérotoninergique sur la dopamine et la noradrénaline : la sérotonine excite un interneurone GABA, qui inhibe le neurone dopaminergique ou noradrénergique.",
-      "retrocontrole": "Sous ISRS, ce récepteur n'est pas touché par la molécule : il est stimulé INDIRECTEMENT par la sérotonine accumulée, et cette stimulation s'éteint avec le temps. Chez le rat sous fluoxétine, la réponse comportementale médiée par le 5-HT2C est entière à 4, 7 et 14 jours, et ABSENTE à 28 jours ; l'ajout d'un antagoniste 5-HT1A ramène ce délai à 7 jours. Une paroxétine ou une fluoxétine chroniques émoussent la réponse au mCPP, une désipramine non : c'est donc bien un effet de la sérotonine soutenue, pas un effet antidépresseur général. Le 5-HT2A se désensibilise de la même façon, et les récepteurs 5-HT2 ont ceci de particulier que leur blocage prolongé les diminue lui aussi, au lieu de les augmenter comme la plupart des récepteurs. C'est cette extinction, opposée au 5-HT1A postsynaptique qui ne se désensibilise pas, qui fait basculer le bilan sur la dopamine entre le premier jour et six semaines, et c'est le délai d'action.",
+      "retrocontrole": "Sous ISRS, ce récepteur n'est pas touché par la molécule : il est stimulé INDIRECTEMENT par la sérotonine accumulée, et cette stimulation s'éteint avec le temps. Chez le rat sous fluoxétine, la réponse comportementale médiée par le 5-HT2C est entière à 4, 7 et 14 jours, et ABSENTE à 28 jours ; l'ajout d'un antagoniste 5-HT1A ramène ce délai à 7 jours. Une paroxétine ou une fluoxétine chroniques émoussent la réponse au mCPP, une désipramine non : c'est donc bien un effet de la sérotonine soutenue, pas un effet antidépresseur général. Le 5-HT2A se désensibilise de la même façon, et les récepteurs 5-HT2 ont ceci de particulier que leur blocage prolongé les diminue lui aussi, au lieu de les augmenter comme la plupart des récepteurs. C'est cette extinction, opposée au 5-HT1A postsynaptique qui ne se désensibilise pas, qui fait basculer le bilan sur la dopamine entre le premier jour et six semaines, et c'est le délai d'action. À distinguer de la DILUTION d'un blocage : la fluoxétine, la norfluoxétine et le citalopram sont ici des antagonistes COMPÉTITIFS et NEUTRES, sans la moindre activité agoniste inverse, vérifié en hydrolyse des phosphoinositides (Pälvimäki 1996, Ki de 55 nM pour la fluoxétine, 203 nM pour la norfluoxétine, 298 nM pour le citalopram, avec une sélectivité de 10 à 23 fois sur le 5-HT2A). Un antagoniste neutre compétitif est SURMONTABLE : quand l'autorécepteur lâche et que la 5-HT monte, la courbe se décale à droite au lieu de s'écraser, et le récepteur repasse stimulé. Ce n'est pas une désensibilisation, c'est une compétition perdue.",
       "pos": {
         "x": 368,
         "y": 366
@@ -741,6 +749,12 @@
           "citation": "Van Oekelen D, Luyten WHML, Leysen JE. 5-HT2A and 5-HT2C receptors and their atypical regulation properties. Life Sci. 2003;72(22):2429-49.",
           "doi": "10.1016/s0024-3205(03)00141-3",
           "pmid": "12650852"
+        },
+        {
+          "id": "palvimaki1996",
+          "doi": "10.1007/BF02246453",
+          "pmid": "8876023",
+          "citation": "Pälvimäki EP, Roth BL, Majasuo H, Laakso A, Kuoppamäki M, Syvälahti E, Hietala J. Interactions of selective serotonin reuptake inhibitors with the serotonin 5-HT2c receptor. Psychopharmacology (Berl). 1996;126(3):234-40."
         }
       ],
       "circuits": "Le même récepteur agit dans deux endroits, et c'est ce qui lève le paradoxe. Dans le cortex frontal, il freine la dopamine et la noradrénaline : le bloquer les fait monter. Dans l'amygdale étendue, surtout le noyau du lit de la strie terminale, il fait tout autre chose : la sérotonine du raphé y active des neurones à CRF qui éteignent les sorties anxiolytiques vers l'aire tegmentale ventrale et l'hypothalamus latéral. Le bloquer rend donc ces sorties, d'où l'anxiolyse. Les deux effets vont dans le même sens au lieu de s'opposer, et la montée de dopamine est préfrontale, non mésolimbique : elle renforce le contrôle cortical sur l'amygdale, au lieu de produire la poussée qui rend les psychostimulants anxiogènes. Ce circuit explique aussi l'aggravation anxieuse des premiers jours d'ISRS : la sérotonine qui monte d'un coup stimule ce 5-HT2C-là avant que rien ne se désensibilise."

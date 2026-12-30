@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2.2",
+    "version": "2.3",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -317,19 +317,25 @@
             "bymaster2002",
             "koch2002",
             "goldberg2003",
-            "zhang2000"
+            "zhang2000",
+            "palvimaki1996",
+            "sanchez1999",
+            "amargos2005"
           ],
-          "via": "SERT → 5-HT1A postsynaptique pour l'effet retardé ; 5-HT2C bloqué pour l'activation du début ; le virage n'est attribuable à aucun récepteur"
+          "via": "SERT → 5-HT1A postsynaptique pour l'effet retardé ; 5-HT2C bloqué pour l'activation du début ; le virage n'est attribuable à aucun récepteur ; l'activation ne dure pas, parce que l'antagonisme 5-HT2C est compétitif et que la sérotonine finit par le déborder, et parce que la norfluoxétine, qui s'accumule sur plusieurs semaines, est 3,7 fois plus faible que la molécule mère sur ce récepteur tout en bloquant le SERT plus fort : à deux semaines de fluoxétine, chez le rat, seule la 5-HT corticale reste montée, plus les catécholamines"
         },
         {
           "domaine": "appetit",
           "sens": "baisse",
-          "texte": "Plutôt neutre ou amaigrissante, à la différence de la paroxétine. Son blocage du 5-HT2C pousserait pourtant vers la prise de poids, comme chez l'olanzapine : l'effet observé est clinique et son récepteur n'est pas tranché.",
-          "preuve": "prouve",
+          "texte": "Plutôt neutre ou amaigrissante, à la différence de la paroxétine, et l'amaigrissement n'est pas un effet du premier jour. Son antagonisme 5-HT2C est compétitif et neutre : il domine tant que l'autorécepteur 5-HT1A freine la libération, puis la sérotonine qui inonde la fente le déborde et le récepteur repasse stimulé, ce qui coupe la faim comme le fait la lorcasérine.",
+          "preuve": "quasi_prouve",
           "refs": [
-            "owens1997"
+            "owens1997",
+            "palvimaki1996",
+            "sanchez1999"
           ],
-          "via": "attribution réceptorielle non établie : le 5-HT2C bloqué irait en sens inverse"
+          "via": "SERT → 5-HT2C stimulé une fois le blocage compétitif débordé, et non 5-HT2C bloqué, qui irait en sens inverse",
+          "phase": "chronique"
         },
         {
           "domaine": "anxiete",
@@ -338,7 +344,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "bagdy2001",
-            "bymaster2002"
+            "bymaster2002",
+            "palvimaki1996"
           ],
           "phase": "aigu",
           "via": "5-HT2C bloqué, qui lève le frein sur les catécholamines corticales, pour l'activation ; SERT → 5-HT2A stimulé pour la nervosité et le sommeil haché"
@@ -5717,6 +5724,27 @@
       "citation": "Goldberg JF, Truman CJ. Antidepressant-induced mania: an overview of current controversies. Bipolar Disord. 2003;5(6):407-20.",
       "doi": "10.1046/j.1399-5618.2003.00067.x",
       "pmid": "14636364",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "palvimaki1996": {
+      "citation": "Pälvimäki EP, Roth BL, Majasuo H, Laakso A, Kuoppamäki M, Syvälahti E, Hietala J. Interactions of selective serotonin reuptake inhibitors with the serotonin 5-HT2c receptor. Psychopharmacology (Berl). 1996;126(3):234-40.",
+      "doi": "10.1007/BF02246453",
+      "pmid": "8876023",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "sanchez1999": {
+      "citation": "Sánchez C, Hyttel J. Comparison of the effects of antidepressants and their metabolites on reuptake of biogenic amines and on receptor binding. Cell Mol Neurobiol. 1999;19(4):467-89.",
+      "doi": "10.1023/a:1006986824213",
+      "pmid": "10379421",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "amargos2005": {
+      "citation": "Amargós-Bosch M, Artigas F, Adell A. Effects of acute olanzapine after sustained fluoxetine on extracellular monoamine levels in the rat medial prefrontal cortex. Eur J Pharmacol. 2005;516(3):235-8.",
+      "doi": "10.1016/j.ejphar.2005.05.004",
+      "pmid": "15967429",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }

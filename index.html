@@ -281,7 +281,14 @@ function profil(m) {
     // autant que celle du récepteur. Une version antérieure n'en donnait qu'à l'antagonisme, si bien
     // que la fluoxétine basculait d'un coup en « bloqueur 5-HT2A et 5-HT2C » à dose haute et sortait
     // anxiolytique dès le premier jour à 60 mg, ce qui est faux.
-    if (h && h.action === 'indirect' && x.action === 'antagoniste' && x.intensite < h.intensite) {
+    // La DOSE ne renverse jamais le sens d'une action, elle amplifie les deux côtés. Le TEMPS, lui,
+    // le renverse, et c'est un fait pharmacologique et non une commodité : ces antagonistes sont
+    // COMPÉTITIFS et NEUTRES, démontré en hydrolyse des phosphoinositides pour la fluoxétine, la
+    // norfluoxétine et le citalopram au 5-HT2C, sans la moindre activité agoniste inverse
+    // (Pälvimäki 1996). Un antagoniste neutre compétitif est surmontable : quand l'agoniste monte,
+    // la courbe se décale à droite, elle ne s'écrase pas. Donc dès que l'autorécepteur a lâché et
+    // que la 5-HT inonde la fente, le même récepteur repasse stimulé. Demande de Leo le 30/12.
+    if (h && h.action === 'indirect' && x.action === 'antagoniste' && x.intensite < h.intensite + flotHT()) {
       out.set(x.recepteur, Object.assign({}, h, { _oppose: x }));
       return;
     }
@@ -293,8 +300,12 @@ function profil(m) {
     // Quand les deux actions coexistent, ce qui est affiché est le NET : l'antagonisme propre
     // retranche ce qu'il bloque de la stimulation indirecte. Sinon le schéma montrait « +++ »
     // sur un récepteur que la molécule bloque aussi, et la question tombait aussitôt.
-    const eo = effDose(x._oppose.intensite), no = effNum(x._oppose.intensite);
-    return Object.assign({}, x, { eff: Math.max(0, e - eo), effN: Math.max(0, n - no), _brut: e, _oppEff: eo });
+    // Ce qui RESTE du blocage compétitif une fois la fente inondée. À J1 le frein tient, rien n'est
+    // dilué et le calcul est celui d'avant ; ensuite l'antagoniste retranche de moins en moins.
+    const dil = 1 - flotHT();
+    const eo = Math.round(effDose(x._oppose.intensite) * dil), no = effNum(x._oppose.intensite) * dil;
+    return Object.assign({}, x, { eff: Math.max(0, e - eo), effN: Math.max(0, n - no),
+      _brut: e, _oppEff: eo, _dil: dil });
   });
 }
 
@@ -336,6 +347,23 @@ function effetsCliniques(m) {
 // tombe entre la deuxième et la quatrième semaine au lieu d'être déjà amorcé à quinze jours.
 const KDESENS = [1, 1, 0.15];
 
+// KAUTO : l'extinction propre aux AUTORÉCEPTEURS 5-HT1A somatodendritique et 5-HT1B terminal.
+// Elle est PLUS RAPIDE que celle des récepteurs postsynaptiques, et les deux courbes ne doivent
+// surtout pas être confondues. C'est le récit classique du délai d'action : l'autorécepteur
+// somatodendritique se désensibilise en deux à trois semaines, ce qui date l'apparition de l'effet
+// clinique, alors que Bristow met la réponse 5-HT2C encore entière à quatorze jours et absente
+// seulement à vingt-huit. Tant que les deux suivaient KDESENS, la sérotonine ne débordait qu'au
+// dernier cran, c'est-à-dire au moment précis où les récepteurs postsynaptiques ne répondaient
+// déjà plus : AUCUNE fenêtre n'existait où la 5-HT a inondé la fente et où le récepteur répond
+// encore. Cette fenêtre est le fait central du traitement, et c'est elle que KAUTO ouvre.
+// 0,05 au dernier cran et non zéro, même prudence que pour KDESENS.
+const KAUTO = [1, 0.3, 0.05];
+const estAuto = rid => rid === '1a-auto' || rid === '1b';
+// Ce que la levée du frein met de sérotonine en plus dans la fente, de 0 à 1. C'est elle, et rien
+// d'autre, qui permet à la 5-HT de déborder un blocage compétitif : les deux viennent du même
+// phénomène, donc une seule constante, jamais un second chiffre à régler.
+const flotHT = () => 1 - KAUTO[state.t];
+
 function ntFor(rid, sens, scale, desens) {
   const r = RECS[rid]; if (!r || !scale) return { ht: 0, da: 0, na: 0 };
   const b = sens === 'blocage' ? r.antagoniste : r.agoniste, k = state.t / 2, o = {};
@@ -344,7 +372,7 @@ function ntFor(rid, sens, scale, desens) {
   // desens : le temps n'agit plus par l'interpolation aigu -> chronique, qui décrit l'adaptation
   // d'un récepteur sous agoniste DIRECT, mais par l'extinction de la stimulation elle-même.
   for (const n of ['ht', 'da', 'na']) o[n] = desens
-    ? b.nt.aigu[n] * KDESENS[state.t] * scale
+    ? b.nt.aigu[n] * (estAuto(rid) ? KAUTO : KDESENS)[state.t] * scale
     : (b.nt.aigu[n] + (b.nt.chronique[n] - b.nt.aigu[n]) * k) * scale;
   return o;
 }
@@ -581,7 +609,7 @@ function detailMolecule() {
       <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
       <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
-      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>Deux actions opposées sur le même récepteur : la sérotonine accumulée le stimule (' + '+'.repeat(x._brut) + '), la molécule le bloque aussi en direct (' + (x._oppEff ? '+'.repeat(x._oppEff) : 'négligeable à cette dose') + '). Il reste ' + ('+'.repeat(x.eff) || 'rien') + ', et c\u2019est ce que porte le schéma. Monter la dose augmente les deux ensemble : elle ne renverse pas le sens.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>Deux actions opposées sur le même récepteur : la sérotonine accumulée le stimule (' + '+'.repeat(x._brut) + '), la molécule le bloque aussi en direct (' + (x._oppEff ? '+'.repeat(x._oppEff) : 'négligeable à cette dose') + '). Il reste ' + ('+'.repeat(x.eff) || 'rien') + ', et c\u2019est ce que porte le schéma. Monter la dose augmente les deux ensemble : elle ne renverse pas le sens. Le temps, lui, le renverse : l\u2019antagonisme est compétitif et surmontable, donc quand l\u2019autorécepteur 5-HT1A lâche et que la sérotonine inonde la fente, elle reprend le dessus sur le blocage' + (x._dil < 0.5 ? ', ce qui est déjà le cas ici' : ', ce qui n\u2019est pas encore le cas les premiers jours') + '.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
   }).join('');
 
   const hors = horsModele(m), refIds = new Set();
@@ -882,7 +910,7 @@ function renderDynamique() {
   let h = '';
   if (Math.abs(f) > 0.06) {
     const pose = f > 0, o = Math.min(1, Math.abs(f)).toFixed(2);
-    const sous = pose ? ['frein actif', 'frein qui se lève', 'frein presque levé'][state.t] : 'frein bloqué d\u2019emblée';
+    const sous = pose ? ['frein actif', 'frein qui lâche', 'frein levé'][state.t] : 'frein bloqué d\u2019emblée';
     h += `<g opacity="${o}">
       <line x1="196" y1="214" x2="196" y2="258" stroke="${pose ? '#ff3b30' : '#4ad7ff'}" stroke-width="7" stroke-linecap="round"${pose ? '' : ' stroke-dasharray="5 7"'}/>
       ${pose ? '' : '<line x1="180" y1="262" x2="212" y2="210" stroke="#4ad7ff" stroke-width="3" stroke-linecap="round"/>'}
@@ -1067,7 +1095,7 @@ function renderDynamique() {
     <text x="${mid}" y="626" text-anchor="middle" font-size="8.5" fill="#6e7691">sans traitement</text>
     <circle cx="${pos}" cy="607" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
     <text x="${X0}" y="645" font-size="11.5" font-weight="800" fill="${sens[0]}">${sens[1]}</text>
-    <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : elles comptent encore à plein (Bristow), mais le 5-HT1A postsynaptique monte' : 'quatre à six semaines : elles sont désensibilisées, le 5-HT1A postsynaptique l\u2019emporte, lui ne l\u2019est pas'}</text>
+    <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : l\u2019autorécepteur 1A a lâché et la 5-HT inonde, les réponses 5-HT2 comptent encore à plein (Bristow)' : 'quatre à six semaines : elles sont désensibilisées, le 5-HT1A postsynaptique l\u2019emporte, lui ne l\u2019est pas'}</text>
     ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c')}
     ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8')}`;
   $('#dyn').innerHTML += t;
