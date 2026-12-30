@@ -247,7 +247,19 @@ function profil(m) {
   const base = m.herite_de && MOLS[m.herite_de] ? MOLS[m.herite_de].recepteurs : [];
   const out = new Map();
   base.forEach(x => out.set(x.recepteur, Object.assign({}, x, { _h: true })));
-  (m.recepteurs || []).forEach(x => out.set(x.recepteur, x));
+  (m.recepteurs || []).forEach(x => {
+    const h = out.get(x.recepteur);
+    // Une molécule peut à la fois faire monter la sérotonine et bloquer le récepteur qu'elle stimule
+    // ainsi. Les deux coexistent, et c'est l'intensité qui tranche, la dose haute donnant un cran à
+    // l'antagonisme. Sans cela un antagonisme faible effaçait la stimulation, ce qui rendait la
+    // fluoxétine anxiolytique dès le premier jour.
+    if (h && h.action === 'indirect' && x.action === 'antagoniste'
+      && x.intensite + (state.dose === 2 ? 1 : 0) < h.intensite) {
+      out.set(x.recepteur, Object.assign({}, h, { _oppose: x }));
+      return;
+    }
+    out.set(x.recepteur, x);
+  });
   return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean)
     .map(x => Object.assign({}, x, { eff: effDose(x.intensite), effN: effNum(x.intensite) }));
 }
@@ -470,7 +482,7 @@ function detailMolecule() {
       <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
       <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
-      <span class="pr-n">${esc(x.note)}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>Antagonisme propre à la molécule (' + '+'.repeat(x._oppose.intensite) + '), trop faible à cette dose pour renverser la stimulation : il le fait à dose haute.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
   }).join('');
 
   const hors = horsModele(m), refIds = new Set();
@@ -642,8 +654,17 @@ function anxiete(brut) {
   const a1bloc = cible(/ALPHA1/, 'antagoniste');
   // La noradrénaline libérée ne pousse l'anxiété que si l'alpha1 la reçoit : c'est le verrou,
   // et c'est pourquoi un tricyclique en libère beaucoup sans rendre anxieux.
-  const surcharge = Math.max(0, brut.na) / PLEIN * 4 * kT;
-  if (!a1bloc) add(surcharge, 'poussée noradrénergique', pousse);
+  // Le reste est le U inversé : la MÊME hausse est anxiogène quand elle est brutale, et
+  // anxiolytique quand elle est installée, parce qu'elle engage alors l'alpha2A préfrontal
+  // et le contrôle descendant sur l'amygdale. Au-delà de l'optimum, l'alpha1 reprend la main.
+  const na = Math.max(0, brut.na) / PLEIN;
+  const surcharge = na * 4 * kT;
+  if (!a1bloc) {
+    add(surcharge, state.t === 0 ? 'poussée noradrénergique brutale' : 'poussée noradrénergique, amortie', pousse);
+    const OPT = 0.75;
+    add(Math.min(na, OPT) / OPT * 2.2 * [0, 0.6, 1][state.t], 'noradrénaline installée : alpha2A préfrontal', retient);
+    add(Math.max(0, na - OPT) * 4 * [0, 0.6, 1][state.t], 'noradrénaline au-delà de l\u2019optimum : alpha1', pousse);
+  }
 
   // un agoniste partiel compte à demi : c'est le cas de la buspirone et de l'aripiprazole
   add(3.5 * (act('1a-post', 'stimulation', false) + 0.5 * act('1a-post', 'modulation', false)) * kChron,
@@ -814,7 +835,7 @@ function draw() {
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
   $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Deux pastilles disent la même chose pour deux transmetteurs : « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus, « alpha1 bloqué » dit la même chose de la noradrénaline. C\u2019est pour cela qu\u2019un tricyclique peut montrer des billes de noradrénaline en hausse et une jauge à \u00d71 : il en libère plus et en fait passer moins. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA sont le frein 5-HT2C : chez le rat, un agoniste 5-HT2C effondre la dopamine et la noradrénaline du cortex frontal, un antagoniste les fait monter, et la sérotonine ne bouge pas. Le 5-HT2A, lui, n\u2019est pas un frein : le stimuler augmente la dopamine corticale. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.'
-    + ' La dernière bande est la synthèse anxieuse : elle met d\u2019un côté ce qui pousse l\u2019anxiété, de l\u2019autre ce qui la retient, et le curseur du temps la fait basculer. Les stimulations indirectes, celles que l\u2019excès de sérotonine provoque sur les 5-HT2A, 5-HT2C et 5-HT3, s\u2019y amortissent au fil des semaines par désensibilisation, tandis que l\u2019effet du 5-HT1A postsynaptique, lui, se maintient : c\u2019est tout le délai d\u2019action, et l\u2019inversion du signe clinique. Cette bande est une synthèse qualitative du modèle, pas une prédiction individuelle, et elle décrit une pharmacologie, pas un patient : sous psychostimulant elle annonce une poussée anxieuse, alors que dans le TDAH l\u2019anxiété recule avec les symptômes traités. C\u2019est la pastille « anxiété » de la molécule, et sa référence, qui donne le fait clinique.';
+    + ' La dernière bande est la synthèse anxieuse : elle met d\u2019un côté ce qui pousse l\u2019anxiété, de l\u2019autre ce qui la retient, et le curseur du temps la fait basculer. Les stimulations indirectes, celles que l\u2019excès de sérotonine provoque sur les 5-HT2A, 5-HT2C et 5-HT3, s\u2019y amortissent au fil des semaines par désensibilisation, tandis que l\u2019effet du 5-HT1A postsynaptique, lui, se maintient : c\u2019est tout le délai d\u2019action, et l\u2019inversion du signe clinique. La noradrénaline apparaît des deux côtés, et ce n\u2019est pas une contradiction : c\u2019est le U inversé. Brutale, elle allume l\u2019alpha1 de l\u2019amygdale ; installée et sous l\u2019optimum, elle engage l\u2019alpha2A préfrontal et renforce le contrôle descendant sur cette même amygdale ; au-delà de l\u2019optimum, l\u2019alpha1 reprend la main. C\u2019est pourquoi un IRSNa est de première intention dans l\u2019anxiété généralisée tout en étant mal toléré la première semaine, et pourquoi un psychostimulant, qui ne touche aucun récepteur 5-HT, n\u2019est anxiogène qu\u2019au début. Cette bande reste une synthèse qualitative du modèle : c\u2019est la pastille « anxiété » de la molécule, et sa référence, qui donne le fait clinique.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 
