@@ -326,6 +326,9 @@ function horsCompte(m) {
     if (c.includes('NET') && a === 'inhibiteur') { d.na += 28 * i; d.da += 15 * i; txt = (txt ? txt + ', ' : '') + 'recapture de la noradrénaline bloquée, et de la dopamine du seul cortex préfrontal avec elle'; court = (court ? court + ' et ' : '') + 'NET bloqué'; }
     if (c.includes('DAT') && a === 'inhibiteur') { d.da += 24 * i; txt = 'recapture de la dopamine bloquée'; court = 'DAT bloqué'; }
     if (/ALPHA2(?!C)/.test(c) && a === 'antagoniste') { d.ht += 20 * i; d.na += 20 * i; txt = 'frein alpha2 levé sur la libération de noradrénaline et de sérotonine'; court = 'frein alpha2 levé'; }
+    // La clonidine est le miroir exact de la mirtazapine : le même récepteur, poussé dans l'autre sens.
+    // L'autorécepteur éteint la décharge noradrénergique plus complètement que l'hétérorécepteur ne coupe la 5-HT.
+    if (/ALPHA2(?!C)/.test(c) && a === 'agoniste') { d.ht -= 20 * i; d.na -= 26 * i; txt = 'frein alpha2 appuyé : la décharge noradrénergique est éteinte, et la libération de sérotonine baisse avec elle'; court = 'frein alpha2 appuyé'; }
     let gateNa = null;
     if (/ALPHA1/.test(c) && a === 'antagoniste') { gateNa = { garde: 1 - 0.5 * i, offset: -14 * i }; txt = (txt ? txt + ', ' : '') + 'récepteurs alpha1 bloqués : la noradrénaline est là, mais le signal ne passe plus'; }
     let gate = null;
@@ -730,6 +733,10 @@ function anxiete(brut) {
   add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
   add(1.5 * cible(/H1/, 'antagoniste'), 'H1 bloqué', retient);
   add(0.8 * a1bloc, a1bloc && surcharge > 0.4 ? 'noradrénaline : alpha1 bloqué' : 'alpha1 bloqué', retient);
+  // Un agoniste alpha2 fait les deux bras du U d'un coup : il éteint la décharge noradrénergique,
+  // donc la poussée anxiogène, ET occupe directement l'alpha2A préfrontal. C'est la clonidine, et
+  // c'est pourquoi elle calme un sevrage sans rien devoir à la sérotonine.
+  add(2.5 * cible(/ALPHA2(?!C)/, 'agoniste'), 'alpha2A postsynaptique stimulé directement', retient);
   return { v, pousse, retient };
 }
 
@@ -879,7 +886,7 @@ function renderNodes() {
 function renderMatrix() {
   const line = b => b.effets.map(e => {
     const c = DOM[e.dom].couleur;
-    return `<span class="mini" style="color:${c};border-color:${c}55;background:${c}12">${e.dir === 'up' ? '↑' : '↓'} ${esc(DOM[e.dom].nom)}</span>`;
+    return `<span class="mini" style="color:${c};border-color:${c}55;background:${c}12">${e.dir === 'up' ? '↑' : e.dir === 'neutre' ? '–' : '↓'} ${esc(DOM[e.dom].nom)}</span>`;
   }).join('');
   // les cibles hors 5-HT figurent dans la même synthèse, sous un intertitre : ce sont des fiches de
   // même nature, et c'est le seul endroit où on peut les ouvrir sans passer par un médicament.
@@ -968,8 +975,8 @@ function boot(d, med) {
   $('#app').hidden = false;
   addEventListener('claude:export', e => e.detail.setRows('#mx', [...DATA.recepteurs, ...(DATA.autres_recepteurs || [])].map(r => ({
     'Récepteur': r.sigle + ' — ' + r.site,
-    'Stimulation : effets cliniques': r.agoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; '),
-    'Blocage : effets cliniques': r.antagoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; ')
+    'Stimulation : effets cliniques': r.agoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : x.dir === 'neutre' ? '– ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; '),
+    'Blocage : effets cliniques': r.antagoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : x.dir === 'neutre' ? '– ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; ')
   }))));
 }
 

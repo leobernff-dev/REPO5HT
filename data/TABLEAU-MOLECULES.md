@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 63 références.
+Compagnon lisible de `data/medicaments.json`. 40 molécules, 70 références.
 
 ## Comment lire le tableau
 
@@ -24,6 +24,8 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 | **Paroxétine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET, M1 |
 | **Sertraline** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, DAT |
 | **Venlafaxine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
+| **Duloxétine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
+| **Milnacipran** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
 | **Amitriptyline (antidépresseurs tricycliques)** | ind ++ | ind ++ |  | ant ++ |  |  |  | SERT, NET, H1, M1, alpha1 |
 | **Mirtazapine** | ind + | ind ++ |  | ant +++ | ant +++ | ant +++ |  | alpha2 (auto et hétérorécepteurs), H1 |
 | **Miansérine** |  |  |  | ant +++ | ant ++ |  |  | alpha2, H1 |
@@ -55,6 +57,7 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 | **Lisdexamfétamine** |  |  |  |  |  |  |  | DAT, NET, SERT |
 | **Bupropion** |  | — |  | — |  |  |  | NET, DAT, nicotiniques |
 | **Tianeptine** |  | — |  |  |  |  |  | mu-opioïde |
+| **Clonidine** |  | — |  |  |  |  |  | Alpha2, Imidazoline I1 |
 
 ## Effets cliniques attendus, par molécule
 
@@ -209,6 +212,70 @@ ISRS à faible dose ; l'effet noradrénergique n'apparaît qu'aux doses plus él
 - ↑ **humeur** — Effet antidépresseur renforcé aux doses hautes, par ajout du versant noradrénergique. *(démontré chez l'humain)*
 
 > **À retenir.** « Double action » seulement à dose suffisante : en deçà, c'est un ISRS.
+
+### Duloxétine
+*IRSNa*
+
+Inhibiteur équilibré du SERT et du NET, avec un rapport d'affinité de 9 contre 30 pour la venlafaxine : le versant noradrénergique est présent dès la dose usuelle et n'attend pas un palier haut. Aucune affinité pour H1, les muscariniques, l'alpha1 ni le D2.
+
+**France.** Commercialisée (CYMBALTA et génériques).
+
+**Posologie.** Dose faible 30 mg/j · dose moyenne 60 mg/j · dose haute 90 à 120 mg/j. *Source : RCP DULOXETINE ACCORD 30 mg, rubrique 4.2 (CIS 60457719) : dépression 60 mg/j, jusqu'à 120 mg/j ; trouble anxieux généralisé 30 mg/j en initiation puis 60 mg/j, jusqu'à 90 ou 120 mg/j.*
+
+**Dépendance à la dose.** À la différence de la venlafaxine, la double action ne dépend pas de la dose : le rapport SERT/NET de 9 fait que les deux transporteurs sont engagés ensemble dès 60 mg. Monter au-delà ajoute surtout des effets indésirables noradrénergiques, et dans la douleur neuropathique 120 mg ne fait pas mieux que 60 mg.
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Ki 0,8 nM : affinité très élevée, du même ordre que les ISRS les plus puissants. |
+| NET | inhibiteur | ++ | Ki 7,5 nM, soit un rapport SERT/NET de 9. La venlafaxine est à 2 480 nM pour un rapport de 30 : c'est toute la différence entre les deux molécules, et la raison pour laquelle la duloxétine n'a pas besoin d'un palier haut pour être noradrénergique. Dans le cortex préfrontal, pauvre en DAT, le NET recapte aussi la dopamine. |
+| H1 | ant | — | Affinité négligeable : pas de sédation ni de prise de poids d'origine histaminergique. |
+| Muscariniques | ant | — | Affinité négligeable : pas de bouche sèche, de constipation ni de trouble de l'accommodation d'origine anticholinergique. |
+| Alpha1 | ant | — | Affinité négligeable. Conséquence importante : rien ne verrouille la noradrénaline libérée, contrairement à un tricyclique. La poussée noradrénergique arrive donc entière sur l'alpha1, d'où la nervosité et la hausse tensionnelle du début. |
+
+**Effets cliniques.**
+
+- ↑ **humeur** — Effet antidépresseur, de rang comparable aux autres antidépresseurs de seconde génération dans la méta-analyse en réseau des 21 molécules. *(démontré chez l'humain)*
+- ↓ **anxiete** — Effet anxiolytique établi dans le trouble anxieux généralisé, qui est une indication à part entière et non une extrapolation. *(démontré chez l'humain)*
+- ↑ **anxiete** — Nervosité, agitation et hausse tensionnelle des premiers jours : la poussée noradrénergique arrive entière, puisque rien ne bloque l'alpha1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **douleur** — Action antalgique propre, indépendante de l'effet thymique : dans la neuropathie diabétique douloureuse, 60 mg/j donnent un risque relatif de 1,73 d'obtenir au moins 50 % de soulagement à douze semaines, soit un NNT de 5 ; 120 mg ne font pas mieux et les doses inférieures sont inefficaces. Effet plus modeste dans la fibromyalgie, NNT de 8, et la revue Cochrane souligne que presque tous les essais sont financés par le fabricant. *(démontré chez l'humain)*
+- ↑ **digestif** — Nausées des premiers jours, l'effet indésirable le plus fréquent, et première cause d'arrêt. *(démontré chez l'humain)*
+- ↓ **sexualite** — Baisse de la libido et anorgasmie, comme sous ISRS. *(démontré chez l'humain)*
+
+> **À retenir.** La molécule à retenir quand la dépression s'accompagne de douleur. Double action dès 60 mg, sans palier à franchir, et un profil propre de toute cible accessoire : ce qu'elle fait vient entièrement des deux transporteurs.
+
+### Milnacipran
+*IRSNa*
+
+Le plus propre des IRSNa : il inhibe la recapture de la sérotonine et de la noradrénaline de façon pratiquement équipotente, et n'a d'affinité pour aucun récepteur connu ni aucun canal ionique. Pas de recapture de la dopamine, pas de cible noradrénergique, muscarinique ou histaminergique.
+
+**France.** Commercialisé (IXEL et génériques).
+
+**Posologie.** Dose faible 50 mg/j · dose moyenne 100 mg/j en deux prises de 50 mg · dose haute 100 mg/j, dose maximale du RCP. *Source : RCP MILNACIPRAN EG 50 mg, rubrique 4.2 (CIS 68707039) : 100 mg/j en deux prises de 50 mg, matin et soir ; 25 mg deux fois par jour en cas d'insuffisance rénale. Aucun palier supérieur n'est prévu..*
+
+**Dépendance à la dose.** C'est la seule molécule du modèle dont le RCP ne prévoit aucune dose haute : le troisième cran du curseur ne correspond à rien en pratique et reproduit la dose maximale. L'équipotence sur les deux transporteurs est vraie à toutes les doses, in vitro comme in vivo : il n'y a pas de bascule sérotoninergique puis noradrénergique comme sous venlafaxine.
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| SERT | inhibiteur | +++ | Inhibition pratiquement équipotente de celle du NET, vérifiée in vitro et in vivo par microdialyse intracérébrale : les deux monoamines montent ensemble dès l'administration aiguë. |
+| NET | inhibiteur | +++ | Même intensité que le SERT, et c'est la définition de la molécule. Aucune action sur la recapture de la dopamine. |
+| H1 | ant | — | Aucune interaction mesurable : ni sédation, ni prise de poids d'origine histaminergique. |
+| Muscariniques | ant | — | Aucune interaction mesurable, confirmée in vivo : le milnacipran ne modifie pas le syndrome comportemental induit par l'oxotrémorine. |
+| Alpha1 | ant | — | Aucune activité alpha1-adrénolytique, vérifiée in vivo. La poussée noradrénergique est donc à nu, comme sous duloxétine : c'est l'explication de la dysurie et de la nervosité initiale. |
+
+**Effets cliniques.**
+
+- ↑ **humeur** — Effet antidépresseur, retenu dans la méta-analyse en réseau des 21 antidépresseurs, dans la moyenne du groupe. *(démontré chez l'humain)*
+- ↑ **anxiete** — Nervosité, sueurs et bouffées de chaleur des premiers jours : la poussée noradrénergique arrive sans verrou alpha1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Anxiolyse différée attendue de tout inhibiteur de la recapture, mais le milnacipran n'a pas d'indication dans les troubles anxieux et n'a pas été étudié dans le trouble anxieux généralisé : c'est une extrapolation de classe, à distinguer de la duloxétine qui y a une indication. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
+- ↓ **sommeil** — Molécule plutôt activatrice, sans aucune composante sédative : les deux prises se font le matin et le soir au repas, et une prise trop tardive gêne l'endormissement. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **digestif** — Nausées des premiers jours, par la hausse de sérotonine. *(démontré chez l'humain)*
+- ↓ **sexualite** — Dysurie et gêne mictionnelle chez l'homme, effet noradrénergique sur le col vésical, plus particulier à cette molécule que la baisse de libido des ISRS. *(démontré chez l'humain)*
+
+> **À retenir.** Le témoin du modèle : deux transporteurs et rien d'autre. Ce qu'il ne fait pas enseigne autant que ce qu'il fait — pas de sédation, pas de prise de poids, pas d'effet anticholinergique, mais la poussée noradrénergique à nu, d'où la dysurie et la nervosité du début.
 
 ### Amitriptyline (antidépresseurs tricycliques)
 *Antidépresseur tricyclique*
@@ -1256,6 +1323,39 @@ Longtemps décrite comme un « activateur de la recapture de la sérotonine », 
 
 > **À retenir.** À connaître pour ce qu'elle n'est pas : elle ne touche aucun récepteur de ce modèle, et le risque de mésusage s'explique par son agonisme opioïde.
 
+### Clonidine
+*Agoniste alpha2-adrénergique et imidazoline I1*
+
+Le miroir exact de la mirtazapine : même récepteur, sens opposé. Là où la mirtazapine bloque l'autorécepteur alpha2 et libère de la noradrénaline, la clonidine le stimule et éteint la décharge noradrénergique. Elle occupe aussi les récepteurs aux imidazolines I1, et n'a aucune cible sérotoninergique ni aucun transporteur.
+
+**France.** Commercialisée (CATAPRESSAN). L'AMM française est limitée à l'hypertension artérielle : les usages psychiatriques (sevrage aux opiacés, TDAH, tics, cauchemars du syndrome de stress post-traumatique) sont tous hors AMM..
+
+**Posologie.** Dose faible 0,15 mg/j · dose moyenne 0,30 à 0,60 mg/j en deux prises · dose haute 0,90 à 1,05 mg/j. *Source : RCP CATAPRESSAN 0,15 mg comprimé sécable, rubrique 4.2 (CIS 68678872) : 1 à 4 comprimés par jour en deux prises, exceptionnellement 6 à 7. Posologies de l'indication antihypertensive, les usages psychiatriques étant hors AMM..*
+
+**Dépendance à la dose.** L'alpha2A postsynaptique est de HAUTE affinité et se laisse occuper en premier : à dose faible, c'est le bras préfrontal qui domine, celui de l'attention et de la réactivité émotionnelle. En montant, l'autorécepteur et les effets cardiovasculaires et sédatifs prennent le dessus, et ce sont l'hypotension et la bradycardie qui limitent la dose, pas l'effet central. L'arrêt brutal expose à un rebond hypertensif : la décroissance est obligatoire.
+
+| Récepteur | Action | Intensité | Mécanisme et conséquence |
+|---|---|---|---|
+| 1A post | — | — | Aucune cible sérotoninergique : la clonidine ne figure dans ce modèle que par contraste. Tout ce qu'elle fait passe par le système noradrénergique, ce qui en fait le meilleur témoin pour isoler la part noradrénergique d'un effet clinique. |
+
+**Cibles hors modèle.**
+
+| Cible | Action | Intensité | Portée clinique |
+|---|---|---|---|
+| Alpha2 | ag | +++ | Stimulation des récepteurs alpha2 du tronc cérébral, autour du noyau du tractus solitaire : la décharge noradrénergique chute et la sympatho-inhibition périphérique s'installe. Le même récepteur, stimulé après la synapse dans le cortex préfrontal, renforce le contrôle descendant sur l'amygdale. Van Zwieten souligne que la sédation, la bouche sèche et les troubles sexuels passent eux aussi par l'alpha2 : on ne peut pas séparer l'effet recherché des effets indésirables sur cette cible. |
+| Imidazoline I1 | ag | ++ | Seconde cible, dans le noyau réticulé latéral du bulbe, découverte en cherchant à séparer l'effet antihypertenseur de la sédation : la moxonidine et la rilménidine la stimulent sans toucher à l'alpha2. Sur le cœur isolé, l'effet de la clonidine est bloqué par l'éfaroxan comme par la yohimbine, ce qui montre qu'elle occupe les deux. |
+| SERT | inhibiteur | — | Aucun transporteur de monoamine n'est touché : la clonidine agit uniquement sur des récepteurs. C'est le contre-exemple complet d'un IRSNa. |
+
+**Effets cliniques.**
+
+- = **humeur** — Aucun effet antidépresseur. Elle agit sur le même récepteur que la mirtazapine, mais en sens inverse : elle réduit la libération de noradrénaline au lieu de la lever, ce qui est l'opposé exact de ce qu'on attend d'un antidépresseur noradrénergique. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Atténuation des manifestations physiques de l'anxiété et du sevrage : tachycardie, sueurs, tremblement, agitation. Dans le sevrage aux opiacés, les agonistes alpha2 réduisent le risque de sevrage sévère contre placebo (RR 0,32) et font aller plus souvent au bout de la cure (RR 1,95) ; ils ne font pas mieux qu'une décroissance de méthadone et exposent à plus d'hypotension, et la lofexidine est mieux tolérée que la clonidine sur ce point. *(démontré chez l'humain)*
+- ↑ **cognition** — Amélioration de l'attention soutenue et baisse de la réactivité émotionnelle, par l'alpha2A du cortex préfrontal, de haute affinité et donc occupé dès les faibles doses : c'est le fondement de l'usage dans le TDAH et les tics, mieux porté par la guanfacine, plus sélective du site postsynaptique. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **sommeil** — Sédation et somnolence, dose-dépendantes, par le même récepteur que l'effet recherché : c'est la raison pour laquelle on a cherché des agonistes I1 sélectifs. *(démontré chez l'humain)*
+- ↓ **cardio** — Baisse de la pression artérielle par vasodilatation et sympatho-inhibition, bradycardie, hypotension orthostatique : seule indication retenue en France, et facteur limitant de la dose en psychiatrie. L'arrêt brutal expose à un rebond hypertensif. *(démontré chez l'humain)*
+
+> **À retenir.** Le témoin inverse de la mirtazapine. Même cible, sens opposé : elle calme la tempête noradrénergique d'un sevrage sans jamais traiter une dépression. C'est la démonstration que ce qui compte n'est pas le récepteur touché, mais le sens dans lequel on le pousse.
+
 ## Niveaux de preuve
 
 - **prouve** : Démontré chez l'humain (essais contrôlés ou données d'occupation)
@@ -1264,7 +1364,7 @@ Longtemps décrite comme un « activateur de la recapture de la sérotonine », 
 
 ## Références
 
-Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre, premier auteur, année) ; aucun article n'est rétracté. 5 références anciennes n'ont pas de DOI et sont identifiées par leur PMID. Sauf mention contraire, les articles ont été lus au niveau du résumé, pas du texte intégral.
+Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre, premier auteur, année) ; aucun article n'est rétracté. 7 références anciennes n'ont pas de DOI et sont identifiées par leur PMID. Sauf mention contraire, les articles ont été lus au niveau du résumé, pas du texte intégral.
 
 - `abbas2009` Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28. [DOI](https://doi.org/10.1007/s00213-009-1521-8) *(lu en entier (texte intégral PubMed Central))*
 - `arroll2009` Arroll B, Elley CR, Fishman T, et al. Antidepressants versus placebo for depression in primary care. Cochrane Database Syst Rev. 2009;(3):CD007954. [DOI](https://doi.org/10.1002/14651858.CD007954) *(résumé)*
@@ -1272,8 +1372,10 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `baldwin2014` Baldwin DS, Anderson IM, Nutt DJ, et al. Evidence-based pharmacological treatment of anxiety disorders, post-traumatic stress disorder and obsessive-compulsive disorder: a revision of the 2005 guidelines from the British Association for Psychopharmacology. J Psychopharmacol. 2014;28(5):403-39. [DOI](https://doi.org/10.1177/0269881114525674) *(résumé)*
 - `benyamina2008` Benyamina A, Arbus C, Nuss P, Garay RP, Neliat G, Hameg A. Affinity of cyamemazine metabolites for serotonin, histamine and dopamine receptor subtypes. Eur J Pharmacol. 2008;578(2-3):142-7. [DOI](https://doi.org/10.1016/j.ejphar.2007.09.025) *(résumé)*
 - `boyer1999` Boyer P, Lecrubier Y, Stalla-Bourdillon A, Fleurot O. Amisulpride versus amineptine and placebo for the treatment of dysthymia. Neuropsychobiology. 1999;39(1):25-32. [DOI](https://doi.org/10.1159/000026556) *(résumé seulement (non lu en entier))*
+- `briley1996` Briley M, Prost JF, Moret C. Preclinical pharmacology of milnacipran. Int Clin Psychopharmacol. 1996;11 Suppl 4:9-14. [DOI](https://doi.org/10.1097/00004850-199609004-00002) *(résumé)*
 - `buckland2005` Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5. [DOI](https://doi.org/10.1176/appi.ajp.162.3.613) *(résumé seulement (non lu en entier))*
 - `bymaster1996` Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96. [DOI](https://doi.org/10.1016/0893-133X%2894%2900129-N) *(résumé seulement (non lu en entier))*
+- `bymaster2001` Bymaster FP, Dreshfield-Ahmad LJ, Threlkeld PG, et al. Comparative affinity of duloxetine and venlafaxine for serotonin and norepinephrine transporter in vitro and in vivo, human serotonin receptor subtypes, and other neuronal receptors. Neuropsychopharmacology. 2001;25(6):871-80. [DOI](https://doi.org/10.1016/S0893-133X%2801%2900298-6) *(résumé)*
 - `cass1995` Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7. [DOI](https://doi.org/10.1046/j.1471-4159.1995.65010201.x) *(résumé seulement (non lu en entier))*
 - `celada2013` Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16. [DOI](https://doi.org/10.1007/s40263-013-0071-0) *(résumé seulement (non lu en entier))*
 - `chembl2026` ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026. *(base de données, non un article)*
@@ -1292,6 +1394,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `ferrescoy2013` Ferrés-Coy A, Santana N, Castañé A, et al. Acute 5-HT1A autoreceptor knockdown increases antidepressant responses and serotonin release in stressful conditions. Psychopharmacology (Berl). 2013;225(1):61-74. [DOI](https://doi.org/10.1007/s00213-012-2795-9) *(résumé seulement (non lu en entier))*
 - `fulton1982` Fulton A, Norman TR, Cheng H, Burrows GD. Assessment of the antidepressant activity of dothiepin and its metabolites by preclinical tests. J Affect Disord. 1982;4(3):261-9. [DOI](https://doi.org/10.1016/0165-0327%2882%2990010-6) *(résumé)* — Travail ancien : IC50 micromolaires sur homogénats de rat et plaquettes humaines, à ne pas comparer aux Ki nanomolaires des études récentes.
 - `gassaway2014` Gassaway MM, Rives ML, Kruegel AC, Javitch JA, Sames D. The atypical antidepressant and neurorestorative agent tianeptine is a μ-opioid receptor agonist. Transl Psychiatry. 2014;4(7):e411. [DOI](https://doi.org/10.1038/tp.2014.30) *(résumé)*
+- `gowing2016` Gowing L, Farrell M, Ali R, White JM. Alpha2-adrenergic agonists for the management of opioid withdrawal. Cochrane Database Syst Rev. 2016;(5):CD002024. [DOI](https://doi.org/10.1002/14651858.CD002024.pub5) *(résumé)*
 - `guay2012` Guay DR. Vilazodone hydrochloride, a combined SSRI and 5-HT1A receptor agonist for major depressive disorder. Consult Pharm. 2012;27(12):857-67. [DOI](https://doi.org/10.4140/TCP.n.2012.857) *(résumé seulement (non lu en entier))*
 - `hameg2003` Hameg A, Bayle F, Nuss P, Dupuis P, Garay RP, Dib M. Affinity of cyamemazine, an anxiolytic antipsychotic drug, for human recombinant dopamine vs. serotonin receptor subtypes. Biochem Pharmacol. 2003;65(3):435-40. [DOI](https://doi.org/10.1016/s0006-2952%2802%2901515-0) *(résumé)*
 - `heal2013` Heal DJ, Smith SL, Gosden J, Nutt DJ. Amphetamine, past and present — a pharmacological and clinical perspective. J Psychopharmacol. 2013;27(6):479-96. [DOI](https://doi.org/10.1177/0269881113482532) *(résumé)*
@@ -1300,16 +1403,19 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `kim2007` Kim SF, Huang AS, Snowman AM, Teuscher C, Snyder SH. Antipsychotic drug-induced weight gain mediated by histamine H1 receptor-linked activation of hypothalamic AMP-kinase. Proc Natl Acad Sci U S A. 2007;104(9):3456-9. [DOI](https://doi.org/10.1073/pnas.0611417104) *(résumé seulement (non lu en entier))*
 - `kroeze2003` Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26. [DOI](https://doi.org/10.1038/sj.npp.1300027) *(résumé seulement (non lu en entier))*
 - `lecrubier1997` Lecrubier Y, Boyer P, Turjanski S, Rein W. Amisulpride versus imipramine and placebo in dysthymia and major depression. J Affect Disord. 1997;43(2):95-103. [DOI](https://doi.org/10.1016/s0165-0327%2896%2900103-6) *(résumé seulement (non lu en entier))*
+- `lunn2014` Lunn MPT, Hughes RAC, Wiffen PJ. Duloxetine for treating painful neuropathy, chronic pain or fibromyalgia. Cochrane Database Syst Rev. 2014;(1):CD007115. [DOI](https://doi.org/10.1002/14651858.CD007115.pub3) *(résumé)*
 - `maeda2014` Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14. [DOI](https://doi.org/10.1124/jpet.114.213819) *(résumé seulement (non lu en entier))* — Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base.
 - `markowitz2006` Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98. [DOI](https://doi.org/10.1089/cap.2006.16.687) *(résumé)*
 - `mcintyre2017` McIntyre RS, Lee Y, Zhou AJ, Rosenblat JD, et al. The efficacy of psychostimulants in major depressive episodes: a systematic review and meta-analysis. J Clin Psychopharmacol. 2017;37(4):412-18. [DOI](https://doi.org/10.1097/JCP.0000000000000723) *(résumé seulement (non lu en entier))*
 - `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*
+- `mukaddam1997` Mukaddam-Daher S, Lambert C, Gutkowska J. Clonidine and ST-91 may activate imidazoline binding sites in the heart to release atrial natriuretic peptide. Hypertension. 1997;30(1 Pt 1):83-7. [DOI](https://doi.org/10.1161/01.hyp.30.1.83) *(résumé)*
 - `owens1997` Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9400006/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `palvimaki1998` Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104. [DOI](https://doi.org/10.1007/s002130050544) *(résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C)*
 - `poyurovsky2006` Poyurovsky M, Pashinian A, Weizman R, Fuchs C, Weizman A. Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. Biol Psychiatry. 2006;59(11):1071-7. [DOI](https://doi.org/10.1016/j.biopsych.2005.12.007) *(résumé seulement (non lu en entier))*
 - `prieto2010` Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32. [PubMed](https://pubmed.ncbi.nlm.nih.gov/20931407/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `racagni2011` Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87. [DOI](https://doi.org/10.3109/15622975.2011.595823) *(résumé seulement (non lu en entier))*
 - `rickels1993` Rickels K, Downing R, Schweizer E, Hassman H. Antidepressants for the treatment of generalized anxiety disorder. A placebo-controlled comparison of imipramine, trazodone, and diazepam. Arch Gen Psychiatry. 1993;50(11):884-95. [DOI](https://doi.org/10.1001/archpsyc.1993.01820230054005) *(résumé)*
+- `rogoz1999` Rogóz Z, Skuza G, Maj J. Pharmacological profile of milnacipran, a new antidepressant, given acutely. Pol J Pharmacol. 1999;51(4):317-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10540963/) *(résumé)*
 - `sanchez2015` Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57. [DOI](https://doi.org/10.1016/j.pharmthera.2014.07.001) *(résumé seulement (non lu en entier))*
 - `sato2013` Sato H, Ito C, Tashiro M, et al. Histamine H1 receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. Psychopharmacology (Berl). 2013;230(2):227-34. [DOI](https://doi.org/10.1007/s00213-013-3146-1) *(résumé seulement (non lu en entier))*
 - `schotte1996` Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73. [DOI](https://doi.org/10.1007/BF02245606) *(résumé seulement (non lu en entier))*
@@ -1319,6 +1425,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `stahl2009` Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46. [DOI](https://doi.org/10.1017/s1092852900024020) *(non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019)*
 - `thase2015` Thase ME, Youakim JM, Skuban A, et al. Efficacy and safety of adjunctive brexpiprazole 2 mg in major depressive disorder: a phase 3, randomized, placebo-controlled study in patients with inadequate response to antidepressants. J Clin Psychiatry. 2015;76(9):1224-31. [DOI](https://doi.org/10.4088/JCP.14m09688) *(résumé)*
 - `urban2007` Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77. [DOI](https://doi.org/10.1038/sj.npp.1301071) *(résumé seulement (non lu en entier))*
+- `vanzwieten1997` van Zwieten PA. Centrally acting antihypertensives: a renaissance of interest. Mechanisms and haemodynamics. J Hypertens Suppl. 1997;15(1):S3-8. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9050980/) *(résumé)*
 - `voruganti2004` Voruganti LP, Awad AG. Is neuroleptic dysphoria a variant of drug-induced extrapyramidal side effects? Can J Psychiatry. 2004;49(5):285-9. [DOI](https://doi.org/10.1177/070674370404900502) *(résumé)*
 - `wander1986` Wander TJ, Nelson A, Okazaki H, Richelson E. Antagonism by antidepressants of serotonin S1 and S2 receptors of normal human brain in vitro. Eur J Pharmacol. 1986;132(2-3):115-21. [DOI](https://doi.org/10.1016/0014-2999%2886%2990596-0) *(résumé)*
 - `wayment2001` Wayment HK, Schenk JO, Sorg BA. Characterization of extracellular dopamine clearance in the medial prefrontal cortex: role of monoamine uptake and monoamine oxidase inhibition. J Neurosci. 2001;21(1):35-44. [DOI](https://doi.org/10.1523/JNEUROSCI.21-01-00035.2001) *(résumé seulement (non lu en entier))*
