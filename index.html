@@ -59,6 +59,7 @@ b.v{color:var(--ink);font-weight:600}
 .gauge .nm{font-weight:600;font-size:14px;width:5.6em}
 .track{position:relative;height:14px;border-radius:8px;background:#ffffff12;overflow:hidden}
 .track i{position:absolute;inset-block:0;display:block;border-radius:8px;transition:left .3s,width .3s}
+.track .over{position:absolute;right:3px;top:-2px;font-size:14px;line-height:1;font-weight:900}
 .base{position:absolute;inset-block:-4px;left:50%;width:2px;background:#ffffff3d}
 .gauge .vl{font-size:13.5px;color:var(--dim);width:8.6em;text-align:right;line-height:1.25}
 .gauge .vl em{display:block;font-style:normal;font-size:11px;color:var(--faint)}
@@ -270,7 +271,7 @@ function horsCompte(m) {
     const d = { ht: 0, da: 0, na: 0 };
     let txt = '', court = '';
     if (c.includes('SERT') && a === 'inhibiteur') { d.ht += 55 * i; txt = 'recapture de la sérotonine bloquée'; court = 'SERT bloqué'; }
-    if (c.includes('NET') && a === 'inhibiteur') { d.na += 28 * i; d.da += 24 * i; txt = (txt ? txt + ', ' : '') + 'recapture de la noradrénaline bloquée, et de la dopamine préfrontale avec elle'; court = (court ? court + ' et ' : '') + 'NET bloqué'; }
+    if (c.includes('NET') && a === 'inhibiteur') { d.na += 28 * i; d.da += 15 * i; txt = (txt ? txt + ', ' : '') + 'recapture de la noradrénaline bloquée, et de la dopamine du seul cortex préfrontal avec elle'; court = (court ? court + ' et ' : '') + 'NET bloqué'; }
     if (c.includes('DAT') && a === 'inhibiteur') { d.da += 24 * i; txt = 'recapture de la dopamine bloquée'; court = 'DAT bloqué'; }
     if (/ALPHA2(?!C)/.test(c) && a === 'antagoniste') { d.ht += 20 * i; d.na += 20 * i; txt = 'frein alpha2 levé sur la libération de noradrénaline et de sérotonine'; court = 'frein alpha2 levé'; }
     if (/ALPHA1/.test(c) && a === 'antagoniste') { d.na -= 18 * i; txt = (txt ? txt + ', ' : '') + 'signal noradrénergique alpha1 bloqué'; court = (court ? court + ' et ' : '') + 'alpha1 bloqué'; }
@@ -324,8 +325,9 @@ function nt(brut, parts) {
 }
 
 // L'échelle : ×1 = état sans traitement, ×2 = le double au bout à droite, 0 = plus rien au bout à gauche.
+// La BARRE s'arrête à ×2, mais le CHIFFRE continue : sinon il se bloquait et ne disait plus rien.
 const PLEIN = 52;
-const facteur = v => Math.max(0, Math.min(2, 1 + v / PLEIN));
+const facteur = v => Math.max(0, 1 + v / PLEIN);
 function mot(v) {
   const w = Math.abs(v);
   if (w < 2.5) return 'comme sans traitement';
@@ -348,9 +350,9 @@ function renderGauges() {
   const parts = [], d = nt(false, parts), names = { ht: ['Sérotonine', 'var(--ht)'], da: ['Dopamine', 'var(--da)'], na: ['Noradrénaline', 'var(--na)'] };
   $('#gauges').innerHTML = ['ht', 'da', 'na'].map(k => {
     const v = Math.max(-PLEIN, Math.min(PLEIN, d[k])), w = Math.abs(v), left = v >= 0 ? 50 : 50 - w;
-    const f = facteur(d[k]);
+    const f = facteur(d[k]), debord = d[k] > PLEIN;
     return `<div><div class="gauge"><span class="nm">${names[k][0]}</span>
-      <span class="track"><i style="left:${left}%;width:${Math.max(w, 0.6)}%;background:${names[k][1]};opacity:${w < 2.5 ? .25 : .95}"></i><span class="base"></span></span>
+      <span class="track"><i style="left:${left}%;width:${Math.max(w, 0.6)}%;background:${names[k][1]};opacity:${w < 2.5 ? .25 : .95}"></i><span class="base"></span>${debord ? '<span class="over" style="color:#0b1020" title="au-delà de la barre">\u25b8\u25b8</span>' : ''}</span>
       <span class="vl"><b style="color:var(--ink)">×${f.toFixed(2).replace('.', ',')}</b><em>${mot(v)}</em></span></div>
       <div class="brk">${detailJauge(parts, k, names[k][1])}</div></div>`;
   }).join('') + `<div class="gauge"><span class="nm"></span>
@@ -359,7 +361,7 @@ function renderGauges() {
   let n;
   if (state.mode === 'molecule') {
     const hc = horsCompte(MOLS[state.mol]);
-    n = 'Échelle commune à tous les médicaments : ×1 est l\u2019état sans traitement, le trait central ; ×2, le bout de la barre, est le double. Peu de molécules en approchent, et aucune ne le dépasse, parce que la barre est volontairement bornée au doublement. Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris.'
+    n = 'Échelle commune à tous les médicaments : ×1 est l\u2019état sans traitement, le trait central ; ×2, le bout de la barre, est le double. La barre s\u2019arrête là, et un petit chevron appara\u00eet quand le résultat la dépasse : le chiffre, lui, continue, pour qu\u2019il garde du sens à forte dose. Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris.'
       + (hc.length ? ' En plus des récepteurs 5-HT, sont comptés ici : ' + hc.map(h => h.cible + ' (' + h.txt + ')').join(' ; ') + '.' : '')
       + ' Sous chaque barre, le détail donne ce que chaque cible apporte, dans la même unité : on part de ×1 et on ajoute les apports, ce qui fait le résultat. C\u2019est ainsi qu\u2019une cible peut en surpasser une autre. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
   } else {
