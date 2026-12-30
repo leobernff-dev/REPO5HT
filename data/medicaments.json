@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.4",
+    "version": "1.5",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -153,7 +153,8 @@
           "preuve": "prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "anxiete",
@@ -162,7 +163,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "bagdy2001"
-          ]
+          ],
+          "phase": "aigu"
         },
         {
           "domaine": "anxiete",
@@ -171,7 +173,8 @@
           "preuve": "prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "sommeil",
@@ -189,7 +192,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "phase": "aigu"
         },
         {
           "domaine": "sexualite",
@@ -306,7 +310,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "bagdy2001"
-          ]
+          ],
+          "phase": "aigu"
         }
       ],
       "a_retenir": "Le plus « activant » des ISRS ; l'antagonisme 5-HT2C est un argument pharmacologique, pas une propriété dominante aux doses usuelles."
@@ -1396,7 +1401,8 @@
           "preuve": "prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "humeur",
@@ -1697,7 +1703,8 @@
           "preuve": "prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "phase": "aigu"
         }
       ],
       "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque."
@@ -1802,7 +1809,8 @@
           "preuve": "prouve",
           "refs": [
             "thase2015"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "anxiete",
@@ -3009,7 +3017,8 @@
           "refs": [
             "owens1997",
             "celada2013"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "anxiete",
@@ -3054,7 +3063,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "phase": "aigu"
         }
       ],
       "a_retenir": "Si l'on veut une inhibition forte du SERT avec un tricyclique, c'est celle-là ; mais on prend en même temps un blocage muscarinique de rang 3 et, au fil des semaines, un métabolite noradrénergique qui change le profil."
@@ -3167,7 +3177,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "phase": "chronique"
         },
         {
           "domaine": "digestif",
@@ -3194,7 +3205,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "phase": "aigu"
         },
         {
           "domaine": "anxiete",
