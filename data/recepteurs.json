@@ -451,9 +451,9 @@
           {
             "dom": "sommeil",
             "dir": "up",
-            "txt": "Augmentation du sommeil lent profond et de sa continuité",
+            "txt": "Augmentation du sommeil lent profond et de sa continuité. C'est l'effet le plus direct et le mieux établi du blocage, et il ne passe par aucune variation de monoamine.",
             "force": 3,
-            "phase": "aigu",
+            "phase": "tous",
             "preuve": "etabli"
           },
           {
@@ -475,9 +475,9 @@
           {
             "dom": "anxiete",
             "dir": "down",
-            "txt": "Effet anxiolytique et sédatif",
+            "txt": "Moins d'anxiété, mais par soustraction : ce récepteur bloqué, l'excès de sérotonine ne produit ni activation, ni akathisie, ni insomnie, et le sommeil lent profond préservé y contribue. Un antagoniste pur, sans H1 ni alpha1, n'est pas pour autant un anxiolytique.",
             "force": 2,
-            "phase": "aigu",
+            "phase": "tous",
             "preuve": "etabli"
           },
           {
