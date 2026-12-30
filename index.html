@@ -144,7 +144,7 @@ footer p{max-width:74ch}
 
 <section class="wrap scene">
   <div class="card">
-    <svg class="synapse" viewBox="0 0 700 540" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
+    <svg class="synapse" viewBox="0 0 700 624" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
       <defs>
         <linearGradient id="gAx" x1="0" x2="1"><stop offset="0" stop-color="#2a3a6b"/><stop offset="1" stop-color="#3f5ba8"/></linearGradient>
         <radialGradient id="gSoma"><stop offset="0" stop-color="#2b4480"/><stop offset="1" stop-color="#16204a"/></radialGradient>
@@ -176,6 +176,8 @@ footer p{max-width:74ch}
       <text x="34" y="474" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison DA / NA du cortex préfrontal</text>
       <text x="222" y="505" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffb400">DA</text>
       <text x="222" y="526" text-anchor="end" font-size="11.5" font-weight="700" fill="#ff6ec7">NA</text>
+      <rect x="18" y="546" width="664" height="70" rx="14" fill="#0d1322" stroke="#242c42"/>
+      <text x="34" y="566" font-size="11.5" font-weight="600" fill="#8d97b4">Amygdale et noyau du lit de la strie terminale : ce qui décide de l'anxiété, à ce moment du traitement</text>
       <g id="dyn"></g>
     </svg>
     <p id="svgnote" class="note">Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.</p>
@@ -609,6 +611,45 @@ function billes(x0, y, n, couleur) {
 }
 const nBilles = v => Math.max(0, Math.min(12, Math.round(BASE * facteur(v))));
 
+// Ce qui pousse l'anxiété et ce qui la retient, au moment où l'on regarde.
+// Pas de chiffre affiché : une balance et les noms, comme pour les jauges.
+function anxiete(brut) {
+  const pousse = [], retient = [];
+  let v = 0;
+  const kT = [1, 0.5, 0.25][state.t], kChron = [0.4, 0.8, 1][state.t];
+  // Une stimulation INDIRECTE, par l'excès de sérotonine, se désensibilise : c'est pourquoi
+  // l'insomnie, l'akathisie et les nausées des premiers jours d'ISRS s'effacent en quelques semaines.
+  const kDesens = [1, 0.5, 0.25][state.t];
+  const act = (rid, sens, desens = true) => {
+    if (state.mode !== 'molecule')
+      return state.rec === rid && (sens === 'stimulation' ? state.act === 'agoniste' : state.act === 'antagoniste') ? 1 : 0;
+    const x = profil(MOLS[state.mol]).find(y => y.recepteur === rid && y.effN && y.sens_fonctionnel === sens);
+    if (!x) return 0;
+    // le 5-HT1A postsynaptique ne se désensibilise pas : son effet se maintient, et c'est la clé du délai
+    return x.effN * (desens && x.action === 'indirect' ? kDesens : 1);
+  };
+  const hm = state.mode === 'molecule' ? horsModele(MOLS[state.mol]) : [];
+  const cible = (re, a) => (hm.find(h => re.test(h.cible.toUpperCase()) && h.action === a && h.effN) || {}).effN || 0;
+
+  const add = (x, nom, liste) => { if (x > 0.05) { v += liste === pousse ? x : -x; liste.push(nom); } };
+  add(3 * act('2c', 'stimulation'), '5-HT2C stimulé (CRF)', pousse);
+  add(2 * act('2a', 'stimulation'), '5-HT2A stimulé', pousse);
+  add(1.5 * act('3', 'stimulation'), '5-HT3 stimulé', pousse);
+  // la surcharge noradrénergique ne compte que si l'alpha1 n'est pas bloqué, et elle s'amortit
+  const a1bloc = cible(/ALPHA1/, 'antagoniste');
+  if (!a1bloc) add(Math.max(0, brut.na) / PLEIN * 4 * kT, 'surcharge noradrénergique', pousse);
+
+  // un agoniste partiel compte à demi : c'est le cas de la buspirone et de l'aripiprazole
+  add(3.5 * (act('1a-post', 'stimulation', false) + 0.5 * act('1a-post', 'modulation', false)) * kChron,
+    '5-HT1A postsynaptique', retient);
+  add(3 * act('2c', 'blocage'), '5-HT2C bloqué', retient);
+  add(1.5 * act('2a', 'blocage'), '5-HT2A bloqué', retient);
+  add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
+  add(1.5 * cible(/H1/, 'antagoniste'), 'H1 bloqué', retient);
+  add(0.8 * a1bloc, 'alpha1 bloqué', retient);
+  return { v, pousse, retient };
+}
+
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
   let h = '';
@@ -686,6 +727,21 @@ function renderDynamique() {
   }).join('');
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   if (etatAlpha1()) t += chip(516, 511, 'alpha1 bloqué \u2212', true, 104);
+
+  // La bande amygdale : la balance, et qui la fait pencher.
+  const an = anxiete(brut), X0 = 34, LB = 300, mid = X0 + LB / 2;
+  const pos = mid - Math.max(-1, Math.min(1, an.v / 4)) * (LB / 2 - 6);
+  const court = l => { const j = l.join(' \u00b7 '); return j.length > 52 ? l.slice(0, 2).join(' \u00b7 ') + ' \u00b7 \u2026' : j; };
+  const sens = an.v > 1 ? ['#ff5a6e', 'anxiété plutôt augmentée'] : an.v < -1 ? ['#12c99a', 'anxiété plutôt diminuée'] : ['#8d97b4', 'anxiété peu modifiée'];
+  t += `<text x="${X0}" y="${582}" font-size="10" fill="#ff5a6e" font-weight="700">pousse \u2191</text>
+    <text x="${X0 + LB}" y="582" text-anchor="end" font-size="10" fill="#12c99a" font-weight="700">retient \u2193</text>
+    <rect x="${X0}" y="588" width="${LB}" height="10" rx="5" fill="#ffffff12"/>
+    <line x1="${mid}" y1="585" x2="${mid}" y2="601" stroke="#8d97b4" stroke-width="1.5"/>
+    <circle cx="${pos}" cy="593" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
+    <text x="${X0}" y="612" font-size="11" font-weight="700" fill="${sens[0]}">${sens[1]}</text>
+    <text x="358" y="580" font-size="10.5" fill="#ff8f9c">${an.pousse.length ? '\u2191 ' + esc(court(an.pousse)) : ''}</text>
+    <text x="358" y="597" font-size="10.5" fill="#5fdcb8">${an.retient.length ? '\u2193 ' + esc(court(an.retient)) : ''}</text>
+    <text x="358" y="612" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : la poussée noradrénergique compte à plein' : state.t === 1 ? 'deux semaines : elle s\u2019amortit, le 5-HT1A prend le relais' : 'six semaines : le contrôle préfrontal l\u2019emporte'}</text>`;
   $('#dyn').innerHTML += t;
 }
 
@@ -738,7 +794,8 @@ function draw() {
   $('#svgnote').textContent = state.mode === 'molecule'
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
-  $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Deux pastilles disent la même chose pour deux transmetteurs : « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus, « alpha1 bloqué » dit la même chose de la noradrénaline. C\u2019est pour cela qu\u2019un tricyclique peut montrer des billes de noradrénaline en hausse et une jauge à \u00d71 : il en libère plus et en fait passer moins. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA sont le frein 5-HT2C : chez le rat, un agoniste 5-HT2C effondre la dopamine et la noradrénaline du cortex frontal, un antagoniste les fait monter, et la sérotonine ne bouge pas. Le 5-HT2A, lui, n\u2019est pas un frein : le stimuler augmente la dopamine corticale. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.';
+  $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Deux pastilles disent la même chose pour deux transmetteurs : « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus, « alpha1 bloqué » dit la même chose de la noradrénaline. C\u2019est pour cela qu\u2019un tricyclique peut montrer des billes de noradrénaline en hausse et une jauge à \u00d71 : il en libère plus et en fait passer moins. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA sont le frein 5-HT2C : chez le rat, un agoniste 5-HT2C effondre la dopamine et la noradrénaline du cortex frontal, un antagoniste les fait monter, et la sérotonine ne bouge pas. Le 5-HT2A, lui, n\u2019est pas un frein : le stimuler augmente la dopamine corticale. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.'
+    + ' La dernière bande est la synthèse anxieuse : elle met d\u2019un côté ce qui pousse l\u2019anxiété, de l\u2019autre ce qui la retient, et le curseur du temps la fait basculer. Les stimulations indirectes, celles que l\u2019excès de sérotonine provoque sur les 5-HT2A, 5-HT2C et 5-HT3, s\u2019y amortissent au fil des semaines par désensibilisation, tandis que l\u2019effet du 5-HT1A postsynaptique, lui, se maintient : c\u2019est tout le délai d\u2019action, et l\u2019inversion du signe clinique. Cette bande est une synthèse qualitative du modèle, pas une prédiction individuelle.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 
