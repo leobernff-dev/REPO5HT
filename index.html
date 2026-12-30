@@ -325,7 +325,16 @@ function effetsCliniques(m) {
 // ABSENTE à 28 jours (Bristow 2000) ; chronique paroxétine et fluoxétine émoussent la réponse au
 // mCPP, la désipramine non (Kennett 1994), donc c'est bien un effet de la 5-HT soutenue et non
 // un effet antidépresseur général.
-const KDESENS = [1, 0.5, 0.25];
+//
+// ALIGNÉE SUR BRISTOW le 30/12, sur demande de Leo (« aligne sur Bristow »). Les crans du curseur
+// sont J1 à J3, DEUX SEMAINES et QUATRE À SIX SEMAINES, soit 14 jours et 28 à 42 jours. Bristow
+// trouve la réponse ENTIÈRE à 14 jours : le cran du milieu vaut donc 1 et non 0,5, et c'est ce que
+// j'avais calibré à tort. Elle est ABSENTE à 28 jours, donc le dernier cran est quasi nul. J'y
+// laisse 0,15 plutôt que zéro : une seule étude, une espèce, une lecture comportementale, et un
+// zéro strict ferait disparaître d'un coup toute une branche du modèle sur cette seule base.
+// Conséquence voulue : à deux semaines le patient reste activé, et le basculement anxiolytique
+// tombe entre la deuxième et la quatrième semaine au lieu d'être déjà amorcé à quinze jours.
+const KDESENS = [1, 1, 0.15];
 
 function ntFor(rid, sens, scale, desens) {
   const r = RECS[rid]; if (!r || !scale) return { ht: 0, da: 0, na: 0 };
@@ -825,6 +834,23 @@ function anxiete(brut) {
   // donc la poussée anxiogène, ET occupe directement l'alpha2A préfrontal. C'est la clonidine, et
   // c'est pourquoi elle calme un sevrage sans rien devoir à la sérotonine.
   add(2.5 * cible(/ALPHA2(?!C)/, 'agoniste'), 'alpha2A postsynaptique stimulé directement', retient);
+
+  // Demandé par Leo (30/12) : « dans les temps les plus loin il faudrait mettre les récepteurs
+  // désensibilisés dans la colonne ce qui diminue l'anxiété ». Avant, la poussée rétrécissait et
+  // rien ne disait POURQUOI : le fait le plus important de la bande était le seul invisible.
+  // Ces lignes sont AFFICHÉES et ne pèsent RIEN dans la balance, et c'est voulu : un récepteur
+  // désensibilisé ne pousse plus, mais il ne tire pas l'anxiété SOUS l'état sans traitement, et le
+  // zéro de la bande est justement cet état. Le soulagement est déjà compté comme une poussée qui
+  // s'efface ; le compter une seconde fois comme un frein serait un double compte, et ferait dire
+  // à la bande qu'une désensibilisation est anxiolytique en soi. Ce qui passe sous l'état de base,
+  // c'est le 5-HT1A postsynaptique, lui seul. Donc : push direct, jamais add().
+  // Elles sont ajoutées EN DERNIER, donc ce sont elles que le plafond de la colonne coupe en
+  // premier, ce qui est le bon ordre de priorité.
+  // La condition suit la courbe KDESENS au lieu de coder le cran de temps en dur.
+  if (kDesens < 1 && state.mode === 'molecule') {
+    for (const [rid, nom] of [['2c', '5-HT2C'], ['2a', '5-HT2A'], ['3', '5-HT3']])
+      if (act(rid, 'stimulation', false) > 0.05) retient.push(nom + ' désensibilisé');
+  }
   return { v, pousse, retient };
 }
 
@@ -999,7 +1025,7 @@ function renderDynamique() {
     <text x="${mid}" y="626" text-anchor="middle" font-size="8.5" fill="#6e7691">sans traitement</text>
     <circle cx="${pos}" cy="607" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
     <text x="${X0}" y="645" font-size="11.5" font-weight="800" fill="${sens[0]}">${sens[1]}</text>
-    <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : elles s\u2019amortissent, le 5-HT1A postsynaptique prend le relais' : 'quatre à six semaines : le 5-HT1A postsynaptique l\u2019emporte, lui ne se désensibilise pas'}</text>
+    <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : elles comptent encore à plein (Bristow), mais le 5-HT1A postsynaptique monte' : 'quatre à six semaines : elles sont désensibilisées, le 5-HT1A postsynaptique l\u2019emporte, lui ne l\u2019est pas'}</text>
     ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c')}
     ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8')}`;
   $('#dyn').innerHTML += t;
