@@ -150,7 +150,7 @@ footer p{max-width:74ch}
         <radialGradient id="gSoma"><stop offset="0" stop-color="#2b4480"/><stop offset="1" stop-color="#16204a"/></radialGradient>
       </defs>
       <rect x="566" y="96" width="122" height="306" rx="22" fill="#14213a" stroke="#31406b"/>
-      <text x="688" y="86" text-anchor="end" fill="#8d97b4" font-size="13" font-weight="600">Neurone cible</text>
+      <text x="688" y="90" text-anchor="end" fill="#8d97b4" font-size="13" font-weight="600">Neurone cible</text>
       <text x="688" y="420" text-anchor="end" fill="#6e7691" font-size="11.5">cortex préfrontal</text>
       <path d="M152 236 C 250 236, 330 230, 404 230" stroke="url(#gAx)" stroke-width="15" fill="none" stroke-linecap="round"/>
       <circle cx="452" cy="230" r="42" fill="#1d2b58" stroke="#3f5ba8" stroke-width="2"/>
@@ -620,23 +620,31 @@ function renderDynamique() {
     + billes(240, 501, nBilles(brut.da), '#ffb400')
     + ((a1 || c2) ? `<circle cx="214" cy="497" r="14" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>` : '')
     + billes(240, 522, nBilles(brut.na), '#ff6ec7');
+  const cartels = [];
   if (voies.length) {
     const op = Math.min(1, Math.max(a1, c2)).toFixed(2);
     if (a1) t += `<path d="M 566 170 C 548 268, 562 358, 548 414 S 512 472, 486 490" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 500 478 L 480 494 L 500 498 Z" fill="#ffb400" opacity="${op}"/>`;
     if (c2) t += `<path d="M 362 386 C 346 420, 332 452, 314 488" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 326 476 L 310 492 L 330 496 Z" fill="#ffb400" opacity="${op}"/>`;
-    // Le bandeau est l'annonce : en haut, et d'autant plus gros que la dose monte.
     // Le bandeau dit la voie, mais il ne doit jamais annoncer une hausse que le résultat net dément.
     const netDa = nt().da;
     const reserve = d2 ? ', mais D2 bloqué en aval'
       : netDa <= 1 ? ', mais le frein 5-HT2C l\u2019emporte au total' : '';
-    const txt = voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + reserve;
-    const fs = [12, 14, 16.5][state.dose], hb = [28, 32, 37][state.dose];
-    const wb = Math.min(640, txt.length * fs * 0.52 + 34), xb = 350 - wb / 2;
-    t += `<g><rect x="${xb}" y="6" width="${wb}" height="${hb}" rx="${hb / 2}" fill="#ffb40026" stroke="#ffb400" stroke-width="${1.5 + state.dose * 0.6}"/>
-      <text x="350" y="${6 + hb / 2 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#ffc94d">${esc(txt)}</text></g>`;
+    cartels.push({ txt: voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + reserve, c: '#ffb400', f: '#ffc94d' });
   }
+  // Le frein, annoncé de la même façon : c'est ce que Leo doit lire sans chercher.
+  if (cr.da < -1.5 || cr.na < -1.5) {
+    const quoi = cr.da < -1.5 && cr.na < -1.5 ? 'dopamine et noradrénaline corticales'
+      : cr.da < -1.5 ? 'dopamine corticale' : 'noradrénaline corticale';
+    cartels.push({ txt: 'frein 5-HT2C \u2192 \u2193 ' + quoi, c: '#ff6ec7', f: '#ff9edb' });
+  }
+  t += cartels.map((b, i) => {
+    const fs = [12, 13.5, 15.5][state.dose], hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5);
+    const wb = Math.min(600, b.txt.length * fs * 0.52 + 30), xb = 350 - wb / 2;
+    return `<g><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${hb / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${1.5 + state.dose * 0.6}"/>
+      <text x="350" y="${y + hb / 2 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${b.f}">${esc(b.txt)}</text></g>`;
+  }).join('');
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   $('#dyn').innerHTML += t;
 }
