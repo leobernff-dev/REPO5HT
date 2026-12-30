@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.8",
+    "version": "1.9",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -4055,9 +4055,12 @@
         {
           "domaine": "humeur",
           "sens": "neutre",
-          "texte": "Pas d'effet antidépresseur établi en monothérapie : l'effet sur l'élan et la motivation ne vaut pas une action thymique, et les essais d'appoint dans la dépression sont négatifs ou faibles.",
+          "texte": "Pas d'effet antidépresseur établi : dans la méta-analyse des essais contrôlés, le méthylphénidate seul donne un odds ratio de 1,49 dont l'intervalle traverse 1 (0,88 à 2,54). Le signal de la classe vient surtout du modafinil, et il est plus net en appoint qu'en monothérapie. L'effet sur l'élan et la motivation ne vaut pas une action thymique. Exception documentée : la dépression après traumatisme crânien, où il fait mieux que le placebo.",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [
+            "mcintyre2017",
+            "cheng2021"
+          ]
         },
         {
           "domaine": "anxiete",
@@ -4148,9 +4151,11 @@
         {
           "domaine": "humeur",
           "sens": "neutre",
-          "texte": "Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3.",
+          "texte": "Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3, et la méta-analyse donne un odds ratio de 1,21 non significatif (0,94 à 1,56).",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [
+            "mcintyre2017"
+          ]
         },
         {
           "domaine": "anxiete",
@@ -4784,6 +4789,20 @@
       "citation": "Sato H, Ito C, Tashiro M, et al. Histamine H1 receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. Psychopharmacology (Berl). 2013;230(2):227-34.",
       "doi": "10.1007/s00213-013-3146-1",
       "pmid": "23728612",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "mcintyre2017": {
+      "citation": "McIntyre RS, Lee Y, Zhou AJ, Rosenblat JD, et al. The efficacy of psychostimulants in major depressive episodes: a systematic review and meta-analysis. J Clin Psychopharmacol. 2017;37(4):412-18.",
+      "doi": "10.1097/JCP.0000000000000723",
+      "pmid": "28590365",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "cheng2021": {
+      "citation": "Cheng YS, Tseng PT, Wu YC, Tu YK, et al. Therapeutic benefits of pharmacologic and nonpharmacologic treatments for depressive symptoms after traumatic brain injury: a systematic review and network meta-analysis. J Psychiatry Neurosci. 2021;46(1):E196-E207.",
+      "doi": "10.1503/jpn.190122",
+      "pmid": "33497170",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }

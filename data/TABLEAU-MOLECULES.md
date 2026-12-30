@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 59 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 61 références.
 
 ## Comment lire le tableau
 
@@ -1148,7 +1148,7 @@ Bloqueur des transporteurs de la noradrénaline et de la dopamine, sans aucune a
 - ↑ **cognition** — Amélioration de l'attention soutenue, par la hausse de dopamine et de noradrénaline préfrontales. *(démontré chez l'humain)*
 - ↓ **appetit** — Baisse de l'appétit, effet catécholaminergique classique. *(démontré chez l'humain)*
 - ↓ **sommeil** — Insomnie d'endormissement si la prise est trop tardive. *(démontré chez l'humain)*
-- = **humeur** — Pas d'effet antidépresseur établi en monothérapie : l'effet sur l'élan et la motivation ne vaut pas une action thymique, et les essais d'appoint dans la dépression sont négatifs ou faibles. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- = **humeur** — Pas d'effet antidépresseur établi : dans la méta-analyse des essais contrôlés, le méthylphénidate seul donne un odds ratio de 1,49 dont l'intervalle traverse 1 (0,88 à 2,54). Le signal de la classe vient surtout du modafinil, et il est plus net en appoint qu'en monothérapie. L'effet sur l'élan et la motivation ne vaut pas une action thymique. Exception documentée : la dépression après traumatisme crânien, où il fait mieux que le placebo. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↓ **anxiete** — À contre-courant de la pharmacologie : dans le TDAH de l'enfant, les psychostimulants ont RÉDUIT le risque d'anxiété contre placebo (RR 0,86), et d'autant plus que la dose est forte. L'anxiété recule avec les symptômes du TDAH. Hors TDAH, la poussée noradrénergique reste anxiogène. *(démontré chez l'humain)*
 
 > **À retenir.** Aucun récepteur du modèle n'est touché : il figure ici pour montrer ce qu'une molécule catécholaminergique pure fait aux jauges, et pour rappeler que son affinité NET dépasse son affinité DAT.
@@ -1177,7 +1177,7 @@ Promédicament clivé par les hématies en d-amfétamine, qui n'est pas un bloqu
 - ↑ **cognition** — Amélioration de l'attention maintenue toute la journée, du fait du profil pharmacocinétique du promédicament. *(démontré chez l'humain)*
 - ↓ **appetit** — Baisse de l'appétit marquée, à l'origine de l'indication dans l'hyperphagie boulimique à l'étranger. *(démontré chez l'humain)*
 - ↓ **sommeil** — Insomnie, dose-dépendante. *(démontré chez l'humain)*
-- = **humeur** — Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- = **humeur** — Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3, et la méta-analyse donne un odds ratio de 1,21 non significatif (0,94 à 1,56). *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↓ **anxiete** — Même constat que le méthylphénidate : dans le TDAH, les psychostimulants réduisent le risque d'anxiété contre placebo (RR 0,86). Hors TDAH, et à dose supra-thérapeutique, la poussée noradrénergique est anxiogène. *(démontré chez l'humain)*
 
 > **À retenir.** Libérateur, pas bloqueur : c'est la distinction qui explique que son effet dopaminergique dépasse celui du méthylphénidate à occupation égale des transporteurs.
@@ -1267,6 +1267,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `cass1995` Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7. [DOI](https://doi.org/10.1046/j.1471-4159.1995.65010201.x) *(résumé seulement (non lu en entier))*
 - `celada2013` Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16. [DOI](https://doi.org/10.1007/s40263-013-0071-0) *(résumé seulement (non lu en entier))*
 - `chembl2026` ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026. *(base de données, non un article)*
+- `cheng2021` Cheng YS, Tseng PT, Wu YC, Tu YK, et al. Therapeutic benefits of pharmacologic and nonpharmacologic treatments for depressive symptoms after traumatic brain injury: a systematic review and network meta-analysis. J Psychiatry Neurosci. 2021;46(1):E196-E207. [DOI](https://doi.org/10.1503/jpn.190122) *(résumé seulement (non lu en entier))*
 - `cipriani2018` Cipriani A, Furukawa TA, Salanti G, et al. Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: a systematic review and network meta-analysis. Lancet. 2018;391(10128):1357-66. [DOI](https://doi.org/10.1016/S0140-6736%2817%2932802-7) *(résumé)*
 - `coughlin2015` Coughlin CG, Cohen SC, Mulqueen JM, et al. Meta-analysis: reduced risk of anxiety with psychostimulant treatment in children with attention-deficit/hyperactivity disorder. J Child Adolesc Psychopharmacol. 2015;25(8):611-7. [DOI](https://doi.org/10.1089/cap.2015.0075) *(résumé)*
 - `cross2016` Cross AJ, Widzowski D, Maciag C, et al. Quetiapine and its metabolite norquetiapine: translation from in vitro pharmacology to in vivo efficacy in rodent models. Br J Pharmacol. 2016;173(1):155-66. [DOI](https://doi.org/10.1111/bph.13346) *(résumé seulement (non lu en entier))*
@@ -1291,6 +1292,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `lecrubier1997` Lecrubier Y, Boyer P, Turjanski S, Rein W. Amisulpride versus imipramine and placebo in dysthymia and major depression. J Affect Disord. 1997;43(2):95-103. [DOI](https://doi.org/10.1016/s0165-0327%2896%2900103-6) *(résumé seulement (non lu en entier))*
 - `maeda2014` Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14. [DOI](https://doi.org/10.1124/jpet.114.213819) *(résumé seulement (non lu en entier))* — Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base.
 - `markowitz2006` Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98. [DOI](https://doi.org/10.1089/cap.2006.16.687) *(résumé)*
+- `mcintyre2017` McIntyre RS, Lee Y, Zhou AJ, Rosenblat JD, et al. The efficacy of psychostimulants in major depressive episodes: a systematic review and meta-analysis. J Clin Psychopharmacol. 2017;37(4):412-18. [DOI](https://doi.org/10.1097/JCP.0000000000000723) *(résumé seulement (non lu en entier))*
 - `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*
 - `owens1997` Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9400006/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `palvimaki1998` Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104. [DOI](https://doi.org/10.1007/s002130050544) *(résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C)*
