@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 44 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 53 références.
 
 ## Comment lire le tableau
 
@@ -237,6 +237,8 @@ Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A expl
 
 - ↑ **sommeil** — Sommeil amélioré par le double blocage H1 et 5-HT2A. *(démontré chez l'humain)*
 - ↑ **appetit** — Prise de poids, principalement H1. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), mais aussi l'un des plus forts taux d'arrêt pour effets indésirables. *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolyse dès les premiers jours, par les blocages H1, alpha1 et 5-HT2A : la noradrénaline libérée monte, mais le signal alpha1 ne passe pas. Les tricycliques sont efficaces dans le TAG, démontré pour l'imipramine. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Un ISRS plus un antagoniste 5-HT2A : même renforcement sérotoninergique, tolérance opposée sur le sommeil et la sexualité, au prix des effets H1, M1 et alpha1.
 
@@ -273,6 +275,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 - ↓ **anxiete** — Anxiolyse, attribuée au blocage 5-HT2 et 5-HT3. *(démontré chez l'humain)*
 - ↓ **digestif** — Absence de nausées, et antiémétique par blocage 5-HT3. *(démontré chez l'humain)*
 - ↑ **sexualite** — Pas de dysfonction sexuelle, le 5-HT2A étant bloqué : d'où son usage en relais ou en association après un ISRS. *(démontré chez l'humain)*
+- ↑ **humeur** — Parmi les antidépresseurs les plus efficaces en comparaison directe (Cipriani 2018). *(démontré chez l'humain)*
 
 > **À retenir.** Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance.
 
@@ -301,6 +304,8 @@ Prédécesseur de la mirtazapine : même antagonisme alpha2, 5-HT2A, 5-HT2C et H
 **Effets cliniques.**
 
 - ↑ **sommeil** — Sédation et amélioration du sommeil. *(démontré chez l'humain)*
+- ↑ **humeur** — Effet antidépresseur par blocage alpha2 présynaptique, même mécanisme que la mirtazapine. Données comparatives plus pauvres : absente du réseau de Cipriani. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Anxiolyse et sédation d'emblée, par H1 plus 5-HT2A et 5-HT2C. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** La mirtazapine sans le 5-HT3 : nausées non prévenues, et surveillance hématologique.
 
@@ -339,6 +344,7 @@ Le seul antidépresseur conçu pour agir simultanément sur le SERT et sur cinq 
 - ↑ **digestif** — Nausées, effet indésirable le plus fréquent, dose-dépendant, malgré l'antagonisme 5-HT3. *(démontré chez l'humain)*
 - ↓ **sexualite** — Faible incidence de dysfonction sexuelle, rapportée à la modulation réceptorielle. *(démontré chez l'humain)*
 - ↑ **sommeil** — Peu de perturbation du sommeil, contrairement aux ISRS. *(démontré chez l'humain)*
+- ↓ **anxiete** — Effet anxiolytique inconstant : les essais dans le trouble anxieux généralisé ont divergé et il n'y a pas d'indication anxieuse. L'agonisme 5-HT1A le rend attendu sur le mécanisme. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** Un ISRS auquel on a ajouté un agonisme 1A, une levée du frein 1B et un blocage 3 et 7 : le profil le plus « raisonné » de la classe, avec la cognition comme différence démontrée.
 
@@ -374,6 +380,7 @@ Le cas d'école de la pharmacologie dépendante de la dose : hypnotique à faibl
 - ↑ **humeur** — Efficacité antidépresseur comparable aux tricycliques et aux antidépresseurs de seconde génération, aux doses adéquates. *(démontré chez l'humain)*
 - ↑ **sexualite** — Pas de dysfonction sexuelle ; risque distinct et rare de priapisme, d'origine alpha1. *(démontré chez l'humain)*
 - ↑ **appetit** — Globalement neutre sur le poids, malgré le blocage H1. *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolytique dans le TAG : à huit semaines, 69 % d'amélioration modérée à marquée contre 47 % sous placebo, à égalité avec la diazépam à partir de la troisième semaine. *(démontré chez l'humain)*
 
 > **À retenir.** Une molécule, deux médicaments : hypnotique à faible dose, antidépresseur à dose haute.
 
@@ -403,6 +410,7 @@ Pas d'action sur le SERT du tout : l'effet antidépresseur est attribué à la s
 - ↑ **humeur** — Effet antidépresseur établi contre placebo dans trois essais. *(démontré chez l'humain)*
 - ↑ **sexualite** — Pas de dysfonction sexuelle : aucun récepteur 5-HT2A n'est stimulé puisque la 5-HT synaptique n'augmente pas. *(démontré chez l'humain)*
 - = **appetit** — Pas de prise de poids, et pas de syndrome d'arrêt. *(démontré chez l'humain)*
+- ↓ **anxiete** — Efficacité dans le trouble anxieux généralisé, rattachée au blocage 5-HT2C. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Un antidépresseur qui ne touche pas au SERT : la preuve qu'on peut traiter la dépression en agissant sur les récepteurs et les rythmes, sans augmenter la 5-HT partout.
 
@@ -430,6 +438,7 @@ Inhibition du SERT plus agonisme partiel 5-HT1A dans la même molécule, pour li
 
 - ↑ **humeur** — Supériorité sur le placebo démontrée seulement au palier haut, après deux études de phase II négatives. *(démontré chez l'humain)*
 - ↑ **digestif** — Effets digestifs limitants, fenêtre thérapeutique étroite ; prise alimentaire indispensable à la biodisponibilité. *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolyse attendue de l'agonisme partiel 5-HT1A, mais les essais dans le TAG n'ont pas convaincu. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** Belle idée mécanistique, bénéfice clinique sur les autres antidépresseurs non démontré à ce jour.
 
@@ -521,6 +530,7 @@ Agoniste partiel D2 fonctionnellement sélectif, agoniste partiel 5-HT1A et anta
 - ↑ **moteur** — Akathisie, effet indésirable caractéristique de l'agonisme partiel D2, à distinguer d'un syndrome extrapyramidal classique. *(démontré chez l'humain)*
 - = **appetit** — Profil métabolique favorable : faible affinité H1 et action 5-HT2C limitée. *(démontré chez l'humain)*
 - ↑ **humeur** — Efficacité démontrée en adjonction dans la dépression. *(démontré chez l'humain)*
+- ↑ **anxiete** — Akathisie fréquente les premières semaines, vécue comme une anxiété motrice et souvent confondue avec elle. Elle cède à la baisse de dose. *(démontré chez l'humain)*
 
 > **À retenir.** Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque.
 
@@ -551,6 +561,8 @@ Rééquilibrage de l'aripiprazole vers la sérotonine : agonisme partiel 5-HT1A 
 - ↑ **cognition** — Effets procognitifs dans des modèles animaux pertinents, supérieurs à ceux de l'aripiprazole ; la transposition clinique reste à établir. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 - = **moteur** — Catalepsie seulement bien au-delà des occupations D2 cliniquement pertinentes : faible risque extrapyramidal. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↓ **perception** — Effet antipsychotique établi. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficace en appoint d'un antidépresseur après réponse insuffisante : MADRS −8,4 contre −5,2 sous placebo à six semaines. *(démontré chez l'humain)*
+- ↑ **anxiete** — Akathisie chez 7,4 % contre 1,0 % sous placebo, moins qu'avec l'aripiprazole mais présente. *(démontré chez l'humain)*
 
 > **À retenir.** Un aripiprazole « adouci » sur la dopamine et renforcé sur la sérotonine : moins d'akathisie, plus de sédation et de poids.
 
@@ -579,6 +591,7 @@ Seule molécule de la classe à privilégier le récepteur D3 sur le D2, avec un
 
 - ↑ **humeur** — Effet antianhédonique et anxiolytique dans le stress chronique chez l'animal, D3-dépendant ; efficacité clinique établie dans la schizophrénie, la manie et la dépression bipolaire. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **moteur** — Akathisie, comme avec les autres agonistes partiels D2. *(démontré chez l'humain)*
+- ↑ **anxiete** — Akathisie dose-dépendante, l'effet indésirable qui limite la montée de dose. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** La seule molécule où l'argument n'est pas 5-HT mais D3 : symptômes négatifs et anhédonie.
 
@@ -611,6 +624,7 @@ Le profil 5-HT7 le plus net de la classe : antagoniste D2, 5-HT2A et 5-HT7 puiss
 - ↑ **humeur** — Efficacité dans la dépression bipolaire ; chez l'animal, amélioration dans les modèles d'anxiété et de dépression. *(démontré chez l'humain)*
 - = **appetit** — Profil métabolique favorable, cohérent avec l'absence d'affinité H1 et la faible affinité 5-HT2C. *(démontré chez l'humain)*
 - = **sommeil** — Peu de sédation ; akathisie en revanche fréquente. *(démontré chez l'humain)*
+- ↓ **anxiete** — Pas d'effet anxiolytique propre démontré ; l'anxiété s'améliore avec l'épisode dépressif bipolaire traité. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** L'antipsychotique à choisir pour illustrer le 5-HT7 : effet thymique sans coût métabolique.
 
@@ -643,6 +657,8 @@ Profil très large, calqué sur celui de la clozapine : forte affinité pour D1,
 - ↑ **appetit** — Prise de poids et syndrome métabolique parmi les plus marqués de la classe : H1 et 5-HT2C. *(démontré chez l'humain)*
 - ↓ **perception** — Efficacité antipsychotique élevée. *(démontré chez l'humain)*
 - ↑ **sommeil** — Sédation marquée. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficace dans la dépression bipolaire, surtout associée à la fluoxétine ; traitement de deuxième intention des recommandations CANMAT 2018. *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolyse marquée par les blocages H1, 5-HT2A et 5-HT2C, au prix du poids et de la sédation. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Efficace et bien toléré sur le plan moteur, au prix d'un coût métabolique prévisible depuis le profil H1 et 5-HT2C.
 
@@ -679,6 +695,8 @@ Le profil le plus large de la pharmacopée psychiatrique, avec une affinité D2 
 - ↑ **appetit** — Prise de poids majeure : H1 et 5-HT2C. *(démontré chez l'humain)*
 - ↑ **cognition** — Effet sur les symptômes négatifs et la cognition, rapporté à l'agonisme fonctionnel 5-HT1A préfrontal. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - = **moteur** — Pratiquement pas d'effets extrapyramidaux : affinité D2 faible. *(démontré chez l'humain)*
+- ↑ **humeur** — Seul antipsychotique à avoir réduit les conduites suicidaires dans un essai dédié : 34 tentatives contre 55 sous olanzapine sur deux ans (InterSePT). *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolyse par l'ensemble H1, 5-HT2A, 5-HT2C et alpha1, mais la clinique est dominée par la sédation. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Faible blocage D2, blocage 5-HT2A et 5-HT2C massif, agonisme fonctionnel 5-HT1A : l'inverse du modèle dopaminergique pur, et la seule molécule efficace dans la résistance.
 
@@ -710,6 +728,8 @@ Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 p
 - ↓ **perception** — Efficacité antipsychotique élevée. *(démontré chez l'humain)*
 - ↑ **moteur** — Effets extrapyramidaux dose-dépendants : « atypique » seulement en deçà d'un certain palier d'occupation D2. *(démontré chez l'humain)*
 - ↓ **sexualite** — Hyperprolactinémie : baisse de libido, galactorrhée, aménorrhée. *(démontré chez l'humain)*
+- ↓ **humeur** — Risque de dysphorie neuroleptique : le blocage D2 du noyau accumbens, distinct de celui du striatum qui donne les effets extrapyramidaux, émousse la motivation et l'humeur. Apparaît dès les premières heures. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **anxiete** — Akathisie dose-dépendante, souvent prise pour une anxiété. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Son atypicité est dose-dépendante : au-delà du seuil d'occupation D2, elle se comporte comme un antipsychotique de première génération.
 
@@ -746,6 +766,7 @@ Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7
 - ↓ **perception** — Efficacité antipsychotique élevée, du niveau de la clozapine, de la rispéridone et de l'olanzapine dans les méta-analyses. *(démontré chez l'humain)*
 - ↓ **sexualite** — Hyperprolactinémie importante, liée au blocage D2 et D3. *(démontré chez l'humain)*
 - = **appetit** — Pas de prise de poids d'origine réceptorielle : ni H1 ni 5-HT2C. *(démontré chez l'humain)*
+- ↑ **anxiete** — Akathisie, surtout au-dessus de 400 mg par jour quand le blocage D2 postsynaptique prend le dessus. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** L'exemple à montrer aux internes : un médicament dit « purement dopaminergique » dont l'effet antidépresseur est en fait sérotoninergique, sur le 5-HT7.
 
@@ -775,6 +796,8 @@ Comparateur du modèle : forte affinité D2, affinité 5-HT2A faible. C'est l'ab
 - ↑ **moteur** — Syndrome extrapyramidal et dyskinésies tardives : le blocage D2 n'est pas compensé par un blocage 5-HT2A. *(démontré chez l'humain)*
 - ↓ **perception** — Effet antipsychotique puissant sur les symptômes positifs. *(démontré chez l'humain)*
 - ↓ **sexualite** — Hyperprolactinémie marquée. *(démontré chez l'humain)*
+- ↓ **humeur** — Dysphorie neuroleptique franche : c'est l'antipsychotique où le blocage D2 est le plus pur, sans contrepartie 5-HT2A ni alpha1. *(démontré chez l'humain)*
+- ↑ **anxiete** — Akathisie fréquente et précoce, premier motif d'arrêt. *(démontré chez l'humain)*
 
 > **À retenir.** Le témoin négatif du modèle : sans blocage 5-HT2A, le blocage D2 coûte le système moteur.
 
@@ -802,6 +825,8 @@ Le seul antipsychotique sans aucune action dopaminergique : il traite la psychos
 
 - ↓ **perception** — Réduction des hallucinations et des idées délirantes de la maladie de Parkinson, significative contre placebo, avec une taille d'effet moyenne. *(démontré chez l'humain)*
 - = **moteur** — Pas d'aggravation motrice : la preuve la plus directe qu'on peut traiter une psychose sans toucher à la dopamine. *(démontré chez l'humain)*
+- = **humeur** — Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a été exploré sans conclusion. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- = **anxiete** — Pas d'effet anxiolytique établi, malgré l'agonisme inverse 5-HT2A : sans blocage D2 ni H1, le profil ne porte pas l'anxiolyse. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** La démonstration clinique que le 5-HT2A suffit, à lui seul, à porter un effet antipsychotique.
 
@@ -829,6 +854,8 @@ Antagoniste 5-HT2A et 5-HT2C plus H1 : utilisé comme antidote, pour corriger l'
 
 - ↑ **sexualite** — Correction de l'anorgasmie induite par les ISRS, par blocage 5-HT2A ; attention, peut aussi lever l'effet antidépresseur. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **appetit** — Stimulation de l'appétit, 5-HT2C et H1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- = **humeur** — Aucun effet thymique : ce n'est pas un antidépresseur, et son blocage 5-HT2 est utilisé pour corriger un effet indésirable, pas pour traiter l'humeur. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Sédation antihistaminique, qui n'est pas une anxiolyse spécifique. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** L'antidote qui démontre le mécanisme : bloquer le 5-HT2A corrige l'effet sexuel des ISRS.
 
@@ -903,6 +930,7 @@ La molécule fondatrice. Inhibition mixte du SERT et du NET, l'équilibre se dé
 - ↓ **digestif** — Constipation et bouche sèche anticholinergiques. *(démontré chez l'humain)*
 - ↓ **cognition** — Risque confusionnel chez le sujet âgé. *(démontré chez l'humain)*
 - ↑ **sommeil** — Sédation modérée en début de traitement. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Le tricyclique le mieux démontré dans le TAG : 73 % d'amélioration modérée à marquée contre 47 % sous placebo, et il devance la diazépam à partir de la troisième semaine sur les symptômes psychiques, tension et rumination. *(démontré chez l'humain)*
 
 > **À retenir.** Le profil noradrénergique l'emporte au fil du traitement, par la désipramine ; c'est un antidépresseur mixte qui devient surtout noradrénergique.
 
@@ -939,6 +967,8 @@ Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocag
 - ↑ **appetit** — Prise de poids, d'origine H1. *(démontré chez l'humain)*
 - ↓ **digestif** — Constipation et bouche sèche anticholinergiques. *(démontré chez l'humain)*
 - ↓ **cognition** — Sédation diurne et trouble attentionnel. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Anxiolyse et sédation d'emblée, par H1, alpha1 et 5-HT2A, sans la phase d'activation des ISRS. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Prescrite comme antidépresseur, elle agit surtout comme un antihistaminique puissant : si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule.
 
@@ -974,6 +1004,8 @@ L'antagoniste H1 le plus puissant de toute la pharmacopée psychiatrique : dans 
 - ↑ **appetit** — Prise de poids parmi les plus marquées, prédite par l'affinité H1. *(démontré chez l'humain)*
 - ↓ **digestif** — Constipation anticholinergique aux doses antidépressives. *(démontré chez l'humain)*
 - ↓ **cognition** — Somnolence diurne et trouble attentionnel. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9. Aux doses de 3 à 6 mg, c'est un hypnotique H1 pur, sans effet thymique. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Anxiolyse d'emblée par H1 et alpha1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Molécule à lire par la dose : hypnotique antihistaminique pur en bas, tricyclique complet en haut.
 
@@ -1008,6 +1040,7 @@ Le plus proche d'un inhibiteur sélectif du NET parmi les anciens antidépresseu
 - ↑ **sommeil** — Sédation d'origine H1. *(démontré chez l'humain)*
 - ↑ **appetit** — Prise de poids, d'origine H1. *(démontré chez l'humain)*
 - ↑ **moteur** — Abaissement du seuil épileptogène, plus marqué que sous imipraminiques, surtout en montant les doses. *(démontré chez l'humain)*
+- ↓ **anxiete** — Anxiolyse surtout sédative, par H1 : l'inhibition sélective du NET pousserait plutôt à l'activation. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
 
 > **À retenir.** Antidépresseur noradrénergique presque pur : utile quand on veut raisonner sur la noradrénaline sans la sérotonine, à condition d'accepter le risque convulsif.
 
@@ -1042,6 +1075,8 @@ Tricyclique sédatif d'inhibition mixte, dont les données de liaison sont ancie
 - ↑ **sommeil** — Sédation marquée, raison habituelle de sa prescription. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **appetit** — Prise de poids, d'origine H1. *(démontré chez l'humain)*
 - ↓ **digestif** — Constipation anticholinergique. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **humeur** — Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Anxiolyse et sédation d'emblée, par H1, alpha1 et 5-HT2A. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Peu de données modernes de liaison et la marge toxique la plus étroite : il n'y a pas de raison mécanistique de la préférer à l'amitriptyline.
 
@@ -1080,6 +1115,7 @@ Molécule française sans équivalent : son affinité pour le 5-HT2A (1,5 nM) es
 - ↑ **sommeil** — Sédation marquée, d'origine H1 et 5-HT2A. *(démontré chez l'humain)*
 - = **moteur** — Effets extrapyramidaux peu fréquents pour une phénothiazine, en raison du rapport 5-HT2A sur D2 favorable. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **appetit** — Prise de poids, d'origine H1. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- = **humeur** — Pas d'effet thymique propre : c'est un anxiolytique et un sédatif, pas un antidépresseur ni un thymorégulateur. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** L'anxiolyse s'explique mieux par le 5-HT2C que par le 5-HT3, pour lequel la molécule est pratiquement inactive. L'argument est celui des affinités comparées, pas d'un essai dédié : à présenter comme une hypothèse solide, pas comme un fait démontré.
 
@@ -1111,6 +1147,8 @@ Bloqueur des transporteurs de la noradrénaline et de la dopamine, sans aucune a
 - ↑ **cognition** — Amélioration de l'attention soutenue, par la hausse de dopamine et de noradrénaline préfrontales. *(démontré chez l'humain)*
 - ↓ **appetit** — Baisse de l'appétit, effet catécholaminergique classique. *(démontré chez l'humain)*
 - ↓ **sommeil** — Insomnie d'endormissement si la prise est trop tardive. *(démontré chez l'humain)*
+- = **humeur** — Pas d'effet antidépresseur établi en monothérapie : l'effet sur l'élan et la motivation ne vaut pas une action thymique, et les essais d'appoint dans la dépression sont négatifs ou faibles. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — À contre-courant de la pharmacologie : dans le TDAH de l'enfant, les psychostimulants ont RÉDUIT le risque d'anxiété contre placebo (RR 0,86), et d'autant plus que la dose est forte. L'anxiété recule avec les symptômes du TDAH. Hors TDAH, la poussée noradrénergique reste anxiogène. *(démontré chez l'humain)*
 
 > **À retenir.** Aucun récepteur du modèle n'est touché : il figure ici pour montrer ce qu'une molécule catécholaminergique pure fait aux jauges, et pour rappeler que son affinité NET dépasse son affinité DAT.
 
@@ -1138,6 +1176,8 @@ Promédicament clivé par les hématies en d-amfétamine, qui n'est pas un bloqu
 - ↑ **cognition** — Amélioration de l'attention maintenue toute la journée, du fait du profil pharmacocinétique du promédicament. *(démontré chez l'humain)*
 - ↓ **appetit** — Baisse de l'appétit marquée, à l'origine de l'indication dans l'hyperphagie boulimique à l'étranger. *(démontré chez l'humain)*
 - ↓ **sommeil** — Insomnie, dose-dépendante. *(démontré chez l'humain)*
+- = **humeur** — Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Même constat que le méthylphénidate : dans le TDAH, les psychostimulants réduisent le risque d'anxiété contre placebo (RR 0,86). Hors TDAH, et à dose supra-thérapeutique, la poussée noradrénergique est anxiogène. *(démontré chez l'humain)*
 
 > **À retenir.** Libérateur, pas bloqueur : c'est la distinction qui explique que son effet dopaminergique dépasse celui du méthylphénidate à occupation égale des transporteurs.
 
@@ -1173,6 +1213,7 @@ Le seul antidépresseur dépourvu d'action sérotoninergique : sur cortex fronta
 - ↓ **appetit** — Pas de prise de poids, voire baisse de l'appétit. *(démontré chez l'humain)*
 - ↓ **sommeil** — Effet plutôt activateur, insomnie si la prise est tardive. *(démontré chez l'humain)*
 - ↑ **moteur** — Abaissement du seuil épileptogène, raison du plafond posologique. *(démontré chez l'humain)*
+- ↑ **anxiete** — Le seul antidépresseur franchement activateur : pas d'action sérotoninergique, donc ni l'anxiolyse 5-HT1A ni la sédation. À éviter en première intention devant une anxiété marquée. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** La preuve vivante qu'un antidépresseur efficace peut ne toucher aucun récepteur de ce modèle : à garder sous la main quand l'effet sérotoninergique est mal toléré.
 
@@ -1200,6 +1241,7 @@ Longtemps décrite comme un « activateur de la recapture de la sérotonine », 
 **Effets cliniques.**
 
 - ↑ **humeur** — Effet antidépresseur et anxiolytique, rapporté par les auteurs à l'activation du récepteur mu. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Effet anxiolytique rapporté dans les essais français, rattaché à la plasticité hippocampique plutôt qu'à un récepteur 5-HT. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** À connaître pour ce qu'elle n'est pas : elle ne touche aucun récepteur de ce modèle, et le risque de mésusage s'explique par son agonisme opioïde.
 
@@ -1214,13 +1256,17 @@ Longtemps décrite comme un « activateur de la recapture de la sérotonine », 
 Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre, premier auteur, année) ; aucun article n'est rétracté. 5 références anciennes n'ont pas de DOI et sont identifiées par leur PMID. Sauf mention contraire, les articles ont été lus au niveau du résumé, pas du texte intégral.
 
 - `abbas2009` Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28. [DOI](https://doi.org/10.1007/s00213-009-1521-8) *(lu en entier (texte intégral PubMed Central))*
+- `arroll2009` Arroll B, Elley CR, Fishman T, et al. Antidepressants versus placebo for depression in primary care. Cochrane Database Syst Rev. 2009;(3):CD007954. [DOI](https://doi.org/10.1002/14651858.CD007954) *(résumé)*
 - `bagdy2001` Bagdy G, Graf M, Anheuer ZE, Modos EA, Kantor S. Anxiety-like effects induced by acute fluoxetine, sertraline or m-CPP treatment are reversed by pretreatment with the 5-HT2C receptor antagonist SB-242084 but not the 5-HT1A receptor antagonist WAY-100635. Int J Neuropsychopharmacol. 2001;4(4):399-408. [DOI](https://doi.org/10.1017/S1461145701002632) *(résumé seulement (non lu en entier))*
+- `baldwin2014` Baldwin DS, Anderson IM, Nutt DJ, et al. Evidence-based pharmacological treatment of anxiety disorders, post-traumatic stress disorder and obsessive-compulsive disorder: a revision of the 2005 guidelines from the British Association for Psychopharmacology. J Psychopharmacol. 2014;28(5):403-39. [DOI](https://doi.org/10.1177/0269881114525674) *(résumé)*
 - `benyamina2008` Benyamina A, Arbus C, Nuss P, Garay RP, Neliat G, Hameg A. Affinity of cyamemazine metabolites for serotonin, histamine and dopamine receptor subtypes. Eur J Pharmacol. 2008;578(2-3):142-7. [DOI](https://doi.org/10.1016/j.ejphar.2007.09.025) *(résumé)*
 - `buckland2005` Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5. [DOI](https://doi.org/10.1176/appi.ajp.162.3.613) *(résumé seulement (non lu en entier))*
 - `bymaster1996` Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96. [DOI](https://doi.org/10.1016/0893-133X%2894%2900129-N) *(résumé seulement (non lu en entier))*
 - `cass1995` Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7. [DOI](https://doi.org/10.1046/j.1471-4159.1995.65010201.x) *(résumé seulement (non lu en entier))*
 - `celada2013` Celada P, Bortolozzi A, Artigas F. Serotonin 5-HT1A receptors as targets for agents to treat psychiatric disorders: rationale and current status of research. CNS Drugs. 2013;27(9):703-16. [DOI](https://doi.org/10.1007/s40263-013-0071-0) *(résumé seulement (non lu en entier))*
 - `chembl2026` ChEMBL v34 (EMBL-EBI), entrées « mechanism of action » curées à partir des notices DailyMed. Consultée le 18/12/2026. *(base de données, non un article)*
+- `cipriani2018` Cipriani A, Furukawa TA, Salanti G, et al. Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: a systematic review and network meta-analysis. Lancet. 2018;391(10128):1357-66. [DOI](https://doi.org/10.1016/S0140-6736%2817%2932802-7) *(résumé)*
+- `coughlin2015` Coughlin CG, Cohen SC, Mulqueen JM, et al. Meta-analysis: reduced risk of anxiety with psychostimulant treatment in children with attention-deficit/hyperactivity disorder. J Child Adolesc Psychopharmacol. 2015;25(8):611-7. [DOI](https://doi.org/10.1089/cap.2015.0075) *(résumé)*
 - `cross2016` Cross AJ, Widzowski D, Maciag C, et al. Quetiapine and its metabolite norquetiapine: translation from in vitro pharmacology to in vivo efficacy in rodent models. Br J Pharmacol. 2016;173(1):155-66. [DOI](https://doi.org/10.1111/bph.13346) *(résumé seulement (non lu en entier))*
 - `cummings2014` Cummings J, Isaacson S, Mills R, et al. Pimavanserin for patients with Parkinson's disease psychosis: a randomised, placebo-controlled phase 3 trial. Lancet. 2014;383(9916):533-40. [DOI](https://doi.org/10.1016/S0140-6736%2813%2962106-6) *(résumé seulement (non lu en entier))* — Une correction est publiée (Lancet. 2014;384(9937):28).
 - `cuomo2019` Cuomo A, Ballerini A, Bruni AC, et al. Clinical guidance for the use of trazodone in major depressive disorder and concomitant conditions: pharmacology and clinical practice. Riv Psichiatr. 2019;54(4):137-149. [DOI](https://doi.org/10.1708/3202.31796) *(résumé seulement (non lu en entier))*
@@ -1241,21 +1287,26 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `kroeze2003` Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26. [DOI](https://doi.org/10.1038/sj.npp.1300027) *(résumé seulement (non lu en entier))*
 - `maeda2014` Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14. [DOI](https://doi.org/10.1124/jpet.114.213819) *(résumé seulement (non lu en entier))* — Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base.
 - `markowitz2006` Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98. [DOI](https://doi.org/10.1089/cap.2006.16.687) *(résumé)*
+- `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*
 - `owens1997` Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9400006/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `palvimaki1998` Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104. [DOI](https://doi.org/10.1007/s002130050544) *(résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C)*
 - `prieto2010` Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32. [PubMed](https://pubmed.ncbi.nlm.nih.gov/20931407/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `racagni2011` Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87. [DOI](https://doi.org/10.3109/15622975.2011.595823) *(résumé seulement (non lu en entier))*
+- `rickels1993` Rickels K, Downing R, Schweizer E, Hassman H. Antidepressants for the treatment of generalized anxiety disorder. A placebo-controlled comparison of imipramine, trazodone, and diazepam. Arch Gen Psychiatry. 1993;50(11):884-95. [DOI](https://doi.org/10.1001/archpsyc.1993.01820230054005) *(résumé)*
 - `sanchez2015` Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57. [DOI](https://doi.org/10.1016/j.pharmthera.2014.07.001) *(résumé seulement (non lu en entier))*
 - `schotte1996` Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73. [DOI](https://doi.org/10.1007/BF02245606) *(résumé seulement (non lu en entier))*
 - `slemmer2000` Slemmer JE, Martin BR, Damaj MI. Bupropion is a nicotinic antagonist. J Pharmacol Exp Ther. 2000;295(1):321-7. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10991997/) *(résumé)* — Pas de DOI : identifié par son PMID.
 - `stahl2004` Stahl SM, Pradko JF, Haight BR, Modell JG, Rockett CB, Learned-Coughlin S. A review of the neuropharmacology of bupropion, a dual norepinephrine and dopamine reuptake inhibitor. Prim Care Companion J Clin Psychiatry. 2004;6(4):159-66. [DOI](https://doi.org/10.4088/pcc.v06n0403) *(résumé)* — Revue cofinancée par le fabricant (GlaxoSmithKline) : les données de liaison qu'elle reprend sont confirmées par Cusack 1994 et Wander 1986.
 - `stahl2009` Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46. [DOI](https://doi.org/10.1017/s1092852900024020) *(non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019)*
+- `thase2015` Thase ME, Youakim JM, Skuban A, et al. Efficacy and safety of adjunctive brexpiprazole 2 mg in major depressive disorder: a phase 3, randomized, placebo-controlled study in patients with inadequate response to antidepressants. J Clin Psychiatry. 2015;76(9):1224-31. [DOI](https://doi.org/10.4088/JCP.14m09688) *(résumé)*
 - `urban2007` Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77. [DOI](https://doi.org/10.1038/sj.npp.1301071) *(résumé seulement (non lu en entier))*
+- `voruganti2004` Voruganti LP, Awad AG. Is neuroleptic dysphoria a variant of drug-induced extrapyramidal side effects? Can J Psychiatry. 2004;49(5):285-9. [DOI](https://doi.org/10.1177/070674370404900502) *(résumé)*
 - `wander1986` Wander TJ, Nelson A, Okazaki H, Richelson E. Antagonism by antidepressants of serotonin S1 and S2 receptors of normal human brain in vitro. Eur J Pharmacol. 1986;132(2-3):115-21. [DOI](https://doi.org/10.1016/0014-2999%2886%2990596-0) *(résumé)*
 - `wayment2001` Wayment HK, Schenk JO, Sorg BA. Characterization of extracellular dopamine clearance in the medial prefrontal cortex: role of monoamine uptake and monoamine oxidase inhibition. J Neurosci. 2001;21(1):35-44. [DOI](https://doi.org/10.1523/JNEUROSCI.21-01-00035.2001) *(résumé seulement (non lu en entier))*
 - `wesolowska2006` Wesołowska A, Nikiforuk A, Stachowicz K. Potential anxiolytic and antidepressant effects of the selective 5-HT7 receptor antagonist SB 269970 after intrahippocampal administration to rats. Eur J Pharmacol. 2006;553(1-3):185-90. [DOI](https://doi.org/10.1016/j.ejphar.2006.09.064) *(résumé seulement (non lu en entier))*
 - `westenberg1999` Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10446734/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `williams2004` Williams JM, Steketee JD. Characterization of dopamine transport in crude synaptosomes prepared from rat medial prefrontal cortex. J Neurosci Methods. 2004;137(2):161-5. [DOI](https://doi.org/10.1016/j.jneumeth.2004.02.022) *(résumé seulement (non lu en entier))*
 - `wood2001` Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99. [DOI](https://doi.org/10.1016/s0028-3908%2801%2900054-5) *(résumé seulement (non lu en entier))*
+- `yatham2018` Yatham LN, Kennedy SH, Parikh SV, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. Bipolar Disord. 2018;20(2):97-170. [DOI](https://doi.org/10.1111/bdi.12609) *(résumé)*
 
 Métadonnées et résumés issus de PubMed ; mécanismes d'action recoupés avec ChEMBL v34 (EMBL-EBI).

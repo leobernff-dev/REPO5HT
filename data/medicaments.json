@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.2",
-    "date": "2026-12-29",
+    "version": "1.3",
+    "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
       "1a-auto",
@@ -573,6 +573,25 @@
           "refs": [
             "kroeze2003"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), mais aussi l'un des plus forts taux d'arrêt pour effets indésirables.",
+          "preuve": "prouve",
+          "refs": [
+            "cipriani2018"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse dès les premiers jours, par les blocages H1, alpha1 et 5-HT2A : la noradrénaline libérée monte, mais le signal alpha1 ne passe pas. Les tricycliques sont efficaces dans le TAG, démontré pour l'imipramine.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "rickels1993",
+            "baldwin2014"
+          ]
         }
       ],
       "a_retenir": "Un ISRS plus un antagoniste 5-HT2A : même renforcement sérotoninergique, tolérance opposée sur le sommeil et la sexualité, au prix des effets H1, M1 et alpha1."
@@ -718,6 +737,15 @@
           "refs": [
             "westenberg1999"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Parmi les antidépresseurs les plus efficaces en comparaison directe (Cipriani 2018).",
+          "preuve": "prouve",
+          "refs": [
+            "cipriani2018"
+          ]
         }
       ],
       "a_retenir": "Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance."
@@ -795,6 +823,24 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur par blocage alpha2 présynaptique, même mécanisme que la mirtazapine. Données comparatives plus pauvres : absente du réseau de Cipriani.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "deboer1996"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse et sédation d'emblée, par H1 plus 5-HT2A et 5-HT2C.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "deboer1996"
           ]
         }
       ],
@@ -964,6 +1010,15 @@
           "refs": [
             "sanchez2015"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique inconstant : les essais dans le trouble anxieux généralisé ont divergé et il n'y a pas d'indication anxieuse. L'agonisme 5-HT1A le rend attendu sur le mécanisme.",
+          "preuve": "mecanistique",
+          "refs": [
+            "sanchez2015"
+          ]
         }
       ],
       "a_retenir": "Un ISRS auquel on a ajouté un agonisme 1A, une levée du frein 1B et un blocage 3 et 7 : le profil le plus « raisonné » de la classe, avec la cognition comme différence démontrée."
@@ -1094,6 +1149,15 @@
           "refs": [
             "cuomo2019"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolytique dans le TAG : à huit semaines, 69 % d'amélioration modérée à marquée contre 47 % sous placebo, à égalité avec la diazépam à partir de la troisième semaine.",
+          "preuve": "prouve",
+          "refs": [
+            "rickels1993"
+          ]
         }
       ],
       "a_retenir": "Une molécule, deux médicaments : hypnotique à faible dose, antidépresseur à dose haute."
@@ -1181,6 +1245,15 @@
           "refs": [
             "dubovsky2009"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Efficacité dans le trouble anxieux généralisé, rattachée au blocage 5-HT2C.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "baldwin2014"
+          ]
         }
       ],
       "a_retenir": "Un antidépresseur qui ne touche pas au SERT : la preuve qu'on peut traiter la dépression en agissant sur les récepteurs et les rythmes, sans augmenter la 5-HT partout."
@@ -1250,6 +1323,15 @@
           "preuve": "prouve",
           "refs": [
             "guay2012"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse attendue de l'agonisme partiel 5-HT1A, mais les essais dans le TAG n'ont pas convaincu.",
+          "preuve": "mecanistique",
+          "refs": [
+            "cipriani2018"
           ]
         }
       ],
@@ -1593,6 +1675,15 @@
           "refs": [
             "maeda2014"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie fréquente les premières semaines, vécue comme une anxiété motrice et souvent confondue avec elle. Elle cède à la baisse de dose.",
+          "preuve": "prouve",
+          "refs": [
+            "voruganti2004"
+          ]
         }
       ],
       "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque."
@@ -1689,6 +1780,24 @@
           "refs": [
             "maeda2014"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficace en appoint d'un antidépresseur après réponse insuffisante : MADRS −8,4 contre −5,2 sous placebo à six semaines.",
+          "preuve": "prouve",
+          "refs": [
+            "thase2015"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie chez 7,4 % contre 1,0 % sous placebo, moins qu'avec l'aripiprazole mais présente.",
+          "preuve": "prouve",
+          "refs": [
+            "thase2015"
+          ]
         }
       ],
       "a_retenir": "Un aripiprazole « adouci » sur la dopamine et renforcé sur la sérotonine : moins d'akathisie, plus de sédation et de poids."
@@ -1766,6 +1875,15 @@
           "preuve": "prouve",
           "refs": [
             "duric2017"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie dose-dépendante, l'effet indésirable qui limite la montée de dose.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "voruganti2004"
           ]
         }
       ],
@@ -1888,6 +2006,15 @@
           "refs": [
             "ishibashi2010"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Pas d'effet anxiolytique propre démontré ; l'anxiété s'améliore avec l'épisode dépressif bipolaire traité.",
+          "preuve": "mecanistique",
+          "refs": [
+            "yatham2018"
+          ]
         }
       ],
       "a_retenir": "L'antipsychotique à choisir pour illustrer le 5-HT7 : effet thymique sans coût métabolique."
@@ -2006,6 +2133,24 @@
           "sens": "hausse",
           "texte": "Sédation marquée.",
           "preuve": "prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficace dans la dépression bipolaire, surtout associée à la fluoxétine ; traitement de deuxième intention des recommandations CANMAT 2018.",
+          "preuve": "prouve",
+          "refs": [
+            "yatham2018"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse marquée par les blocages H1, 5-HT2A et 5-HT2C, au prix du poids et de la sédation.",
+          "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
           ]
@@ -2170,6 +2315,24 @@
           "refs": [
             "schotte1996"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Seul antipsychotique à avoir réduit les conduites suicidaires dans un essai dédié : 34 tentatives contre 55 sous olanzapine sur deux ans (InterSePT).",
+          "preuve": "prouve",
+          "refs": [
+            "meltzer2003"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse par l'ensemble H1, 5-HT2A, 5-HT2C et alpha1, mais la clinique est dominée par la sédation.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
         }
       ],
       "a_retenir": "Faible blocage D2, blocage 5-HT2A et 5-HT2C massif, agonisme fonctionnel 5-HT1A : l'inverse du modèle dopaminergique pur, et la seule molécule efficace dans la résistance."
@@ -2276,6 +2439,24 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "baisse",
+          "texte": "Risque de dysphorie neuroleptique : le blocage D2 du noyau accumbens, distinct de celui du striatum qui donne les effets extrapyramidaux, émousse la motivation et l'humeur. Apparaît dès les premières heures.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "voruganti2004"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie dose-dépendante, souvent prise pour une anxiété.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "voruganti2004"
           ]
         }
       ],
@@ -2417,6 +2598,15 @@
             "abbas2009",
             "kroeze2003"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie, surtout au-dessus de 400 mg par jour quand le blocage D2 postsynaptique prend le dessus.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "voruganti2004"
+          ]
         }
       ],
       "a_retenir": "L'exemple à montrer aux internes : un médicament dit « purement dopaminergique » dont l'effet antidépresseur est en fait sérotoninergique, sur le 5-HT7."
@@ -2505,6 +2695,24 @@
           "refs": [
             "schotte1996"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "baisse",
+          "texte": "Dysphorie neuroleptique franche : c'est l'antipsychotique où le blocage D2 est le plus pur, sans contrepartie 5-HT2A ni alpha1.",
+          "preuve": "prouve",
+          "refs": [
+            "voruganti2004"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Akathisie fréquente et précoce, premier motif d'arrêt.",
+          "preuve": "prouve",
+          "refs": [
+            "voruganti2004"
+          ]
         }
       ],
       "a_retenir": "Le témoin négatif du modèle : sans blocage 5-HT2A, le blocage D2 coûte le système moteur."
@@ -2574,6 +2782,20 @@
           "refs": [
             "cummings2014"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "neutre",
+          "texte": "Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a été exploré sans conclusion.",
+          "preuve": "quasi_prouve",
+          "refs": []
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "neutre",
+          "texte": "Pas d'effet anxiolytique établi, malgré l'agonisme inverse 5-HT2A : sans blocage D2 ni H1, le profil ne porte pas l'anxiolyse.",
+          "preuve": "mecanistique",
+          "refs": []
         }
       ],
       "a_retenir": "La démonstration clinique que le 5-HT2A suffit, à lui seul, à porter un effet antipsychotique."
@@ -2640,6 +2862,22 @@
           "sens": "hausse",
           "texte": "Stimulation de l'appétit, 5-HT2C et H1.",
           "preuve": "quasi_prouve",
+          "refs": [
+            "kroeze2003"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "neutre",
+          "texte": "Aucun effet thymique : ce n'est pas un antidépresseur, et son blocage 5-HT2 est utilisé pour corriger un effet indésirable, pas pour traiter l'humeur.",
+          "preuve": "quasi_prouve",
+          "refs": []
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Sédation antihistaminique, qui n'est pas une anxiolyse spécifique.",
+          "preuve": "mecanistique",
           "refs": [
             "kroeze2003"
           ]
@@ -2943,6 +3181,15 @@
           "refs": [
             "cusack1994"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Le tricyclique le mieux démontré dans le TAG : 73 % d'amélioration modérée à marquée contre 47 % sous placebo, et il devance la diazépam à partir de la troisième semaine sur les symptômes psychiques, tension et rumination.",
+          "preuve": "prouve",
+          "refs": [
+            "rickels1993"
+          ]
         }
       ],
       "a_retenir": "Le profil noradrénergique l'emporte au fil du traitement, par la désipramine ; c'est un antidépresseur mixte qui devient surtout noradrénergique."
@@ -3079,6 +3326,25 @@
           "refs": [
             "cusack1994"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "arroll2009"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse et sédation d'emblée, par H1, alpha1 et 5-HT2A, sans la phase d'activation des ISRS.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "rickels1993",
+            "baldwin2014"
+          ]
         }
       ],
       "a_retenir": "Prescrite comme antidépresseur, elle agit surtout comme un antihistaminique puissant : si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule."
@@ -3209,6 +3475,25 @@
           "refs": [
             "cusack1994"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9. Aux doses de 3 à 6 mg, c'est un hypnotique H1 pur, sans effet thymique.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "arroll2009"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse d'emblée par H1 et alpha1.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "rickels1993",
+            "baldwin2014"
+          ]
         }
       ],
       "a_retenir": "Molécule à lire par la dose : hypnotique antihistaminique pur en bas, tricyclique complet en haut."
@@ -3327,6 +3612,15 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse surtout sédative, par H1 : l'inhibition sélective du NET pousserait plutôt à l'activation.",
+          "preuve": "mecanistique",
+          "refs": [
+            "kroeze2003"
           ]
         }
       ],
@@ -3447,6 +3741,25 @@
           "preuve": "quasi_prouve",
           "refs": [
             "fulton1982"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "arroll2009"
+          ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Anxiolyse et sédation d'emblée, par H1, alpha1 et 5-HT2A.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "rickels1993",
+            "baldwin2014"
           ]
         }
       ],
@@ -3608,6 +3921,13 @@
           "refs": [
             "kroeze2003"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "neutre",
+          "texte": "Pas d'effet thymique propre : c'est un anxiolytique et un sédatif, pas un antidépresseur ni un thymorégulateur.",
+          "preuve": "quasi_prouve",
+          "refs": []
         }
       ],
       "a_retenir": "L'anxiolyse s'explique mieux par le 5-HT2C que par le 5-HT3, pour lequel la molécule est pratiquement inactive. L'argument est celui des affinités comparées, pas d'un essai dédié : à présenter comme une hypothèse solide, pas comme un fait démontré."
@@ -3697,6 +4017,22 @@
           "refs": [
             "markowitz2006"
           ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "neutre",
+          "texte": "Pas d'effet antidépresseur établi en monothérapie : l'effet sur l'élan et la motivation ne vaut pas une action thymique, et les essais d'appoint dans la dépression sont négatifs ou faibles.",
+          "preuve": "quasi_prouve",
+          "refs": []
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "À contre-courant de la pharmacologie : dans le TDAH de l'enfant, les psychostimulants ont RÉDUIT le risque d'anxiété contre placebo (RR 0,86), et d'autant plus que la dose est forte. L'anxiété recule avec les symptômes du TDAH. Hors TDAH, la poussée noradrénergique reste anxiogène.",
+          "preuve": "prouve",
+          "refs": [
+            "coughlin2015"
+          ]
         }
       ],
       "a_retenir": "Aucun récepteur du modèle n'est touché : il figure ici pour montrer ce qu'une molécule catécholaminergique pure fait aux jauges, et pour rappeler que son affinité NET dépasse son affinité DAT."
@@ -3773,6 +4109,22 @@
           "preuve": "prouve",
           "refs": [
             "heal2013"
+          ]
+        },
+        {
+          "domaine": "humeur",
+          "sens": "neutre",
+          "texte": "Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a échoué en phase 3.",
+          "preuve": "quasi_prouve",
+          "refs": []
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Même constat que le méthylphénidate : dans le TDAH, les psychostimulants réduisent le risque d'anxiété contre placebo (RR 0,86). Hors TDAH, et à dose supra-thérapeutique, la poussée noradrénergique est anxiogène.",
+          "preuve": "prouve",
+          "refs": [
+            "coughlin2015"
           ]
         }
       ],
@@ -3903,6 +4255,15 @@
           "refs": [
             "stahl2004"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "hausse",
+          "texte": "Le seul antidépresseur franchement activateur : pas d'action sérotoninergique, donc ni l'anxiolyse 5-HT1A ni la sédation. À éviter en première intention devant une anxiété marquée.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "baldwin2014"
+          ]
         }
       ],
       "a_retenir": "La preuve vivante qu'un antidépresseur efficace peut ne toucher aucun récepteur de ce modèle : à garder sous la main quand l'effet sérotoninergique est mal toléré."
@@ -3953,6 +4314,13 @@
           "refs": [
             "gassaway2014"
           ]
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique rapporté dans les essais français, rattaché à la plasticité hippocampique plutôt qu'à un récepteur 5-HT.",
+          "preuve": "quasi_prouve",
+          "refs": []
         }
       ],
       "a_retenir": "À connaître pour ce qu'elle n'est pas : elle ne touche aucun récepteur de ce modèle, et le risque de mésusage s'explique par son agonisme opioïde."
@@ -4279,6 +4647,69 @@
       "doi_verifie": true,
       "lecture": "résumé",
       "note": "Chez le rat, après 24 jours de traitement : réduction du nombre de sites 5-HT2 corticaux."
+    },
+    "cipriani2018": {
+      "citation": "Cipriani A, Furukawa TA, Salanti G, et al. Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: a systematic review and network meta-analysis. Lancet. 2018;391(10128):1357-66.",
+      "doi": "10.1016/S0140-6736(17)32802-7",
+      "pmid": "29477251",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "arroll2009": {
+      "citation": "Arroll B, Elley CR, Fishman T, et al. Antidepressants versus placebo for depression in primary care. Cochrane Database Syst Rev. 2009;(3):CD007954.",
+      "doi": "10.1002/14651858.CD007954",
+      "pmid": "19588448",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "baldwin2014": {
+      "citation": "Baldwin DS, Anderson IM, Nutt DJ, et al. Evidence-based pharmacological treatment of anxiety disorders, post-traumatic stress disorder and obsessive-compulsive disorder: a revision of the 2005 guidelines from the British Association for Psychopharmacology. J Psychopharmacol. 2014;28(5):403-39.",
+      "doi": "10.1177/0269881114525674",
+      "pmid": "24713617",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "rickels1993": {
+      "citation": "Rickels K, Downing R, Schweizer E, Hassman H. Antidepressants for the treatment of generalized anxiety disorder. A placebo-controlled comparison of imipramine, trazodone, and diazepam. Arch Gen Psychiatry. 1993;50(11):884-95.",
+      "doi": "10.1001/archpsyc.1993.01820230054005",
+      "pmid": "8215814",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "yatham2018": {
+      "citation": "Yatham LN, Kennedy SH, Parikh SV, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. Bipolar Disord. 2018;20(2):97-170.",
+      "doi": "10.1111/bdi.12609",
+      "pmid": "29536616",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "meltzer2003": {
+      "citation": "Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91.",
+      "doi": "10.1001/archpsyc.60.1.82",
+      "pmid": "12511175",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "voruganti2004": {
+      "citation": "Voruganti LP, Awad AG. Is neuroleptic dysphoria a variant of drug-induced extrapyramidal side effects? Can J Psychiatry. 2004;49(5):285-9.",
+      "doi": "10.1177/070674370404900502",
+      "pmid": "15198463",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "coughlin2015": {
+      "citation": "Coughlin CG, Cohen SC, Mulqueen JM, et al. Meta-analysis: reduced risk of anxiety with psychostimulant treatment in children with attention-deficit/hyperactivity disorder. J Child Adolesc Psychopharmacol. 2015;25(8):611-7.",
+      "doi": "10.1089/cap.2015.0075",
+      "pmid": "26402485",
+      "doi_verifie": true,
+      "lecture": "résumé"
+    },
+    "thase2015": {
+      "citation": "Thase ME, Youakim JM, Skuban A, et al. Efficacy and safety of adjunctive brexpiprazole 2 mg in major depressive disorder: a phase 3, randomized, placebo-controlled study in patients with inadequate response to antidepressants. J Clin Psychiatry. 2015;76(9):1224-31.",
+      "doi": "10.4088/JCP.14m09688",
+      "pmid": "26301701",
+      "doi_verifie": true,
+      "lecture": "résumé"
     }
   }
 }

@@ -265,7 +265,10 @@ function effetsCliniques(m) {
   const out = new Map();
   base.forEach(e => out.set(e.domaine + e.sens, Object.assign({}, e, { _h: true })));
   (m.effets_cliniques || []).forEach(e => out.set(e.domaine + e.sens, e));
-  return [...out.values()];
+  // humeur et anxiété d'abord, ce sont les deux questions de départ ;
+  // une ligne « pas d'effet établi » passe en dernier
+  const rg = e => (e.sens === 'neutre' ? 20 : 0) + (e.domaine === 'humeur' ? 0 : e.domaine === 'anxiete' ? 1 : 2);
+  return [...out.values()].sort((a, b) => rg(a) - rg(b));
 }
 
 function ntFor(rid, sens, scale) {
@@ -715,7 +718,7 @@ function renderDynamique() {
   // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
   if (b2a) cartels.push({
     txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
-      : '5-HT2A bloqué \u2192 aucun effet sur les niveaux : ce récepteur n\u2019a pas de tonus au repos',
+      : '5-HT2A bloqué \u2192 rien sur les niveaux, mais beaucoup en clinique : sommeil lent profond préservé, pas d\u2019akathisie',
     c: '#4ad7ff', f: '#7fe3ff' });
   t += cartels.map((b, i) => {
     const hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5), MAXW = 606;
@@ -795,7 +798,7 @@ function draw() {
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
   $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Deux pastilles disent la même chose pour deux transmetteurs : « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus, « alpha1 bloqué » dit la même chose de la noradrénaline. C\u2019est pour cela qu\u2019un tricyclique peut montrer des billes de noradrénaline en hausse et une jauge à \u00d71 : il en libère plus et en fait passer moins. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA sont le frein 5-HT2C : chez le rat, un agoniste 5-HT2C effondre la dopamine et la noradrénaline du cortex frontal, un antagoniste les fait monter, et la sérotonine ne bouge pas. Le 5-HT2A, lui, n\u2019est pas un frein : le stimuler augmente la dopamine corticale. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.'
-    + ' La dernière bande est la synthèse anxieuse : elle met d\u2019un côté ce qui pousse l\u2019anxiété, de l\u2019autre ce qui la retient, et le curseur du temps la fait basculer. Les stimulations indirectes, celles que l\u2019excès de sérotonine provoque sur les 5-HT2A, 5-HT2C et 5-HT3, s\u2019y amortissent au fil des semaines par désensibilisation, tandis que l\u2019effet du 5-HT1A postsynaptique, lui, se maintient : c\u2019est tout le délai d\u2019action, et l\u2019inversion du signe clinique. Cette bande est une synthèse qualitative du modèle, pas une prédiction individuelle.';
+    + ' La dernière bande est la synthèse anxieuse : elle met d\u2019un côté ce qui pousse l\u2019anxiété, de l\u2019autre ce qui la retient, et le curseur du temps la fait basculer. Les stimulations indirectes, celles que l\u2019excès de sérotonine provoque sur les 5-HT2A, 5-HT2C et 5-HT3, s\u2019y amortissent au fil des semaines par désensibilisation, tandis que l\u2019effet du 5-HT1A postsynaptique, lui, se maintient : c\u2019est tout le délai d\u2019action, et l\u2019inversion du signe clinique. Cette bande est une synthèse qualitative du modèle, pas une prédiction individuelle, et elle décrit une pharmacologie, pas un patient : sous psychostimulant elle annonce une poussée anxieuse, alors que dans le TDAH l\u2019anxiété recule avec les symptômes traités. C\u2019est la pastille « anxiété » de la molécule, et sa référence, qui donne le fait clinique.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 
