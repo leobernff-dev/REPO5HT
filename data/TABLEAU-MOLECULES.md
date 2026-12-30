@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 62 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 63 références.
 
 ## Comment lire le tableau
 
@@ -277,6 +277,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 - ↓ **digestif** — Absence de nausées, et antiémétique par blocage 5-HT3. *(démontré chez l'humain)*
 - ↑ **sexualite** — Pas de dysfonction sexuelle, le 5-HT2A étant bloqué : d'où son usage en relais ou en association après un ISRS. *(démontré chez l'humain)*
 - ↑ **humeur** — Parmi les antidépresseurs les plus efficaces en comparaison directe (Cipriani 2018). *(démontré chez l'humain)*
+- ↓ **moteur** — Traitement de l'akathisie des antipsychotiques, à 15 mg, par l'antagonisme 5-HT2A. Essai contrôlé sur 90 patients, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol. C'est l'une des rares indications où la molécule est prescrite pour une cible réceptorielle précise et non pour son effet thymique. *(démontré chez l'humain)*
 
 > **À retenir.** Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance.
 
@@ -1298,6 +1299,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*
 - `owens1997` Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9400006/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `palvimaki1998` Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104. [DOI](https://doi.org/10.1007/s002130050544) *(résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C)*
+- `poyurovsky2006` Poyurovsky M, Pashinian A, Weizman R, Fuchs C, Weizman A. Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. Biol Psychiatry. 2006;59(11):1071-7. [DOI](https://doi.org/10.1016/j.biopsych.2005.12.007) *(résumé seulement (non lu en entier))*
 - `prieto2010` Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32. [PubMed](https://pubmed.ncbi.nlm.nih.gov/20931407/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `racagni2011` Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87. [DOI](https://doi.org/10.3109/15622975.2011.595823) *(résumé seulement (non lu en entier))*
 - `rickels1993` Rickels K, Downing R, Schweizer E, Hassman H. Antidepressants for the treatment of generalized anxiety disorder. A placebo-controlled comparison of imipramine, trazodone, and diazepam. Arch Gen Psychiatry. 1993;50(11):884-95. [DOI](https://doi.org/10.1001/archpsyc.1993.01820230054005) *(résumé)*

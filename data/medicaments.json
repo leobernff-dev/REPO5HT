@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2.0",
+    "version": "2.1",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -765,6 +765,15 @@
           "preuve": "prouve",
           "refs": [
             "cipriani2018"
+          ]
+        },
+        {
+          "domaine": "moteur",
+          "sens": "baisse",
+          "texte": "Traitement de l'akathisie des antipsychotiques, à 15 mg, par l'antagonisme 5-HT2A. Essai contrôlé sur 90 patients, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol. C'est l'une des rares indications où la molécule est prescrite pour une cible réceptorielle précise et non pour son effet thymique.",
+          "preuve": "prouve",
+          "refs": [
+            "poyurovsky2006"
           ]
         }
       ],
@@ -4813,6 +4822,13 @@
       "citation": "Yokoi F, Gründer G, Biziere K, et al. Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride. Neuropsychopharmacology. 2002;27(2):248-59.",
       "doi": "10.1016/S0893-133X(02)00304-4",
       "pmid": "12093598",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "poyurovsky2006": {
+      "citation": "Poyurovsky M, Pashinian A, Weizman R, Fuchs C, Weizman A. Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. Biol Psychiatry. 2006;59(11):1071-7.",
+      "doi": "10.1016/j.biopsych.2005.12.007",
+      "pmid": "16497273",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }
