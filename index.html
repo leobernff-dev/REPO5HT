@@ -372,9 +372,14 @@ function renderGauges() {
   let n;
   if (state.mode === 'molecule') {
     const hc = horsCompte(MOLS[state.mol]);
+    const comptees = new Set(hc.map(h => h.cible));
+    const inertes = horsModele(MOLS[state.mol]).filter(h => h.eff && !comptees.has(h.cible)
+      && !/^(Hématologique|Hépatique)$/i.test(h.cible)).map(h => h.cible);
     n = 'Échelle commune à tous les médicaments : ×1 est l\u2019état sans traitement, le trait central ; ×2, le bout de la barre, est le double. La barre s\u2019arrête là, et un petit chevron appara\u00eet quand le résultat la dépasse : le chiffre, lui, continue, pour qu\u2019il garde du sens à forte dose. Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris.'
       + (hc.length ? ' En plus des récepteurs 5-HT, sont comptés ici : ' + hc.map(h => h.cible + ' (' + h.txt + ')').join(' ; ') + '.' : '')
-      + ' Sous chaque barre, le détail donne les cibles qui poussent et celles qui freinent, de la plus pesante à la plus faible. L\u2019ordre est celui du modèle, pas une mesure : il dit quelle cible l\u2019emporte, pas de combien. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
+      + (inertes.length ? ' Affichées mais NON comptées, parce qu\u2019elles ne changent pas les niveaux de monoamines : ' + inertes.join(', ') + '. Elles portent pourtant des effets cliniques majeurs, que les jauges ne peuvent donc pas montrer.' : '')
+      + ' Sous chaque barre, le détail donne les cibles qui poussent et celles qui freinent, de la plus pesante à la plus faible. L\u2019ordre est celui du modèle, pas une mesure : il dit quelle cible l\u2019emporte, pas de combien. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.'
+      + ' Ces trois barres mesurent des NIVEAUX, pas des effets cliniques : on ne peut pas classer deux molécules sur leur pouvoir anxiolytique ou sédatif en les comparant. Deux molécules peuvent faire monter la noradrénaline autant et sédater l\u2019une beaucoup, l\u2019autre pas du tout, selon les récepteurs qu\u2019elles bloquent par ailleurs.';
   } else {
     const pre = state.rec === '1a-auto' || state.rec === '1b';
     n = 'Échelle commune : ×1 est l\u2019état sans traitement, ×2 le double. ' + (pre
@@ -432,6 +437,7 @@ function panelMolecule() {
     <p class="role">${esc(m.resume)}</p>
     ${m.a_retenir ? `<div class="retro" style="margin-bottom:18px"><b>À retenir</b><p>${esc(m.a_retenir)}</p></div>` : ''}
     <h3 class="hd" style="margin-top:0">Effets cliniques attendus</h3>
+    <p class="small" style="margin:-6px 0 12px">Déduits du profil réceptoriel, pas des jauges. La sédation, l\u2019anxiolyse, la prise de poids ou les nausées viennent de récepteurs qui ne déplacent aucun niveau de monoamine : H1, muscariniques, 5-HT2A, 5-HT2C, 5-HT3. Une noradrénaline qui monte ne contredit donc pas un effet sédatif.</p>
     <div class="pastilles">${effetsCliniques(m).map(e => pastille(e.domaine, e.sens, e.texte, e._h ? 'Effet de classe' : '')).join('')}</div>
     ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}
     <p class="small"><b>Règle du curseur de dose.</b> À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p>`;
