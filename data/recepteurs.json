@@ -558,6 +558,12 @@
           "doi": "10.1007/s00213-005-0170-9",
           "pmid": "16220333",
           "citation": "Li Z, Ichikawa J, Huang M, Prus AJ, Dai J, Meltzer HY. ACP-103, a 5-HT2A/2C inverse agonist, potentiates haloperidol-induced dopamine release in rat medial prefrontal cortex and nucleus accumbens. Psychopharmacology (Berl). 2005;183(2):144-53."
+        },
+        {
+          "id": "vanoekelen2003",
+          "citation": "Van Oekelen D, Luyten WHML, Leysen JE. 5-HT2A and 5-HT2C receptors and their atypical regulation properties. Life Sci. 2003;72(22):2429-49.",
+          "doi": "10.1016/s0024-3205(03)00141-3",
+          "pmid": "12650852"
         }
       ],
       "circuits": "Pourquoi bloquer le 5-HT2A ne fait-il pas baisser la dopamine, si le stimuler la monte ? Parce que ce récepteur n'a pas de tonus au repos. Le 5-HT2C, lui, freine la dopamine et la noradrénaline en permanence : c'est le mot « toniquement » du titre de Millan, et c'est pour cela que le bloquer suffit à les faire monter. Le 5-HT2A ne parle que lorsqu'on le fait parler : sous un agoniste, sous le stress, sous amphétamine. Chez le rat, le M100907 appliqué seul ne change rien à la dopamine de base, ni dans le cortex préfrontal ni dans le noyau accumbens ; mais il modifie nettement la dopamine que le stress ou un antipsychotique libèrent. Un récepteur tonique et un récepteur phasique ne se bloquent donc pas avec les mêmes conséquences. Reste la question qui suit naturellement : si le bloquer seul ne fait rien, comment le bloquer AVEC le D2 peut-il monter la dopamine préfrontale ? Parce que le blocage D2 n'est pas un fond neutre. Il lève le frein de l'autorécepteur D2, fait décharger les neurones dopaminergiques et sort le système du repos : à partir de là, le 5-HT2A a quelque chose à moduler. Le fait est solide et répliqué : chez le rat, le M100907 ajouté à l'halopéridol majore la hausse de dopamine du cortex préfrontal et freine celle du noyau accumbens, c'est-à-dire exactement la dissociation régionale recherchée en clinique. La raison pour laquelle le BLOCAGE va dans le même sens que la STIMULATION sur la dopamine corticale n'est, elle, pas tranchée : populations différentes, états différents, et les auteurs s'en tiennent au constat. Le modèle fait pareil, il code le fait et pas le mécanisme."
@@ -570,7 +576,7 @@
       "couplage": "Gq, avec une forte activité constitutive",
       "localisation": "Interneurones GABA de l'aire tegmentale ventrale et du locus coeruleus ; noyau du lit de la strie terminale et amygdale, où il porte l'anxiété ; hypothalamus, plexus choroïde.",
       "role": "Frein sérotoninergique sur la dopamine et la noradrénaline : la sérotonine excite un interneurone GABA, qui inhibe le neurone dopaminergique ou noradrénergique.",
-      "retrocontrole": "Un ISRS stimule ce récepteur et renforce donc le frein GABA sur la dopamine et la noradrénaline préfrontales : c'est un mécanisme crédible de l'émoussement affectif et de la perte de motivation sous ISRS. Le bloquer produit l'inverse.",
+      "retrocontrole": "Sous ISRS, ce récepteur n'est pas touché par la molécule : il est stimulé INDIRECTEMENT par la sérotonine accumulée, et cette stimulation s'éteint avec le temps. Chez le rat sous fluoxétine, la réponse comportementale médiée par le 5-HT2C est entière à 4, 7 et 14 jours, et ABSENTE à 28 jours ; l'ajout d'un antagoniste 5-HT1A ramène ce délai à 7 jours. Une paroxétine ou une fluoxétine chroniques émoussent la réponse au mCPP, une désipramine non : c'est donc bien un effet de la sérotonine soutenue, pas un effet antidépresseur général. Le 5-HT2A se désensibilise de la même façon, et les récepteurs 5-HT2 ont ceci de particulier que leur blocage prolongé les diminue lui aussi, au lieu de les augmenter comme la plupart des récepteurs. C'est cette extinction, opposée au 5-HT1A postsynaptique qui ne se désensibilise pas, qui fait basculer le bilan sur la dopamine entre le premier jour et six semaines, et c'est le délai d'action.",
       "pos": {
         "x": 368,
         "y": 366
@@ -717,6 +723,24 @@
           "doi": "10.1177/20451253221105128",
           "pmid": "35795687",
           "citation": "Millan MJ. Agomelatine for the treatment of generalized anxiety disorder: focus on its distinctive mechanism of action. Ther Adv Psychopharmacol. 2022;12:20451253221105128."
+        },
+        {
+          "id": "bristow2000",
+          "citation": "Bristow LJ, O'Connor D, Watts R, Duxon MS, Hutson PH. Evidence for accelerated desensitisation of 5-HT(2C) receptors following combined treatment with fluoxetine and the 5-HT(1A) receptor antagonist, WAY 100,635, in the rat. Neuropharmacology. 2000;39(7):1222-36.",
+          "doi": "10.1016/s0028-3908(99)00191-4",
+          "pmid": "10760364"
+        },
+        {
+          "id": "kennett1994",
+          "citation": "Kennett GA, Lightowler S, de Biasi V, Stevens NC, Wood MD, Tulloch IF, et al. Effect of chronic administration of selective 5-hydroxytryptamine and noradrenaline uptake inhibitors on a putative index of 5-HT2C/2B receptor function. Neuropharmacology. 1994;33(12):1581-8.",
+          "doi": "10.1016/0028-3908(94)90133-3",
+          "pmid": "7760981"
+        },
+        {
+          "id": "vanoekelen2003",
+          "citation": "Van Oekelen D, Luyten WHML, Leysen JE. 5-HT2A and 5-HT2C receptors and their atypical regulation properties. Life Sci. 2003;72(22):2429-49.",
+          "doi": "10.1016/s0024-3205(03)00141-3",
+          "pmid": "12650852"
         }
       ],
       "circuits": "Le même récepteur agit dans deux endroits, et c'est ce qui lève le paradoxe. Dans le cortex frontal, il freine la dopamine et la noradrénaline : le bloquer les fait monter. Dans l'amygdale étendue, surtout le noyau du lit de la strie terminale, il fait tout autre chose : la sérotonine du raphé y active des neurones à CRF qui éteignent les sorties anxiolytiques vers l'aire tegmentale ventrale et l'hypothalamus latéral. Le bloquer rend donc ces sorties, d'où l'anxiolyse. Les deux effets vont dans le même sens au lieu de s'opposer, et la montée de dopamine est préfrontale, non mésolimbique : elle renforce le contrôle cortical sur l'amygdale, au lieu de produire la poussée qui rend les psychostimulants anxiogènes. Ce circuit explique aussi l'aggravation anxieuse des premiers jours d'ISRS : la sérotonine qui monte d'un coup stimule ce 5-HT2C-là avant que rien ne se désensibilise."

@@ -317,12 +317,26 @@ function effetsCliniques(m) {
   return [...out.values()].sort((a, b) => rg(a) - rg(b));
 }
 
-function ntFor(rid, sens, scale) {
+// La désensibilisation des stimulations INDIRECTES, celles que l'excès de 5-HT provoque sur des
+// récepteurs que la molécule ne touche pas elle-même. Une seule constante pour toute la page :
+// c'est un seul et même phénomène, il ne peut pas valoir 25 % dans la bande anxiété et 74 % sur
+// les jauges, ce qui était le cas avant le 30/12 (incohérence relevée en répondant à Leo).
+// Calibrage : sous fluoxétine chez le rat, la réponse 5-HT2C est entière à 4, 7 et 14 jours et
+// ABSENTE à 28 jours (Bristow 2000) ; chronique paroxétine et fluoxétine émoussent la réponse au
+// mCPP, la désipramine non (Kennett 1994), donc c'est bien un effet de la 5-HT soutenue et non
+// un effet antidépresseur général.
+const KDESENS = [1, 0.5, 0.25];
+
+function ntFor(rid, sens, scale, desens) {
   const r = RECS[rid]; if (!r || !scale) return { ht: 0, da: 0, na: 0 };
   const b = sens === 'blocage' ? r.antagoniste : r.agoniste, k = state.t / 2, o = {};
   // les fiches hors 5-HT n'ont pas de champ nt : leur apport aux jauges est calculé dans horsCompte
   if (!b || !b.nt) return { ht: 0, da: 0, na: 0 };
-  for (const n of ['ht', 'da', 'na']) o[n] = (b.nt.aigu[n] + (b.nt.chronique[n] - b.nt.aigu[n]) * k) * scale;
+  // desens : le temps n'agit plus par l'interpolation aigu -> chronique, qui décrit l'adaptation
+  // d'un récepteur sous agoniste DIRECT, mais par l'extinction de la stimulation elle-même.
+  for (const n of ['ht', 'da', 'na']) o[n] = desens
+    ? b.nt.aigu[n] * KDESENS[state.t] * scale
+    : (b.nt.aigu[n] + (b.nt.chronique[n] - b.nt.aigu[n]) * k) * scale;
   return o;
 }
 
@@ -392,7 +406,11 @@ function nt(brut, parts) {
       if (!x.effN || x.sens_fonctionnel === 'aucun') return;
       let sc = x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1);
       if (x.recepteur === '1a-post' && x.sens_fonctionnel === 'stimulation') sc = plafond1A(sc);
-      add(ntFor(x.recepteur, x.sens_fonctionnel, sc),
+      // TOUTE stimulation indirecte s'éteint avec le temps — autorécepteurs 5-HT1A et 5-HT1B
+      // compris — SAUF celle du 5-HT1A POSTSYNAPTIQUE, qui ne se désensibilise pas. C'est cette
+      // seule asymétrie qui fait le délai d'action, et c'est elle que la page doit montrer.
+      const dsn = x.action === 'indirect' && x.recepteur !== '1a-post';
+      add(ntFor(x.recepteur, x.sens_fonctionnel, sc, dsn),
         sigleDe(x.recepteur) + ' ' + (SENSM[x.sens_fonctionnel] || ''));
     });
     const hc = horsCompte(m);
@@ -748,7 +766,7 @@ function anxiete(brut) {
   const kT = [1, 0.5, 0.25][state.t], kChron = [0.4, 0.8, 1][state.t];
   // Une stimulation INDIRECTE, par l'excès de sérotonine, se désensibilise : c'est pourquoi
   // l'insomnie, l'akathisie et les nausées des premiers jours d'ISRS s'effacent en quelques semaines.
-  const kDesens = [1, 0.5, 0.25][state.t];
+  const kDesens = KDESENS[state.t];
   const act = (rid, sens, desens = true) => {
     if (state.mode !== 'molecule')
       return state.rec === rid && (sens === 'stimulation' ? state.act === 'agoniste' : state.act === 'antagoniste') ? 1 : 0;
