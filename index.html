@@ -110,6 +110,16 @@ b.v{color:var(--ink);font-weight:600}
 .hm b{color:var(--ink);font-weight:600}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-size:14px;color:var(--dim)}
+/* Les légendes grises sont repliées : Leo devait descendre trop loin pour voir le reste. */
+.fold{margin:10px 0 0;border-top:none;padding-top:0}
+.fold>summary{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+  color:var(--faint);padding:5px 2px;list-style:none;user-select:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"\25B8";font-size:11px;line-height:1;transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary:hover{color:var(--dim)}
+.fold-c{color:var(--faint);font-size:12.5px;margin:6px 2px 0;line-height:1.55}
+.fold-c b{color:var(--dim);font-weight:600}
 .nacards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:4px}
 .nac{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .nac h3{margin:0;font-size:17px;letter-spacing:-.01em}
@@ -190,19 +200,13 @@ footer p{max-width:74ch}
       <text x="34" y="566" font-size="11.5" font-weight="600" fill="#8d97b4">Amygdale et noyau du lit de la strie terminale : ce qui décide de l'anxiété, à ce moment du traitement</text>
       <g id="dyn"></g>
     </svg>
-    <p id="svgnote" class="note">Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.</p>
-
-    <div class="ctl" style="margin:20px 0 0">
-      <label for="tps">Depuis combien de temps le traitement est-il pris ? <b class="v" id="tps-l">les premiers jours</b></label>
-      <input type="range" id="tps" min="0" max="2" step="1" value="0">
-      <div class="rangeval"><span>J1 à J3</span><span>2 semaines</span><span>4 à 6 semaines</span></div>
-    </div>
+    <details class="fold"><summary>Comment lire le schéma</summary><p id="svgnote" class="fold-c"></p></details>
 
     <div class="ctl" style="margin:22px 0 0">
       <label>Effet net sur la sérotonine, la dopamine et la noradrénaline</label>
       <div class="gauges" id="gauges"></div>
-      <p class="note" id="gnote"></p>
-      <details class="note" style="margin-top:10px"><summary style="cursor:pointer;color:var(--dim);font-weight:600">Un niveau ne dit pas un effet clinique</summary>
+      <details class="fold"><summary>Comment lire les jauges</summary><p class="fold-c" id="gnote"></p></details>
+      <details class="fold"><summary>Un niveau ne dit pas un effet clinique</summary>
         <p style="margin:8px 0 0">Prenons la question la plus utile en pratique : si la noradrénaline monte, l'anxiété monte-t-elle ou baisse-t-elle ? Les deux, selon le récepteur qui la reçoit, l'endroit et le moment. La réponse n'est pas dans la barre.</p>
         <p style="margin:8px 0 0"><b style="color:var(--dim)">Trop, d'un coup, c'est anxiogène.</b> La yohimbine, antagoniste alpha2, fait monter brutalement la noradrénaline : elle a déclenché des attaques de panique répondant aux critères du DSM-III chez 37 des 68 patients paniqueurs d'une série, contre un seul des 20 sujets sains, avec une montée parallèle du MHPG plasmatique. C'est le circuit alpha1 et bêta de l'amygdale. C'est aussi pourquoi on bloque l'alpha1 par la prazosine dans les cauchemars du stress post-traumatique, et pourquoi un IRSNa donne de la nervosité les premiers jours.</p>
         <p style="margin:8px 0 0"><b style="color:var(--dim)">Juste assez, durablement, c'est anxiolytique.</b> La relation est en U inversé. Un niveau optimal de noradrénaline engage l'alpha2A du cortex préfrontal et renforce le signal utile ; un excès engage l'alpha1, éteint la décharge préfrontale et renforce au contraire l'amygdale. Le contrôle descendant du cortex sur l'amygdale s'améliore donc au milieu de la courbe et s'effondre au-delà. C'est la raison pour laquelle les IRSNa sont de première intention dans l'anxiété généralisée tout en étant mal tolérés la première semaine.</p>
@@ -484,10 +488,10 @@ function panelRecepteur() {
     ${blocRecepteur(r, 'antagoniste', 'Si on le bloque', 'antagoniste')}
     <div class="retro"><b>Rétrocontrôle déclenché</b><p>${esc(r.retrocontrole)}</p></div>
     ${r.circuits ? `<div class="retro" style="border-color:#a855f7"><b style="color:#c084fc">Deux circuits, deux effets</b><p>${esc(r.circuits)}</p></div>` : ''}
-    ${r.reserve ? `<p class="small"><b>Réserve sur le niveau de preuve.</b> ${esc(r.reserve)}</p>` : ''}
+    ${r.reserve ? `<details class="fold"><summary>Réserve sur le niveau de preuve</summary><p class="fold-c">${esc(r.reserve)}</p></details>` : ''}
     ${r.references ? `<details><summary>Références (${r.references.length})</summary><ul class="refs">${r.references.map(x =>
       `<li>${esc(x.citation)}${x.doi ? ` <a href="https://doi.org/${encodeURIComponent(x.doi)}">doi</a>` : ''}</li>`).join('')}</ul></details>` : ''}
-    <p class="small"><b>Couplage.</b> ${esc(r.couplage)}<br><b>Localisation.</b> ${esc(r.localisation)}</p>`;
+    <details class="fold"><summary>Couplage et localisation</summary><p class="fold-c"><b>Couplage.</b> ${esc(r.couplage)}<br><b>Localisation.</b> ${esc(r.localisation)}</p></details>`;
 }
 
 // Posologie indicative, si la base la donne pour cette molécule.
@@ -503,7 +507,7 @@ function panelMolecule() {
     <p class="role">${esc(m.resume)}</p>
     ${m.a_retenir ? `<div class="retro" style="margin-bottom:18px"><b>À retenir</b><p>${esc(m.a_retenir)}</p></div>` : ''}
     <h3 class="hd" style="margin-top:0">Effets cliniques attendus</h3>
-    <p class="small" style="margin:-6px 0 12px">Déduits du profil réceptoriel, pas des jauges. La sédation, l\u2019anxiolyse, la prise de poids ou les nausées viennent de récepteurs qui ne déplacent aucun niveau de monoamine : H1, muscariniques, 5-HT2A, 5-HT2C, 5-HT3. Une noradrénaline qui monte ne contredit donc pas un effet sédatif.</p>
+    <details class="fold" style="margin:0 0 12px"><summary>Pourquoi ces effets ne se lisent pas sur les jauges</summary><p class="fold-c">Déduits du profil réceptoriel, pas des jauges. La sédation, l\u2019anxiolyse, la prise de poids ou les nausées viennent de récepteurs qui ne déplacent aucun niveau de monoamine : H1, muscariniques, 5-HT2A, 5-HT2C, 5-HT3. Une noradrénaline qui monte ne contredit donc pas un effet sédatif.</p></details>
     <div class="pastilles">${effetsCliniques(m).map(e => {
       const PHL = { aigu: 'les premiers jours', chronique: 'à partir de deux à quatre semaines' };
       // un effet peut n'exister que dans une fenêtre de dose : l'amisulpride n'est antidépresseur qu'à 50 mg,
@@ -515,8 +519,8 @@ function panelMolecule() {
         .filter(Boolean).join(' \u00b7 ');
       return pastille(e.domaine, e.sens, e.texte, marq, horsPhase || horsDose, e.via);
     }).join('')}</div>
-    ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}
-    <p class="small"><b>Règle du curseur de dose.</b> À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p>`;
+    ${m.dose_dependance ? `<details class="fold"><summary>Ce que change la dose</summary><p class="fold-c">${esc(m.dose_dependance)}</p></details>` : ''}
+    <details class="fold"><summary>Règle du curseur de dose</summary><p class="fold-c">À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p></details>`;
 }
 
 function detailMolecule() {
@@ -559,40 +563,71 @@ function detailMolecule() {
     }).join('')}</ul></details>` : ''}`;
 }
 
+// Les commandes vivent dans leur propre bloc et ne sont refaites qu'au changement de mode.
+// Sans cela, innerHTML détruisait le curseur pendant qu'on le tirait et le glissement
+// s'arrêtait au premier cran. Le curseur du TEMPS est passé ici, sous celui de la dose,
+// à la demande de Leo : les deux réglages de la molécule se lisent désormais ensemble.
+let ctlMode = null;
+// Un repli que l'utilisateur a ouvert doit le rester quand un curseur reconstruit le panneau,
+// sinon il se referme sous les doigts dès qu'on change la dose ou le temps.
+const replisOuverts = n => new Set([...n.querySelectorAll('details[open] > summary')].map(x => x.textContent));
+const rouvrirReplis = (n, ouverts) => n.querySelectorAll('details > summary')
+  .forEach(x => { if (ouverts.has(x.textContent)) x.parentElement.open = true; });
+
 function renderPanel() {
   const mol = state.mode === 'molecule', p = $('#panel');
-  p.innerHTML = `<div class="ctl"><div class="seg" role="group" aria-label="Point de vue">
-      <button id="m-rec" aria-pressed="${!mol}">Un récepteur</button>
-      <button id="m-mol" aria-pressed="${mol}">Un médicament</button></div></div>
-    ${mol ? '<div class="ctl"><label for="mol">Médicament</label><select id="mol"></select></div>' : ''}
-    ${mol ? `<div class="ctl"><label for="dose">Dose : <b class="v">${DOSEL[state.dose]}</b>${doseMg()}</label>
-      <input type="range" id="dose" min="0" max="2" step="1" value="${state.dose}">
-      <div class="rangeval"><span>faible</span><span>moyenne</span><span>haute</span></div></div>` : ''}
-    ${mol ? panelMolecule() : panelRecepteur()}`;
+  if (ctlMode !== state.mode || !p.querySelector('#pctl')) {
+    ctlMode = state.mode;
+    p.innerHTML = `<div id="pctl"><div class="ctl"><div class="seg" role="group" aria-label="Point de vue">
+        <button id="m-rec" aria-pressed="${!mol}">Un récepteur</button>
+        <button id="m-mol" aria-pressed="${mol}">Un médicament</button></div></div>
+      ${mol ? '<div class="ctl"><label for="mol">Médicament</label><select id="mol"></select></div>' : ''}
+      ${mol ? `<div class="ctl"><label for="dose">Dose : <span id="dose-l"></span></label>
+        <input type="range" id="dose" min="0" max="2" step="1" value="${state.dose}">
+        <div class="rangeval"><span>faible</span><span>moyenne</span><span>haute</span></div></div>` : ''}
+      <div class="ctl"><label for="tps">Depuis combien de temps le traitement est-il pris ? <b class="v" id="tps-l"></b></label>
+        <input type="range" id="tps" min="0" max="2" step="1" value="${state.t}">
+        <div class="rangeval"><span>J1 à J3</span><span>2 semaines</span><span>4 à 6 semaines</span></div></div>
+      </div><div id="pbody"></div>`;
 
-  const sd = p.querySelector('#dose');
-  if (sd) sd.addEventListener('input', e => { state.dose = +e.target.value; draw(); });
-  p.querySelector('#m-rec').addEventListener('click', () => { state.mode = 'recepteur'; draw(); });
-  p.querySelector('#m-mol').addEventListener('click', () => { state.mode = 'molecule'; draw(); });
-  const sel = p.querySelector('#mol');
-  if (sel) {
-    const groups = {};
-    // le profil de classe des ISRS sert de socle aux molécules, il ne se choisit pas
-    MED.molecules.filter(m => !/-classe$/.test(m.id)).forEach(m => (groups[m.classe] = groups[m.classe] || []).push(m));
-    sel.innerHTML = Object.entries(groups).map(([c, l]) =>
-      `<optgroup label="${esc(c)}">${l.map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('')}</optgroup>`).join('');
-    sel.value = state.mol;
-    sel.addEventListener('change', e => { state.mol = e.target.value; draw(); });
+    p.querySelector('#m-rec').addEventListener('click', () => { state.mode = 'recepteur'; draw(); });
+    p.querySelector('#m-mol').addEventListener('click', () => { state.mode = 'molecule'; draw(); });
+    p.querySelector('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });
+    const sd = p.querySelector('#dose');
+    if (sd) sd.addEventListener('input', e => { state.dose = +e.target.value; draw(); });
+    const sel = p.querySelector('#mol');
+    if (sel) {
+      const groups = {};
+      // le profil de classe des ISRS sert de socle aux molécules, il ne se choisit pas
+      MED.molecules.filter(m => !/-classe$/.test(m.id)).forEach(m => (groups[m.classe] = groups[m.classe] || []).push(m));
+      sel.innerHTML = Object.entries(groups).map(([c, l]) =>
+        `<optgroup label="${esc(c)}">${l.map(m => `<option value="${esc(m.id)}">${esc(m.nom)}</option>`).join('')}</optgroup>`).join('');
+      sel.addEventListener('change', e => { state.mol = e.target.value; draw(); });
+    }
   }
-  p.querySelectorAll('.blk[data-act]').forEach(el => {
+  // les libellés et la position des curseurs suivent l'état, sans refaire les curseurs
+  const dl = p.querySelector('#dose-l');
+  if (dl) dl.innerHTML = `<b class="v">${DOSEL[state.dose]}</b>${doseMg()}`;
+  p.querySelector('#tps-l').textContent = TL[state.t];
+  const sdv = p.querySelector('#dose'); if (sdv && +sdv.value !== state.dose) sdv.value = state.dose;
+  const stv = p.querySelector('#tps'); if (stv && +stv.value !== state.t) stv.value = state.t;
+  const smv = p.querySelector('#mol'); if (smv && smv.value !== state.mol) smv.value = state.mol;
+
+  const body = p.querySelector('#pbody');
+  const ouverts = replisOuverts(body);
+  body.innerHTML = mol ? panelMolecule() : panelRecepteur();
+  rouvrirReplis(body, ouverts);
+  body.querySelectorAll('.blk[data-act]').forEach(el => {
     const go = () => { state.act = el.dataset.act; draw(); };
     el.addEventListener('click', go);
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
   const d = $('#detail');
+  const ouvertsD = replisOuverts(d);
   d.hidden = !mol;
   d.innerHTML = mol ? detailMolecule() : '';
+  rouvrirReplis(d, ouvertsD);
   d.querySelectorAll('.pr-row[data-rec]').forEach(el => {
     const go = () => { state.mode = 'recepteur'; state.rec = el.dataset.rec; draw(); scrollTo({ top: 0, behavior: 'smooth' }); };
     el.addEventListener('click', go);
@@ -953,7 +988,6 @@ function renderNoradrenergiques() {
 }
 
 function draw() {
-  $('#tps-l').textContent = TL[state.t];
   $('#svgnote').textContent = state.mode === 'molecule'
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
@@ -970,7 +1004,6 @@ function boot(d, med) {
   if (!MOLS[state.mol]) state.mol = med.molecules.find(m => !/-classe$/.test(m.id)).id;
   $('#legend').innerHTML = Object.values(DOM).map(v =>
     `<span class="chip"><span class="dot" style="background:${v.couleur}"></span>${esc(v.nom)}</span>`).join('');
-  $('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });
   renderMatrix(); renderNoradrenergiques(); draw();
   $('#app').hidden = false;
   addEventListener('claude:export', e => e.detail.setRows('#mx', [...DATA.recepteurs, ...(DATA.autres_recepteurs || [])].map(r => ({
