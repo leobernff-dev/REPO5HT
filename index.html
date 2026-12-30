@@ -144,7 +144,7 @@ footer p{max-width:74ch}
 
 <section class="wrap scene">
   <div class="card">
-    <svg class="synapse" viewBox="0 0 700 624" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
+    <svg class="synapse" viewBox="0 0 700 672" role="img" aria-label="Schéma d'une synapse sérotoninergique avec ses récepteurs">
       <defs>
         <linearGradient id="gAx" x1="0" x2="1"><stop offset="0" stop-color="#2a3a6b"/><stop offset="1" stop-color="#3f5ba8"/></linearGradient>
         <radialGradient id="gSoma"><stop offset="0" stop-color="#2b4480"/><stop offset="1" stop-color="#16204a"/></radialGradient>
@@ -176,7 +176,7 @@ footer p{max-width:74ch}
       <text x="34" y="474" font-size="11.5" font-weight="600" fill="#8d97b4">Terminaison DA / NA du cortex préfrontal</text>
       <text x="222" y="505" text-anchor="end" font-size="11.5" font-weight="700" fill="#ffb400">DA</text>
       <text x="222" y="526" text-anchor="end" font-size="11.5" font-weight="700" fill="#ff6ec7">NA</text>
-      <rect x="18" y="546" width="664" height="70" rx="14" fill="#0d1322" stroke="#242c42"/>
+      <rect x="18" y="546" width="664" height="118" rx="14" fill="#0d1322" stroke="#242c42"/>
       <text x="34" y="566" font-size="11.5" font-weight="600" fill="#8d97b4">Amygdale et noyau du lit de la strie terminale : ce qui décide de l'anxiété, à ce moment du traitement</text>
       <g id="dyn"></g>
     </svg>
@@ -640,7 +640,10 @@ function anxiete(brut) {
   add(1.5 * act('3', 'stimulation'), '5-HT3 stimulé', pousse);
   // la surcharge noradrénergique ne compte que si l'alpha1 n'est pas bloqué, et elle s'amortit
   const a1bloc = cible(/ALPHA1/, 'antagoniste');
-  if (!a1bloc) add(Math.max(0, brut.na) / PLEIN * 4 * kT, 'surcharge noradrénergique', pousse);
+  // La noradrénaline libérée ne pousse l'anxiété que si l'alpha1 la reçoit : c'est le verrou,
+  // et c'est pourquoi un tricyclique en libère beaucoup sans rendre anxieux.
+  const surcharge = Math.max(0, brut.na) / PLEIN * 4 * kT;
+  if (!a1bloc) add(surcharge, 'poussée noradrénergique', pousse);
 
   // un agoniste partiel compte à demi : c'est le cas de la buspirone et de l'aripiprazole
   add(3.5 * (act('1a-post', 'stimulation', false) + 0.5 * act('1a-post', 'modulation', false)) * kChron,
@@ -649,7 +652,7 @@ function anxiete(brut) {
   add(1.5 * act('2a', 'blocage'), '5-HT2A bloqué', retient);
   add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
   add(1.5 * cible(/H1/, 'antagoniste'), 'H1 bloqué', retient);
-  add(0.8 * a1bloc, 'alpha1 bloqué', retient);
+  add(0.8 * a1bloc, a1bloc && surcharge > 0.4 ? 'noradrénaline : alpha1 bloqué' : 'alpha1 bloqué', retient);
   return { v, pousse, retient };
 }
 
@@ -732,19 +735,32 @@ function renderDynamique() {
   if (etatAlpha1()) t += chip(516, 511, 'alpha1 bloqué \u2212', true, 104);
 
   // La bande amygdale : la balance, et qui la fait pencher.
-  const an = anxiete(brut), X0 = 34, LB = 300, mid = X0 + LB / 2;
-  const pos = mid - Math.max(-1, Math.min(1, an.v / 4)) * (LB / 2 - 6);
-  const court = l => { const j = l.join(' \u00b7 '); return j.length > 52 ? l.slice(0, 2).join(' \u00b7 ') + ' \u00b7 \u2026' : j; };
-  const sens = an.v > 1 ? ['#ff5a6e', 'anxiété plutôt augmentée'] : an.v < -1 ? ['#12c99a', 'anxiété plutôt diminuée'] : ['#8d97b4', 'anxiété peu modifiée'];
-  t += `<text x="${X0}" y="${582}" font-size="10" fill="#ff5a6e" font-weight="700">pousse \u2191</text>
-    <text x="${X0 + LB}" y="582" text-anchor="end" font-size="10" fill="#12c99a" font-weight="700">retient \u2193</text>
-    <rect x="${X0}" y="588" width="${LB}" height="10" rx="5" fill="#ffffff12"/>
-    <line x1="${mid}" y1="585" x2="${mid}" y2="601" stroke="#8d97b4" stroke-width="1.5"/>
-    <circle cx="${pos}" cy="593" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
-    <text x="${X0}" y="612" font-size="11" font-weight="700" fill="${sens[0]}">${sens[1]}</text>
-    <text x="358" y="580" font-size="10.5" fill="#ff8f9c">${an.pousse.length ? '\u2191 ' + esc(court(an.pousse)) : ''}</text>
-    <text x="358" y="597" font-size="10.5" fill="#5fdcb8">${an.retient.length ? '\u2193 ' + esc(court(an.retient)) : ''}</text>
-    <text x="358" y="612" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : la poussée noradrénergique compte à plein' : state.t === 1 ? 'deux semaines : elle s\u2019amortit, le 5-HT1A prend le relais' : 'six semaines : le contrôle préfrontal l\u2019emporte'}</text>`;
+  // Deux colonnes nommées en toutes lettres, et une règle qui se lit de gauche à droite :
+  // à gauche moins anxieux, à droite plus anxieux, comme on lit une échelle.
+  const an = anxiete(brut), X0 = 34, LB = 286, mid = X0 + LB / 2;
+  const pos = mid + Math.max(-1, Math.min(1, an.v / 4)) * (LB / 2 - 7);
+  const sens = an.v > 1 ? ['#ff5a6e', 'au total : anxiété plutôt augmentée']
+    : an.v < -1 ? ['#12c99a', 'au total : anxiété plutôt diminuée']
+      : ['#8d97b4', 'au total : anxiété peu modifiée'];
+  const colonne = (x, titre, liste, col, fleche) => {
+    let g = `<text x="${x}" y="586" font-size="9.5" font-weight="800" fill="${col}">${esc(titre)}</text>`;
+    if (!liste.length) return g + `<text x="${x}" y="602" font-size="10" fill="#4e5775">rien ici</text>`;
+    // la colonne ne doit jamais déborder de la bande : un libellé long se réduit
+    return g + liste.slice(0, 5).map((n, i) => {
+      const fz = Math.max(8, Math.min(10, 158 / ((n.length + 2) * 0.52)));
+      return `<text x="${x}" y="${602 + i * 14}" font-size="${fz.toFixed(1)}" fill="${col}">${fleche} ${esc(n)}</text>`;
+    }).join('');
+  };
+  t += `<text x="${X0}" y="596" font-size="9.5" fill="#12c99a" font-weight="700">\u2190 moins anxieux</text>
+    <text x="${X0 + LB}" y="596" text-anchor="end" font-size="9.5" fill="#ff5a6e" font-weight="700">plus anxieux \u2192</text>
+    <rect x="${X0}" y="602" width="${LB}" height="10" rx="5" fill="#ffffff12"/>
+    <line x1="${mid}" y1="599" x2="${mid}" y2="615" stroke="#8d97b4" stroke-width="1.5"/>
+    <text x="${mid}" y="626" text-anchor="middle" font-size="8.5" fill="#6e7691">sans traitement</text>
+    <circle cx="${pos}" cy="607" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
+    <text x="${X0}" y="645" font-size="11.5" font-weight="800" fill="${sens[0]}">${sens[1]}</text>
+    <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : elles s\u2019amortissent, le 5-HT1A postsynaptique prend le relais' : 'quatre à six semaines : le 5-HT1A postsynaptique l\u2019emporte, lui ne se désensibilise pas'}</text>
+    ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c', '\u2191')}
+    ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8', '\u2193')}`;
   $('#dyn').innerHTML += t;
 }
 
