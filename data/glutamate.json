@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "titre": "Modèle glutamate et anticonvulsivants",
+    "version": "0.1-squelette",
+    "etat": "SQUELETTE. Les champs effets[], nt[] et references{} sont vides à dessein : ils ne seront remplis qu'après validation du périmètre par Leo, chaque ligne sur son article primaire. Ne rien y ajouter de mémoire.",
+    "avertissement": "Outil pédagogique. Ne remplace ni le RCP ni le jugement clinique."
+  },
+  "_lecture": {
+    "pourquoi_un_second_modele": "Côté sérotonine, une molécule agit sur un récepteur couplé à une protéine G, et le quadruplet agoniste / agoniste partiel / antagoniste / agoniste inverse suffit à tout dire. Côté glutamate et anticonvulsivants, la majorité des cibles sont des canaux voltage-dépendants, une protéine vésiculaire, une sous-unité auxiliaire ou une enzyme : le même vocabulaire n'y veut rien dire. Ce modèle élargit donc la liste des actions, et met au centre la dépendance d'usage plutôt que la distinction autorécepteur / postsynaptique.",
+    "actions": {
+      "agoniste": "Valable sur un récepteur seulement (NMDA, AMPA, kainate, GABA-A, mGluR).",
+      "agoniste_partiel": "Idem.",
+      "antagoniste": "Idem, compétitif ou non compétitif : le préciser dans le mécanisme.",
+      "agoniste_inverse": "Idem.",
+      "blocage_usage_dependant": "Canaux voltage-dépendants : le blocage augmente avec la fréquence et la durée de décharge, et avec la dépolarisation. C'est l'action centrale des antiépileptiques et l'axe pédagogique du modèle.",
+      "modulation_allosterique_positive": "Site distinct du site orthostérique, qui augmente la réponse au ligand endogène sans l'imiter (benzodiazépines, neurostéroïdes).",
+      "modulation_allosterique_negative": "Le miroir du précédent.",
+      "inhibition_enzymatique": "Anhydrase carbonique, GSK-3β, IMPase, GABA-transaminase, HDAC.",
+      "liaison_vesiculaire": "SV2A : ni canal, ni récepteur, ni enzyme.",
+      "liaison_sous_unite": "α2δ : sous-unité auxiliaire d'un canal calcique, pas le pore lui-même.",
+      "aucune": "Absence documentée, à afficher comme telle."
+    },
+    "intensite": "Entier 0 à 3, échelle qualitative (+/++/+++). 0 = affinité mesurée et négligeable, que le curseur de dose ne doit jamais faire apparaître. Mêmes règles que le modèle 5-HT.",
+    "preuve": ["prouve", "quasi_prouve", "mecanistique"],
+    "temps": "Quatre crans, contre trois dans le modèle 5-HT, parce que les échelles sont hétérogènes : heures, J1 à J7, semaines, équilibre.",
+    "jauges": "glutamate, gaba, rapport E/I, et decharge (fréquence maximale de décharge soutenue). Ne pas réutiliser les jauges 5-HT / DA / NA.",
+    "compatibilite_troisieme_outil": "La clé racine est cibles[] et non recepteurs[], et chaque molécule porte une empreinte au même format que dans medicaments.json, pour que l'outil d'interactions puisse additionner une empreinte 5-HT et une empreinte glutamate sans conversion."
+  },
+  "domaines": {},
+  "cibles": [
+    {
+      "id": "nav",
+      "sigle": "Nav",
+      "nom": "Canaux sodiques voltage-dépendants",
+      "type": "canal",
+      "localisation": "Segment initial de l'axone et membrane axonale des neurones glutamatergiques",
+      "role": "Portent le potentiel d'action. Les bloquer n'éteint pas la transmission : cela plafonne la fréquence de décharge soutenue, donc la décharge répétitive pathologique et la libération de glutamate qui en dépend.",
+      "dependance_usage": "Forte. Les molécules se lient à l'état inactivé du canal, d'autant plus que le neurone décharge vite et longtemps, et le quittent lentement. C'est pour cela qu'un bloqueur Nav épargne la transmission normale.",
+      "actions_possibles": ["blocage_usage_dependant", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "cav-hva",
+      "sigle": "Cav N / P / Q",
+      "nom": "Canaux calciques à haut seuil, via la sous-unité α2δ",
+      "type": "canal",
+      "localisation": "Terminaison présynaptique glutamatergique",
+      "role": "Couplent le potentiel d'action à l'exocytose. La sous-unité α2δ règle l'adressage du canal à la membrane et la formation des synapses excitatrices ; s'y lier réduit la libération évoquée de plusieurs neurotransmetteurs sans bloquer le pore.",
+      "dependance_usage": "Indirecte : l'effet se voit surtout sur la libération évoquée par une décharge intense, peu sur la libération basale.",
+      "actions_possibles": ["liaison_sous_unite", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "cav-t",
+      "sigle": "Cav T",
+      "nom": "Canaux calciques de type T",
+      "type": "canal",
+      "localisation": "Neurones thalamiques et réticulaires thalamiques",
+      "role": "Portent l'oscillation thalamo-corticale des absences. Cible établie de l'éthosuximide ; son rôle dans l'action du valproate reste discuté.",
+      "dependance_usage": "Dépendance au voltage marquée : ces canaux s'ouvrent à partir d'un potentiel hyperpolarisé.",
+      "actions_possibles": ["blocage_usage_dependant", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "sv2a",
+      "sigle": "SV2A",
+      "nom": "Protéine vésiculaire synaptique 2A",
+      "type": "proteine_vesiculaire",
+      "localisation": "Membrane des vésicules synaptiques, dans tout le cerveau",
+      "role": "Module l'exocytose en aval du calcium. Ni canal, ni récepteur, ni enzyme : c'est la seule cible de ce type en neuropsychopharmacologie courante, et elle n'a pas d'équivalent dans le modèle 5-HT.",
+      "dependance_usage": "À préciser sur les sources : l'effet se majore avec la stimulation répétée.",
+      "actions_possibles": ["liaison_vesiculaire", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "nmda",
+      "sigle": "NMDA",
+      "nom": "Récepteur NMDA, site PCP du canal",
+      "type": "recepteur_canal",
+      "localisation": "Densité postsynaptique, et interneurones GABA à parvalbumine",
+      "role": "Coïncidence détecteur du glutamate et de la dépolarisation, porte d'entrée du calcium et de la plasticité. Le bloquer sur les interneurones GABA lève leur frein et provoque une bouffée de glutamate corticale, ce qui est l'inverse de ce que le nom d'antagoniste laisse attendre.",
+      "dependance_usage": "Le site PCP n'est accessible que canal ouvert, donc le blocage dépend de l'activité. La cinétique de sortie (piégeage dans le canal) sépare des molécules de même cible.",
+      "actions_possibles": ["antagoniste", "agoniste", "agoniste_partiel", "modulation_allosterique_positive", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "ampa",
+      "sigle": "AMPA",
+      "nom": "Récepteur AMPA",
+      "type": "recepteur_canal",
+      "localisation": "Densité postsynaptique",
+      "role": "Porte la transmission excitatrice rapide. Son blocage est anticonvulsivant ; à l'inverse, l'augmentation du débit AMPA est l'étape invoquée en aval du blocage NMDA pour expliquer l'effet antidépresseur rapide.",
+      "dependance_usage": "Faible pour un antagoniste non compétitif.",
+      "actions_possibles": ["antagoniste", "modulation_allosterique_positive", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "kainate",
+      "sigle": "GluK",
+      "nom": "Récepteurs kainate",
+      "type": "recepteur_canal",
+      "localisation": "Pré- et postsynaptique, hippocampe surtout",
+      "role": "Modulent la libération de glutamate et de GABA. Cible secondaire du topiramate.",
+      "dependance_usage": "Non documentée dans ce modèle.",
+      "actions_possibles": ["antagoniste", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "gaba-a",
+      "sigle": "GABA-A",
+      "nom": "Récepteur GABA-A",
+      "type": "recepteur_canal",
+      "localisation": "Synaptique (phasique) et extrasynaptique, sous-unité δ (tonique)",
+      "role": "Le versant inhibiteur du modèle, sans lequel le rapport E/I n'a pas de sens. Plusieurs sites allostériques distincts : benzodiazépines, neurostéroïdes, barbituriques, et pour le topiramate un site encore autre.",
+      "dependance_usage": "Une modulation allostérique positive dépend de la présence du GABA endogène, donc de l'activité des interneurones.",
+      "actions_possibles": ["modulation_allosterique_positive", "agoniste", "antagoniste", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "anhydrase-carbonique",
+      "sigle": "AC",
+      "nom": "Anhydrase carbonique",
+      "type": "enzyme",
+      "localisation": "Neurones, glie, rein, et épithélium cornéen et ciliaire",
+      "role": "Cible qui n'a rien de glutamatergique mais qui porte une bonne part du profil d'effets indésirables du topiramate et du zonisamide. Elle est dans le modèle pour empêcher d'attribuer au versant glutamate ce qui lui revient.",
+      "dependance_usage": "Sans objet pour une enzyme.",
+      "actions_possibles": ["inhibition_enzymatique", "aucune"],
+      "effets": [],
+      "references": []
+    },
+    {
+      "id": "gsk3-impase",
+      "sigle": "GSK-3β / IMPase",
+      "nom": "Cibles intracellulaires du lithium",
+      "type": "enzyme",
+      "localisation": "Cytoplasme neuronal",
+      "role": "Deux hypothèses concurrentes, et le modèle doit les présenter comme telles : l'inhibition non compétitive de GSK-3β, et la déplétion en inositol par inhibition de l'inositol monophosphatase. Aucune des deux n'est tranchée, et c'est ce qui explique qu'on ne puisse pas situer le lithium sur l'axe glutamate / GABA comme les autres molécules.",
+      "dependance_usage": "Sans objet pour une enzyme.",
+      "actions_possibles": ["inhibition_enzymatique", "aucune"],
+      "effets": [],
+      "references": []
+    }
+  ],
+  "molecules": [],
+  "references": {}
+}
