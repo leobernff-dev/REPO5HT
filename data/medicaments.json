@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.6",
+    "version": "1.7",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -3229,7 +3229,7 @@
       "id": "trimipramine",
       "nom": "Trimipramine",
       "classe": "Antidépresseur tricyclique atypique",
-      "resume": "Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocage H1, muscarinique, 5-HT2A et, fait rare pour un antidépresseur, D2 : en pratique un sédatif d'architecture presque neuroleptique.",
+      "resume": "Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocage H1, muscarinique, 5-HT2A et, fait rare pour un antidépresseur, D2 : en pratique un sédatif d'architecture presque neuroleptique, dont l'effet thymique reste inexpliqué.",
       "disponibilite_fr": "commercialisée (SURMONTIL)",
       "doses": {
         "faible": "25 mg/j",
@@ -3324,11 +3324,12 @@
         {
           "domaine": "sommeil",
           "sens": "hausse",
-          "texte": "Effet hypnotique rapide, par H1 et 5-HT2A ; particularité connue de respecter l'architecture du sommeil paradoxal.",
+          "texte": "Effet hypnotique rapide par H1 et 5-HT2A, et surtout le seul antidépresseur qui n'écrase pas le sommeil paradoxal : il l'augmente, avec le sommeil lent profond. La fluoxétine allonge la latence du sommeil paradoxal et en réduit la part, la trimipramine ne touche à rien de tout cela et améliore quand même l'humeur. C'est l'argument qui sépare l'effet antidépresseur de la suppression du sommeil paradoxal.",
           "preuve": "quasi_prouve",
           "refs": [
-            "cusack1994",
-            "wander1986"
+            "sonntag1996",
+            "wolf2001",
+            "cusack1994"
           ]
         },
         {
@@ -3361,9 +3362,10 @@
         {
           "domaine": "humeur",
           "sens": "hausse",
-          "texte": "Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9.",
+          "texte": "Efficacité antidépressive réelle, et c'est l'exception qui met à l'épreuve la règle monoaminergique : en comparaison directe avec l'imipramine sur quatre semaines, les deux ont amélioré la dépression aussi vite, alors que la trimipramine n'inhibe pas la recapture et n'écrase pas le sommeil paradoxal. Elle baissait en revanche le cortisol nocturne, d'où l'hypothèse d'une action sur l'axe corticotrope, non démontrée. Preuve ancienne et de petit effectif : elle est absente du réseau de Cipriani, l'effet de classe des tricycliques vaut RR 1,24 contre placebo, NNT médian 9.",
           "preuve": "quasi_prouve",
           "refs": [
+            "sonntag1996",
             "arroll2009"
           ]
         },
@@ -3378,7 +3380,7 @@
           ]
         }
       ],
-      "a_retenir": "Prescrite comme antidépresseur, elle agit surtout comme un antihistaminique puissant : si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule."
+      "a_retenir": "Le contre-exemple utile. Elle n'inhibe pas la recapture, elle n'écrase pas le sommeil paradoxal, et elle marche quand même : la classe « antidépresseur » est définie par l'indication, pas par le mécanisme. En pratique c'est un antihistaminique puissant avec une touche de blocage D2, et si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule."
     },
     {
       "id": "doxepine",
@@ -4760,6 +4762,20 @@
       "citation": "Boyer P, Lecrubier Y, Stalla-Bourdillon A, Fleurot O. Amisulpride versus amineptine and placebo for the treatment of dysthymia. Neuropsychobiology. 1999;39(1):25-32.",
       "doi": "10.1159/000026556",
       "pmid": "9892856",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "sonntag1996": {
+      "citation": "Sonntag A, Rothe B, Guldner J, Yassouridis A, Holsboer F, Steiger A. Trimipramine and imipramine exert different effects on the sleep EEG and on nocturnal hormone secretion during treatment of major depression. Depression. 1996;4(1):1-13.",
+      "doi": "10.1002/(SICI)1522-7162(1996)4:1<1::AID-DEPR1>3.0.CO;2-S",
+      "pmid": "9160649",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "wolf2001": {
+      "citation": "Wolf R, Dykierek P, Gattaz WF, et al. Differential effects of trimipramine and fluoxetine on sleep in geriatric depression. Pharmacopsychiatry. 2001;34(2):60-5.",
+      "doi": "10.1055/s-2001-15183",
+      "pmid": "11302565",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }

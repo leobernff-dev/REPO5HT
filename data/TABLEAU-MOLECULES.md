@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 56 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 58 références.
 
 ## Comment lire le tableau
 
@@ -938,7 +938,7 @@ La molécule fondatrice. Inhibition mixte du SERT et du NET, l'équilibre se dé
 ### Trimipramine
 *Antidépresseur tricyclique atypique*
 
-Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocage H1, muscarinique, 5-HT2A et, fait rare pour un antidépresseur, D2 : en pratique un sédatif d'architecture presque neuroleptique.
+Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocage H1, muscarinique, 5-HT2A et, fait rare pour un antidépresseur, D2 : en pratique un sédatif d'architecture presque neuroleptique, dont l'effet thymique reste inexpliqué.
 
 **France.** Commercialisée (SURMONTIL).
 
@@ -964,14 +964,14 @@ Le tricyclique qui n'inhibe presque pas la recapture. Son action tient au blocag
 
 **Effets cliniques.**
 
-- ↑ **sommeil** — Effet hypnotique rapide, par H1 et 5-HT2A ; particularité connue de respecter l'architecture du sommeil paradoxal. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **sommeil** — Effet hypnotique rapide par H1 et 5-HT2A, et surtout le seul antidépresseur qui n'écrase pas le sommeil paradoxal : il l'augmente, avec le sommeil lent profond. La fluoxétine allonge la latence du sommeil paradoxal et en réduit la part, la trimipramine ne touche à rien de tout cela et améliore quand même l'humeur. C'est l'argument qui sépare l'effet antidépresseur de la suppression du sommeil paradoxal. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **appetit** — Prise de poids, d'origine H1. *(démontré chez l'humain)*
 - ↓ **digestif** — Constipation et bouche sèche anticholinergiques. *(démontré chez l'humain)*
 - ↓ **cognition** — Sédation diurne et trouble attentionnel. *(démontré chez l'humain)*
-- ↑ **humeur** — Efficacité antidépressive de classe des tricycliques : RR 1,24 contre placebo en médecine générale, NNT médian 9. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **humeur** — Efficacité antidépressive réelle, et c'est l'exception qui met à l'épreuve la règle monoaminergique : en comparaison directe avec l'imipramine sur quatre semaines, les deux ont amélioré la dépression aussi vite, alors que la trimipramine n'inhibe pas la recapture et n'écrase pas le sommeil paradoxal. Elle baissait en revanche le cortisol nocturne, d'où l'hypothèse d'une action sur l'axe corticotrope, non démontrée. Preuve ancienne et de petit effectif : elle est absente du réseau de Cipriani, l'effet de classe des tricycliques vaut RR 1,24 contre placebo, NNT médian 9. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↓ **anxiete** — Anxiolyse et sédation d'emblée, par H1, alpha1 et 5-HT2A, sans la phase d'activation des ISRS. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
-> **À retenir.** Prescrite comme antidépresseur, elle agit surtout comme un antihistaminique puissant : si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule.
+> **À retenir.** Le contre-exemple utile. Elle n'inhibe pas la recapture, elle n'écrase pas le sommeil paradoxal, et elle marche quand même : la classe « antidépresseur » est définie par l'indication, pas par le mécanisme. En pratique c'est un antihistaminique puissant avec une touche de blocage D2, et si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule.
 
 ### Doxépine
 *Antidépresseur tricyclique, antihistaminique de référence*
@@ -1300,6 +1300,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `sanchez2015` Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57. [DOI](https://doi.org/10.1016/j.pharmthera.2014.07.001) *(résumé seulement (non lu en entier))*
 - `schotte1996` Schotte A, Janssen PF, Gommeren W, et al. Risperidone compared with new and reference antipsychotic drugs: in vitro and in vivo receptor binding. Psychopharmacology (Berl). 1996;124(1-2):57-73. [DOI](https://doi.org/10.1007/BF02245606) *(résumé seulement (non lu en entier))*
 - `slemmer2000` Slemmer JE, Martin BR, Damaj MI. Bupropion is a nicotinic antagonist. J Pharmacol Exp Ther. 2000;295(1):321-7. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10991997/) *(résumé)* — Pas de DOI : identifié par son PMID.
+- `sonntag1996` Sonntag A, Rothe B, Guldner J, Yassouridis A, Holsboer F, Steiger A. Trimipramine and imipramine exert different effects on the sleep EEG and on nocturnal hormone secretion during treatment of major depression. Depression. 1996;4(1):1-13. [DOI](https://doi.org/10.1002/%28SICI%291522-7162%281996%294:1<1::AID-DEPR1>3.0.CO;2-S) *(résumé seulement (non lu en entier))*
 - `stahl2004` Stahl SM, Pradko JF, Haight BR, Modell JG, Rockett CB, Learned-Coughlin S. A review of the neuropharmacology of bupropion, a dual norepinephrine and dopamine reuptake inhibitor. Prim Care Companion J Clin Psychiatry. 2004;6(4):159-66. [DOI](https://doi.org/10.4088/pcc.v06n0403) *(résumé)* — Revue cofinancée par le fabricant (GlaxoSmithKline) : les données de liaison qu'elle reprend sont confirmées par Cusack 1994 et Wander 1986.
 - `stahl2009` Stahl SM. Mechanism of action of trazodone: a multifunctional drug. CNS Spectr. 2009;14(10):536-46. [DOI](https://doi.org/10.1017/s1092852900024020) *(non lu (résumé non disponible dans la notice PubMed) — citée pour la pharmacologie dose-dépendante de la trazodone, point également couvert par Cuomo 2019)*
 - `thase2015` Thase ME, Youakim JM, Skuban A, et al. Efficacy and safety of adjunctive brexpiprazole 2 mg in major depressive disorder: a phase 3, randomized, placebo-controlled study in patients with inadequate response to antidepressants. J Clin Psychiatry. 2015;76(9):1224-31. [DOI](https://doi.org/10.4088/JCP.14m09688) *(résumé)*
@@ -1310,6 +1311,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `wesolowska2006` Wesołowska A, Nikiforuk A, Stachowicz K. Potential anxiolytic and antidepressant effects of the selective 5-HT7 receptor antagonist SB 269970 after intrahippocampal administration to rats. Eur J Pharmacol. 2006;553(1-3):185-90. [DOI](https://doi.org/10.1016/j.ejphar.2006.09.064) *(résumé seulement (non lu en entier))*
 - `westenberg1999` Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8. [PubMed](https://pubmed.ncbi.nlm.nih.gov/10446734/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
 - `williams2004` Williams JM, Steketee JD. Characterization of dopamine transport in crude synaptosomes prepared from rat medial prefrontal cortex. J Neurosci Methods. 2004;137(2):161-5. [DOI](https://doi.org/10.1016/j.jneumeth.2004.02.022) *(résumé seulement (non lu en entier))*
+- `wolf2001` Wolf R, Dykierek P, Gattaz WF, et al. Differential effects of trimipramine and fluoxetine on sleep in geriatric depression. Pharmacopsychiatry. 2001;34(2):60-5. [DOI](https://doi.org/10.1055/s-2001-15183) *(résumé seulement (non lu en entier))*
 - `wood2001` Wood MD, Reavill C, Trail B, et al. SB-243213; a selective 5-HT2C receptor inverse agonist with improved anxiolytic profile. Neuropharmacology. 2001;41(2):186-99. [DOI](https://doi.org/10.1016/s0028-3908%2801%2900054-5) *(résumé seulement (non lu en entier))*
 - `yatham2018` Yatham LN, Kennedy SH, Parikh SV, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. Bipolar Disord. 2018;20(2):97-170. [DOI](https://doi.org/10.1111/bdi.12609) *(résumé)*
 
