@@ -777,7 +777,7 @@ function anxiete(brut) {
 
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
-  let h = '';
+  let h = '', gaba = '';
   if (Math.abs(f) > 0.06) {
     const pose = f > 0, o = Math.min(1, Math.abs(f)).toFixed(2);
     const sous = pose ? ['frein actif', 'frein qui se lève', 'frein presque levé'][state.t] : 'frein bloqué d\u2019emblée';
@@ -790,6 +790,17 @@ function renderDynamique() {
   if (Math.abs(cr.da) > 1.5 || Math.abs(cr.na) > 1.5) {
     h += `<text x="204" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#8d97b4">5-HT2C</text>`
       + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
+    // Demandé par Leo : le trait entre le GABA et DA / NA doit DIRE ce que fait l'interneurone.
+    // Le sens est pris sur le même calcul que les flèches, jamais sur un autre, pour qu'il ne
+    // puisse pas annoncer l'inverse de ce qu'elles montrent.
+    const sens = Math.abs(cr.da) >= Math.abs(cr.na) ? cr.da : cr.na;
+    const freine = sens < 0;
+    const gtxt = freine ? 'le GABA freine' : 'le GABA ne freine plus';
+    // fond plein : la flèche ambre de la voie dopaminergique passe juste là quand le 2C est bloqué
+    const gw = gtxt.length * 6.3 + 16;
+    gaba = `<g><rect x="${312 - gw / 2}" y="413" width="${gw}" height="19" rx="6" fill="#0e1322"/>
+      <text x="312" y="427" text-anchor="middle" font-size="11.5" font-weight="700"
+        fill="${freine ? '#ff6b61' : '#7fe3ff'}">${gtxt}</text></g>`;
   }
   $('#dyn').innerHTML = h;
   // le nombre de billes de sérotonine dans la fente suit la quantité disponible
@@ -881,6 +892,8 @@ function renderDynamique() {
     ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c')}
     ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8')}`;
   $('#dyn').innerHTML += t;
+  // en dernier, pour passer par-dessus la flèche ambre de la voie dopaminergique
+  if (gaba) $('#dyn').innerHTML += gaba;
 }
 
 function renderNodes() {
