@@ -109,6 +109,15 @@ b.v{color:var(--ink);font-weight:600}
 .hm b{color:var(--ink);font-weight:600}
 details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font-size:14px;color:var(--dim)}
+.nacards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:4px}
+.nac{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.nac h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.nac .st{display:inline-block;margin:6px 0 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;border-radius:999px;padding:3px 9px}
+.nac p{margin:0 0 9px;font-size:13.5px;color:var(--dim);line-height:1.5}
+.nac p b{color:var(--ink);font-weight:600}
+.nac .ret{margin:10px 0 0;padding:9px 11px;border-radius:10px;font-size:13px;color:var(--ink);background:#ffffff0a;border-left:3px solid currentColor}
+.ucourbe{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.ucourbe p{font-size:14px;color:var(--dim);line-height:1.6;margin:0 0 14px}
 .refs{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--faint)}
 .refs li{margin-bottom:8px}
 .refs a{color:var(--ht)}
@@ -210,6 +219,18 @@ footer p{max-width:74ch}
 </section>
 
 <section class="wrap" id="detail" hidden></section>
+
+<section class="wrap" id="na">
+  <h2 id="na-t"></h2>
+  <p class="sub" id="na-i"></p>
+  <div class="nacards" id="na-c"></div>
+  <div class="ucourbe">
+    <h3 style="margin:0 0 10px;font-size:18px" id="na-ut"></h3>
+    <p id="na-ux"></p>
+    <svg id="na-u" viewBox="0 0 660 290" role="img" aria-label="Courbe en U inversé du tonus noradrénergique"></svg>
+  </div>
+  <ul class="refs" id="na-r"></ul>
+</section>
 
 <section class="wrap">
   <h2>Tout le modèle sur une page</h2>
@@ -673,7 +694,7 @@ function anxiete(brut) {
 
   // un agoniste partiel compte à demi : c'est le cas de la buspirone et de l'aripiprazole
   add(3.5 * (act('1a-post', 'stimulation', false) + 0.5 * act('1a-post', 'modulation', false)) * kChron,
-    '5-HT1A postsynaptique', retient);
+    '5-HT1A postsynaptique stimulé', retient);
   add(3 * act('2c', 'blocage'), '5-HT2C bloqué', retient);
   add(1.5 * act('2a', 'blocage'), '5-HT2A bloqué', retient);
   add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
@@ -768,13 +789,13 @@ function renderDynamique() {
   const sens = an.v > 1 ? ['#ff5a6e', 'au total : anxiété plutôt augmentée']
     : an.v < -1 ? ['#12c99a', 'au total : anxiété plutôt diminuée']
       : ['#8d97b4', 'au total : anxiété peu modifiée'];
-  const colonne = (x, titre, liste, col, fleche) => {
+  const colonne = (x, titre, liste, col) => {
     let g = `<text x="${x}" y="586" font-size="9.5" font-weight="800" fill="${col}">${esc(titre)}</text>`;
     if (!liste.length) return g + `<text x="${x}" y="602" font-size="10" fill="#4e5775">rien ici</text>`;
     // la colonne ne doit jamais déborder de la bande : un libellé long se réduit
     return g + liste.slice(0, 5).map((n, i) => {
-      const fz = Math.max(8, Math.min(10, 158 / ((n.length + 2) * 0.52)));
-      return `<text x="${x}" y="${602 + i * 14}" font-size="${fz.toFixed(1)}" fill="${col}">${fleche} ${esc(n)}</text>`;
+      const fz = Math.max(8, Math.min(10, 158 / (n.length * 0.52)));
+      return `<text x="${x}" y="${602 + i * 14}" font-size="${fz.toFixed(1)}" fill="${col}">${esc(n)}</text>`;
     }).join('');
   };
   t += `<text x="${X0}" y="596" font-size="9.5" fill="#12c99a" font-weight="700">\u2190 moins anxieux</text>
@@ -785,8 +806,8 @@ function renderDynamique() {
     <circle cx="${pos}" cy="607" r="7" fill="${sens[0]}" stroke="#0b1020" stroke-width="2"/>
     <text x="${X0}" y="645" font-size="11.5" font-weight="800" fill="${sens[0]}">${sens[1]}</text>
     <text x="${X0}" y="658" font-size="9.5" fill="#6e7691">${state.t === 0 ? 'premiers jours : les stimulations 5-HT2 et 5-HT3 comptent à plein, le 5-HT1A pas encore' : state.t === 1 ? 'deux semaines : elles s\u2019amortissent, le 5-HT1A postsynaptique prend le relais' : 'quatre à six semaines : le 5-HT1A postsynaptique l\u2019emporte, lui ne se désensibilise pas'}</text>
-    ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c', '\u2191')}
-    ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8', '\u2193')}`;
+    ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c')}
+    ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8')}`;
   $('#dyn').innerHTML += t;
 }
 
@@ -834,6 +855,59 @@ function renderMatrix() {
     `<tr><td class="r">${esc(r.sigle)}<small>${esc(r.site)}</small></td><td>${line(r.agoniste)}</td><td>${line(r.antagoniste)}</td></tr>`).join('');
 }
 
+// Les récepteurs noradrénergiques ne sont pas dans le modèle 5-HT, mais sans eux
+// on ne comprend ni le verrou alpha1 ni l'inversion du signe clinique dans le temps.
+function renderNoradrenergiques() {
+  const n = DATA.noradrenergiques; if (!n) return;
+  const COL = { 'alpha2': '#ff6ec7', 'alpha2A': '#12c99a', 'alpha1': '#ff5a6e' };
+  $('#na-t').textContent = n.titre;
+  $('#na-i').textContent = n.intro;
+  $('#na-c').innerHTML = n.cartes.map(c => {
+    const col = COL[c.sigle] || 'var(--na)';
+    return `<div class="nac" style="color:${col}">
+      <h3 style="color:${col}">${esc(c.sigle)}</h3>
+      <span class="st" style="background:${col}1f;color:${col}">${esc(c.site)}</span>
+      <p><b>Où.</b> ${esc(c.localisation)}</p>
+      <p><b>Ce qu'il fait.</b> ${esc(c.role)}</p>
+      <p><b>Stimulé.</b> ${esc(c.stimule)}</p>
+      <p><b>Bloqué.</b> ${esc(c.bloque)}</p>
+      <div class="ret">${esc(c.retenir)}</div></div>`;
+  }).join('');
+  $('#na-ut').textContent = n.courbe.titre;
+  $('#na-ux').textContent = n.courbe.texte;
+  // La courbe : un U inversé, dont le sommet est l'alpha2A et la branche droite l'alpha1.
+  const X0 = 58, X1 = 622, Y0 = 232, H = 164;
+  const fx = u => X0 + u * (X1 - X0);
+  const fy = u => Y0 - H * Math.exp(-Math.pow((u - 0.5) / 0.26, 2));
+  let dpath = '';
+  for (let i = 0; i <= 80; i++) { const u = i / 80; dpath += (i ? 'L' : 'M') + fx(u).toFixed(1) + ' ' + fy(u).toFixed(1); }
+  const ZC = ['#8d97b4', '#12c99a', '#ff5a6e'];
+  $('#na-u').innerHTML = `
+    <defs><linearGradient id="ug" x1="0" x2="1"><stop offset="0" stop-color="#8d97b4"/>
+      <stop offset="0.5" stop-color="#12c99a"/><stop offset="1" stop-color="#ff5a6e"/></linearGradient></defs>
+    <line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="#242c42" stroke-width="1.5"/>
+    <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="46" stroke="#242c42" stroke-width="1.5"/>
+    <text x="${X0 + 8}" y="56" font-size="11" fill="#6e7691">\u2191 fonction préfrontale</text>
+    <text x="${X1}" y="${Y0 + 20}" text-anchor="end" font-size="11" fill="#6e7691">tonus noradrénergique \u2192</text>
+    <path d="${dpath}" fill="none" stroke="url(#ug)" stroke-width="3" stroke-linecap="round"/>
+    ${n.courbe.zones.map((z, i) => {
+      const x = fx(z.x), y = fy(z.x), c = ZC[i];
+      const anc = i === 0 ? 'start' : i === 2 ? 'end' : 'middle';
+      const tx = i === 0 ? X0 : i === 2 ? X1 : x;
+      return `<line x1="${x}" y1="${y}" x2="${x}" y2="${Y0}" stroke="${c}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+        <circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#0b1020" stroke-width="2"/>
+        <text x="${tx}" y="${Y0 + 40}" text-anchor="${anc}" font-size="13" font-weight="800" fill="${c}">${esc(z.titre)}</text>
+        <text x="${tx}" y="${Y0 + 56}" text-anchor="${anc}" font-size="11.5" font-weight="600" fill="${c}">${esc(z.recepteur)}</text>`;
+    }).join('')}`;
+  $('#na-u').setAttribute('viewBox', '0 0 680 ' + (Y0 + 66));
+  const zl = n.courbe.zones.map((z, i) =>
+    `<div style="flex:1;min-width:190px;border-top:3px solid ${ZC[i]};padding-top:9px;font-size:13px;color:var(--dim);line-height:1.45">${esc(z.clinique)}</div>`).join('');
+  $('#na-u').insertAdjacentHTML('afterend',
+    `<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">${zl}</div>`);
+  $('#na-r').innerHTML = n.references.map(r =>
+    `<li>${esc(r.citation)} <a href="https://doi.org/${esc(r.doi)}">doi</a></li>`).join('');
+}
+
 function draw() {
   $('#tps-l').textContent = TL[state.t];
   $('#svgnote').textContent = state.mode === 'molecule'
@@ -852,7 +926,7 @@ function boot(d, med) {
   $('#legend').innerHTML = Object.values(DOM).map(v =>
     `<span class="chip"><span class="dot" style="background:${v.couleur}"></span>${esc(v.nom)}</span>`).join('');
   $('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });
-  renderMatrix(); draw();
+  renderMatrix(); renderNoradrenergiques(); draw();
   $('#app').hidden = false;
   addEventListener('claude:export', e => e.detail.setRows('#mx', DATA.recepteurs.map(r => ({
     'Récepteur': r.sigle + ' — ' + r.site,

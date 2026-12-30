@@ -864,5 +864,115 @@
         ]
       }
     }
-  ]
+  ],
+  "noradrenergiques": {
+    "titre": "Les récepteurs de la noradrénaline, et la courbe en U",
+    "intro": "La noradrénaline n'a pas un effet, elle en a trois, selon le récepteur qui la reçoit et selon qu'il est sur le neurone qui la libère ou sur celui qui l'écoute. C'est la même distinction que pour le 5-HT1A, et elle explique qu'une même hausse soit anxiogène le premier jour et anxiolytique six semaines plus tard.",
+    "cartes": [
+      {
+        "sigle": "alpha2",
+        "site": "Autorécepteur, présynaptique",
+        "couplage": "Gi",
+        "localisation": "Corps cellulaire des neurones du locus coeruleus et terminaisons noradrénergiques. Également en hétérorécepteur sur les terminaisons sérotoninergiques.",
+        "role": "C'est le frein du neurone sur lui-même. La noradrénaline libérée revient sur son propre autorécepteur et coupe la libération suivante. Le stimuler calme le système, le bloquer l'emballe.",
+        "stimule": "Clonidine et dexmédétomidine : sédation, baisse de la pression artérielle, atténuation du syndrome de sevrage. L'effet vient surtout de l'autorécepteur du locus coeruleus.",
+        "bloque": "Mirtazapine et miansérine : le frein est levé, la libération de noradrénaline ET de sérotonine augmente, sans toucher au transporteur. C'est tout leur mécanisme. La yohimbine fait la même chose brutalement : attaques de panique répondant aux critères du DSM-III chez 37 des 68 patients paniqueurs d'une série, contre un seul des 20 sujets sains.",
+        "retenir": "Bloquer cet autorécepteur-ci AUGMENTE la noradrénaline. Ne pas le confondre avec l'alpha2A postsynaptique, dont la stimulation diminue l'anxiété.",
+        "refs": [
+          "charney1987",
+          "deboer1996"
+        ]
+      },
+      {
+        "sigle": "alpha2A",
+        "site": "Postsynaptique, cortex préfrontal",
+        "couplage": "Gi",
+        "localisation": "Épines dendritiques des neurones pyramidaux du cortex préfrontal, sur les réseaux qui maintiennent une représentation en mémoire de travail.",
+        "role": "C'est le bras utile de la noradrénaline. Son occupation ferme les canaux HCN de l'épine, ce qui renforce les connexions du réseau préfrontal et donc le contrôle descendant sur l'amygdale. C'est le sommet de la courbe en U.",
+        "stimule": "Guanfacine et clonidine : amélioration de l'attention soutenue et de la mémoire de travail, et atténuation de la réactivité émotionnelle. C'est aussi par là que passe une noradrénaline modérée et installée, sous IRSNa ou sous psychostimulant à dose juste.",
+        "bloque": "Pas d'usage psychiatrique recherché : le bloquer dégrade la fonction préfrontale.",
+        "retenir": "Même famille que l'autorécepteur, effet opposé. Stimulé, il diminue l'anxiété et améliore l'attention.",
+        "refs": [
+          "arnsten2007"
+        ]
+      },
+      {
+        "sigle": "alpha1",
+        "site": "Postsynaptique",
+        "couplage": "Gq",
+        "localisation": "Amygdale et noyau du lit de la strie terminale, cortex préfrontal, muscle lisse vasculaire.",
+        "role": "C'est le récepteur de l'alarme. Il a une affinité plus basse que l'alpha2A : il ne s'engage qu'aux concentrations élevées, c'est-à-dire sous stress ou lors d'une montée brutale. Son occupation éteint la décharge préfrontale et renforce l'amygdale, l'inverse exact de l'alpha2A. C'est la branche descendante de la courbe en U.",
+        "stimule": "Pas de médicament psychiatrique agoniste. En pratique, c'est le stress, la yohimbine, et la première semaine d'un traitement noradrénergique qui l'engagent.",
+        "bloque": "Prazosine dans les cauchemars du stress post-traumatique : deux essais croisés contre placebo positifs, mais le grand essai coopératif de 304 vétérans est négatif sur les trois critères principaux, donc l'indication reste discutée. Le blocage alpha1 des tricycliques et de nombreux antipsychotiques explique leur hypotension orthostatique, leur sédation, et une part de leur anxiolyse : la noradrénaline libérée ne passe plus.",
+        "retenir": "C'est le verrou du modèle : une molécule peut libérer beaucoup de noradrénaline et n'en faire passer aucune, ce qui se lit sur le schéma quand les billes montent et que la jauge ne bouge pas.",
+        "refs": [
+          "raskind2003",
+          "raskind2018",
+          "taylor2008"
+        ]
+      }
+    ],
+    "courbe": {
+      "titre": "Pourquoi la même hausse est anxiogène puis anxiolytique",
+      "texte": "La relation entre tonus noradrénergique et fonction préfrontale n'est pas une droite, c'est un U inversé, et les deux branches ne passent pas par le même récepteur. En dessous de l'optimum, rien n'est engagé : fatigue, distractibilité, c'est l'état de la dépression et de l'endormissement. À l'optimum, l'alpha2A préfrontal, de haute affinité, est occupé : le réseau tient, le contrôle descendant sur l'amygdale est le meilleur. Au-delà, la concentration atteint l'alpha1 et les récepteurs bêta, de plus basse affinité : la décharge préfrontale s'éteint, l'amygdale reprend la main, et on bascule en mode alarme. D'où le fait clinique qui déroute : un IRSNa est de première intention dans l'anxiété généralisée tout en donnant de la nervosité la première semaine. La montée brutale passe à droite du sommet, le tonus installé revient dessus.",
+      "zones": [
+        {
+          "x": 0.14,
+          "titre": "Trop peu",
+          "recepteur": "rien d'engagé",
+          "clinique": "Fatigue, inattention, distractibilité. Dépression, endormissement."
+        },
+        {
+          "x": 0.5,
+          "titre": "Optimum",
+          "recepteur": "alpha2A postsynaptique",
+          "clinique": "Attention soutenue, contrôle du cortex sur l'amygdale. Guanfacine, IRSNa installé, psychostimulant à dose juste."
+        },
+        {
+          "x": 0.88,
+          "titre": "Trop, et d'un coup",
+          "recepteur": "alpha1 et bêta",
+          "clinique": "Décharge préfrontale éteinte, amygdale renforcée. Stress, yohimbine, première semaine d'IRSNa, forte dose de psychostimulant."
+        }
+      ]
+    },
+    "references": [
+      {
+        "id": "charney1987",
+        "doi": "10.1176/ajp.144.8.1030",
+        "pmid": "3300391",
+        "citation": "Charney DS, Woods SW, Goodman WK, Heninger GR. Neurobiological mechanisms of panic anxiety: biochemical and behavioral correlates of yohimbine-induced panic attacks. Am J Psychiatry. 1987;144(8):1030-6."
+      },
+      {
+        "id": "deboer1996",
+        "doi": "10.1016/0028-3908(96)00044-5",
+        "pmid": "8930320",
+        "citation": "de Boer T. The pharmacologic profile of mirtazapine. J Clin Psychiatry. 1996;57 Suppl 4:19-25."
+      },
+      {
+        "id": "arnsten2007",
+        "doi": "10.1093/cercor/bhm033",
+        "pmid": "17434905",
+        "citation": "Arnsten AFT. Catecholamine and second messenger influences on prefrontal cortical networks of « representational knowledge »: a rational bridge between genetics and the symptoms of mental illness. Cereb Cortex. 2007;17 Suppl 1:i6-15."
+      },
+      {
+        "id": "raskind2003",
+        "doi": "10.1176/appi.ajp.160.2.371",
+        "pmid": "12562588",
+        "citation": "Raskind MA, Peskind ER, Kanter ED, et al. Reduction of nightmares and other PTSD symptoms in combat veterans by prazosin: a placebo-controlled study. Am J Psychiatry. 2003;160(2):371-3."
+      },
+      {
+        "id": "taylor2008",
+        "doi": "10.1016/j.biopsych.2007.07.001",
+        "pmid": "17868655",
+        "citation": "Taylor FB, Martin P, Thompson C, et al. Prazosin effects on objective sleep measures and clinical symptoms in civilian trauma posttraumatic stress disorder: a placebo-controlled study. Biol Psychiatry. 2008;63(6):629-32."
+      },
+      {
+        "id": "raskind2018",
+        "doi": "10.1056/NEJMoa1507598",
+        "pmid": "29414272",
+        "citation": "Raskind MA, Peskind ER, Chow B, et al. Trial of prazosin for post-traumatic stress disorder in military veterans. N Engl J Med. 2018;378(6):507-17."
+      }
+    ]
+  }
 }
