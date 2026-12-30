@@ -366,6 +366,16 @@ const sigleDe = id => {
   return r.sigle + (id === '1a-auto' ? ' auto' : id === '1a-post' ? ' post' : id === '1b' ? ' terminal' : '');
 };
 
+// Le 5-HT1A postsynaptique a son OPTIMUM de concentration, comme la noradrénaline a son U inversé.
+// Appliqué localement dans le cortex, un agoniste monte la dopamine à 3 µM et la FAIT BAISSER à 30 µM
+// (Díaz-Mataix 2005). Le curseur de dose ne doit donc pas faire croître cet apport sans fin : au-delà
+// de l'optimum il s'aplatit. On ne l'INVERSE pas, parce que la démonstration porte sur une
+// concentration locale et non sur une dose clinique — par voie générale, l'agoniste montait la
+// dopamine à toutes les doses testées. C'est un plafond, pas un renversement : la règle du curseur
+// (la dose amplifie, elle ne renverse jamais un sens) reste tenue.
+const OPT1A = 0.67;
+const plafond1A = s => Math.min(s, OPT1A + (s - OPT1A) * 0.25);
+
 // parts, s'il est fourni, reçoit le détail : quelle cible apporte quoi.
 function nt(brut, parts) {
   const sum = { ht: 0, da: 0, na: 0 };
@@ -380,7 +390,9 @@ function nt(brut, parts) {
     const m = MOLS[state.mol];
     profil(m).forEach(x => {
       if (!x.effN || x.sens_fonctionnel === 'aucun') return;
-      add(ntFor(x.recepteur, x.sens_fonctionnel, x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1)),
+      let sc = x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1);
+      if (x.recepteur === '1a-post' && x.sens_fonctionnel === 'stimulation') sc = plafond1A(sc);
+      add(ntFor(x.recepteur, x.sens_fonctionnel, sc),
         sigleDe(x.recepteur) + ' ' + (SENSM[x.sens_fonctionnel] || ''));
     });
     const hc = horsCompte(m);

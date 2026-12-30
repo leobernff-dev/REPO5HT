@@ -87,8 +87,8 @@ Aucune action directe sur les récepteurs 5-HT : tout passe par la hausse de 5-H
 **Effets cliniques.**
 
 - ↑ **humeur** — Effet antidépresseur retardé de deux à quatre semaines, le temps que l'autorécepteur 1A se désensibilise. *(démontré chez l'humain)*
-- ↑ **anxiete** — Aggravation transitoire de l'anxiété les premiers jours, d'origine 5-HT2C. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
-- ↓ **anxiete** — Effet anxiolytique à moyen terme, via 5-HT1A postsynaptique. *(démontré chez l'humain)*
+- ↑ **anxiete** — Aggravation transitoire de l'anxiété les premiers jours. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **anxiete** — Effet anxiolytique à moyen terme, qui s'installe en quelques semaines. *(démontré chez l'humain)*
 - ↓ **sommeil** — Insomnie et baisse du sommeil lent profond par stimulation 5-HT2A. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 - ↑ **digestif** — Nausées initiales par stimulation 5-HT3. *(démontré chez l'humain)*
 - ↓ **sexualite** — Baisse de la libido et anorgasmie, attribuées à la stimulation 5-HT2A et à l'inhibition des voies DA. *(démontré chez l'humain)*
@@ -139,7 +139,7 @@ ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent
 **Effets cliniques.**
 
 - ↓ **appetit** — Plutôt neutre ou amaigrissant, à la différence de la paroxétine. *(démontré chez l'humain)*
-- ↑ **anxiete** — Profil activant, avec une anxiété initiale fréquente, médiée par 5-HT2C. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **anxiete** — Profil activant, avec une anxiété initiale fréquente. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Le plus « activant » des ISRS ; l'antagonisme 5-HT2C est un argument pharmacologique, pas une propriété dominante aux doses usuelles.
 
