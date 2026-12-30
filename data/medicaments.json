@@ -142,7 +142,8 @@
           "note": "Mécanisme primaire unique ; tout le profil réceptoriel en découle.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -154,7 +155,8 @@
           "refs": [
             "celada2013"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "SERT → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -164,7 +166,8 @@
           "refs": [
             "bagdy2001"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "SERT → 5-HT2A, 5-HT2C et 5-HT3"
         },
         {
           "domaine": "anxiete",
@@ -174,7 +177,8 @@
           "refs": [
             "celada2013"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "SERT → 5-HT1A postsynaptique"
         },
         {
           "domaine": "sommeil",
@@ -183,7 +187,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "david2016"
-          ]
+          ],
+          "via": "SERT → 5-HT2A"
         },
         {
           "domaine": "digestif",
@@ -193,7 +198,8 @@
           "refs": [
             "sanchez2015"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "SERT → 5-HT3 digestif"
         },
         {
           "domaine": "sexualite",
@@ -202,7 +208,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "SERT → 5-HT2A"
         }
       ],
       "a_retenir": "L'ISRS est un agoniste indirect non sélectif : il ne choisit pas ses récepteurs, et le rétrocontrôle 1A impose le délai d'action."
@@ -229,7 +236,8 @@
           "note": "Très forte sélectivité ; peu d'affinité pour les récepteurs aminergiques.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -240,7 +248,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT → 5-HT1A postsynaptique"
         }
       ],
       "a_retenir": "Le profil de référence pour comprendre ce que fait la 5-HT seule, sans modulation réceptorielle."
@@ -290,7 +299,8 @@
           "note": "Demi-vie longue, avec un métabolite actif : pas de syndrome d'arrêt.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -301,7 +311,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "5-HT2C bloqué"
         },
         {
           "domaine": "anxiete",
@@ -311,7 +322,8 @@
           "refs": [
             "bagdy2001"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "SERT → 5-HT2A et 5-HT2C"
         }
       ],
       "a_retenir": "Le plus « activant » des ISRS ; l'antagonisme 5-HT2C est un argument pharmacologique, pas une propriété dominante aux doses usuelles."
@@ -338,7 +350,8 @@
           "note": "Affinité la plus élevée de la classe.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -350,7 +363,8 @@
             "owens1997",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "M1",
@@ -359,7 +373,8 @@
           "note": "Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "m"
         }
       ],
       "effets_cliniques": [
@@ -370,7 +385,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "M bloqué et 5-HT2C"
         },
         {
           "domaine": "sexualite",
@@ -379,7 +395,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT → 5-HT2A"
         }
       ],
       "a_retenir": "« ISRS sélectif » est inexact pour la paroxétine : NET et M1 expliquent sa tolérance particulière."
@@ -406,7 +423,8 @@
           "note": "Profil de classe.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "DAT",
@@ -415,7 +433,8 @@
           "note": "Inhibition faible, parfois invoquée pour son profil légèrement activant.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "dat"
         }
       ],
       "effets_cliniques": [
@@ -426,7 +445,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT → 5-HT3 digestif"
         }
       ],
       "a_retenir": "Profil de classe, bonne tolérance cardiaque, diarrhée caractéristique."
@@ -454,7 +474,8 @@
           "note": "Forte affinité.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -466,7 +487,8 @@
             "owens1997",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         }
       ],
       "effets_cliniques": [
@@ -477,7 +499,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT puis NET → 5-HT1A postsynaptique"
         }
       ],
       "a_retenir": "« Double action » seulement à dose suffisante : en deçà, c'est un ISRS."
@@ -532,7 +555,7 @@
       ],
       "hors_modele": [
         {
-          "cible": "SERT et NET",
+          "cible": "SERT",
           "action": "inhibiteur",
           "intensite": 3,
           "note": "Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
@@ -541,7 +564,21 @@
             "owens1997",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "sert"
+        },
+        {
+          "cible": "NET",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline.",
+          "refs": [
+            "cass1995",
+            "owens1997",
+            "wayment2001",
+            "williams2004"
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -550,7 +587,8 @@
           "note": "Sédation et prise de poids.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -559,7 +597,8 @@
           "note": "Effets anticholinergiques, confusion chez le sujet âgé.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha1",
@@ -568,7 +607,8 @@
           "note": "Hypotension orthostatique, chutes.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -580,7 +620,8 @@
           "refs": [
             "owens1997",
             "kroeze2003"
-          ]
+          ],
+          "via": "H1, alpha1 et 5-HT2A bloqués"
         },
         {
           "domaine": "appetit",
@@ -589,7 +630,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "humeur",
@@ -600,7 +642,8 @@
             "cipriani2018",
             "celada2013",
             "wayment2001"
-          ]
+          ],
+          "via": "SERT et NET → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -610,7 +653,8 @@
           "refs": [
             "rickels1993",
             "baldwin2014"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués, avec le 5-HT2A"
         }
       ],
       "a_retenir": "Un ISRS plus un antagoniste 5-HT2A : même renforcement sérotoninergique, tolérance opposée sur le sommeil et la sexualité, au prix des effets H1, M1 et alpha1."
@@ -657,7 +701,7 @@
           "action": "antagoniste",
           "intensite": 3,
           "sens_fonctionnel": "blocage",
-          "note": "Blocage puissant : augmentation du sommeil lent profond, absence d'akathisie et d'anorgasmie.",
+          "note": "Blocage puissant : augmentation du sommeil lent profond, absence d'anorgasmie, et correction de l'akathisie (si associée à un anti-D2 : seule, la mirtazapine n'en provoque pas, faute de blocage D2).",
           "preuve": "prouve",
           "refs": [
             "deboer1996",
@@ -697,7 +741,8 @@
           "refs": [
             "deboer1996",
             "chembl2026"
-          ]
+          ],
+          "cible_id": "alpha2"
         },
         {
           "cible": "H1",
@@ -707,7 +752,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -719,7 +765,8 @@
           "refs": [
             "deboer1996",
             "sato2013"
-          ]
+          ],
+          "via": "H1 bloqué, et 5-HT2A bloqué"
         },
         {
           "domaine": "appetit",
@@ -729,7 +776,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "via": "H1 bloqué, et 5-HT2C bloqué"
         },
         {
           "domaine": "anxiete",
@@ -738,7 +786,8 @@
           "preuve": "prouve",
           "refs": [
             "deboer1996"
-          ]
+          ],
+          "via": "5-HT2C et 5-HT3 bloqués, et H1"
         },
         {
           "domaine": "digestif",
@@ -747,7 +796,8 @@
           "preuve": "prouve",
           "refs": [
             "deboer1996"
-          ]
+          ],
+          "via": "5-HT3 bloqué"
         },
         {
           "domaine": "sexualite",
@@ -756,7 +806,8 @@
           "preuve": "prouve",
           "refs": [
             "westenberg1999"
-          ]
+          ],
+          "via": "5-HT2A bloqué"
         },
         {
           "domaine": "humeur",
@@ -765,16 +816,18 @@
           "preuve": "prouve",
           "refs": [
             "cipriani2018"
-          ]
+          ],
+          "via": "alpha2 bloqué → 5-HT1A postsynaptique"
         },
         {
           "domaine": "moteur",
           "sens": "baisse",
-          "texte": "Traitement de l'akathisie des antipsychotiques, à 15 mg, par l'antagonisme 5-HT2A. Essai contrôlé sur 90 patients, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol. C'est l'une des rares indications où la molécule est prescrite pour une cible réceptorielle précise et non pour son effet thymique.",
+          "texte": "Traitement de l'akathisie, à 15 mg, par l'antagonisme 5-HT2A (si associée à un anti-D2 : seule, la mirtazapine ne provoque pas d'akathisie et n'a rien à corriger). Essai contrôlé sur 90 patients sous antipsychotique, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol.",
           "preuve": "prouve",
           "refs": [
             "poyurovsky2006"
-          ]
+          ],
+          "via": "5-HT2A bloqué"
         }
       ],
       "a_retenir": "Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance."
@@ -823,7 +876,8 @@
           "note": "Mécanisme primaire.",
           "refs": [
             "deboer1996"
-          ]
+          ],
+          "cible_id": "alpha2"
         },
         {
           "cible": "H1",
@@ -832,7 +886,8 @@
           "note": "Sédation marquée.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "Hématologique",
@@ -841,7 +896,8 @@
           "note": "Risque d'agranulocytose, à la différence de la mirtazapine : surveillance hématologique.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "surveillance": true
         }
       ],
       "effets_cliniques": [
@@ -852,7 +908,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "humeur",
@@ -861,7 +918,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "deboer1996"
-          ]
+          ],
+          "via": "alpha2 bloqué → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -870,7 +928,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "deboer1996"
-          ]
+          ],
+          "via": "H1 bloqué, et 5-HT2A et 5-HT2C"
         }
       ],
       "a_retenir": "La mirtazapine sans le 5-HT3 : nausées non prévenues, et surveillance hématologique."
@@ -982,7 +1041,8 @@
           "refs": [
             "sanchez2015",
             "chembl2026"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "5-HT1D",
@@ -991,7 +1051,8 @@
           "note": "Hors du périmètre du modèle : autre autorécepteur terminal, même logique de levée de frein.",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "cible_id": "1d"
         }
       ],
       "effets_cliniques": [
@@ -1002,7 +1063,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "5-HT7 et 5-HT1A, attribution non établie chez l’humain"
         },
         {
           "domaine": "humeur",
@@ -1011,7 +1073,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "SERT, 5-HT1A stimulé et 5-HT7 bloqué"
         },
         {
           "domaine": "digestif",
@@ -1020,7 +1083,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "nausées malgré le 5-HT3 bloqué : mécanisme non élucidé"
         },
         {
           "domaine": "sexualite",
@@ -1029,7 +1093,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "SERT, atténué par le 5-HT2A et le 5-HT1A"
         },
         {
           "domaine": "sommeil",
@@ -1038,7 +1103,8 @@
           "preuve": "prouve",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "5-HT7 bloqué"
         },
         {
           "domaine": "anxiete",
@@ -1047,7 +1113,8 @@
           "preuve": "mecanistique",
           "refs": [
             "sanchez2015"
-          ]
+          ],
+          "via": "5-HT1A stimulé et 5-HT3 bloqué"
         }
       ],
       "a_retenir": "Un ISRS auquel on a ajouté un agonisme 1A, une levée du frein 1B et un blocage 3 et 7 : le profil le plus « raisonné » de la classe, avec la cognition comme différence démontrée."
@@ -1121,7 +1188,8 @@
           "refs": [
             "stahl2009",
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "H1",
@@ -1130,7 +1198,8 @@
           "note": "Sédation, occupé dès les faibles doses.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "alpha1",
@@ -1139,7 +1208,8 @@
           "note": "Hypotension orthostatique et chutes chez le sujet âgé ; priapisme, rare mais caractéristique.",
           "refs": [
             "cuomo2019"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -1150,7 +1220,8 @@
           "preuve": "prouve",
           "refs": [
             "cuomo2019"
-          ]
+          ],
+          "via": "H1, alpha1 et 5-HT2A bloqués"
         },
         {
           "domaine": "humeur",
@@ -1159,7 +1230,8 @@
           "preuve": "prouve",
           "refs": [
             "cuomo2019"
-          ]
+          ],
+          "via": "SERT et 5-HT2A bloqué"
         },
         {
           "domaine": "sexualite",
@@ -1168,7 +1240,8 @@
           "preuve": "prouve",
           "refs": [
             "cuomo2019"
-          ]
+          ],
+          "via": "5-HT2A bloqué"
         },
         {
           "domaine": "appetit",
@@ -1177,7 +1250,8 @@
           "preuve": "prouve",
           "refs": [
             "cuomo2019"
-          ]
+          ],
+          "via": "H1 bloqué, compensé par le 5-HT2C libre"
         },
         {
           "domaine": "anxiete",
@@ -1186,7 +1260,8 @@
           "preuve": "prouve",
           "refs": [
             "rickels1993"
-          ]
+          ],
+          "via": "5-HT2A, alpha1 et H1 bloqués"
         }
       ],
       "a_retenir": "Une molécule, deux médicaments : hypnotique à faible dose, antidépresseur à dose haute."
@@ -1226,7 +1301,8 @@
           "refs": [
             "racagni2011",
             "dubovsky2009"
-          ]
+          ],
+          "cible_id": "mt"
         },
         {
           "cible": "Hépatique",
@@ -1235,7 +1311,8 @@
           "note": "Hors pharmacologie réceptorielle : surveillance des transaminases imposée par le RCP.",
           "refs": [
             "dubovsky2009"
-          ]
+          ],
+          "surveillance": true
         }
       ],
       "effets_cliniques": [
@@ -1246,7 +1323,8 @@
           "preuve": "prouve",
           "refs": [
             "dubovsky2009"
-          ]
+          ],
+          "via": "MT1 et MT2 stimulés"
         },
         {
           "domaine": "humeur",
@@ -1255,7 +1333,8 @@
           "preuve": "prouve",
           "refs": [
             "dubovsky2009"
-          ]
+          ],
+          "via": "MT1 et MT2 stimulés, avec le 5-HT2C bloqué"
         },
         {
           "domaine": "sexualite",
@@ -1264,7 +1343,8 @@
           "preuve": "prouve",
           "refs": [
             "dubovsky2009"
-          ]
+          ],
+          "via": "pas de SERT, donc pas de 5-HT2A stimulé"
         },
         {
           "domaine": "appetit",
@@ -1273,7 +1353,8 @@
           "preuve": "prouve",
           "refs": [
             "dubovsky2009"
-          ]
+          ],
+          "via": "aucune cible de prise de poids : ni H1 ni SERT"
         },
         {
           "domaine": "anxiete",
@@ -1282,7 +1363,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "baldwin2014"
-          ]
+          ],
+          "via": "5-HT2C bloqué"
         }
       ],
       "a_retenir": "Un antidépresseur qui ne touche pas au SERT : la preuve qu'on peut traiter la dépression en agissant sur les récepteurs et les rythmes, sans augmenter la 5-HT partout."
@@ -1332,7 +1414,8 @@
           "note": "Profil ISRS.",
           "refs": [
             "guay2012"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -1343,7 +1426,8 @@
           "preuve": "prouve",
           "refs": [
             "guay2012"
-          ]
+          ],
+          "via": "SERT et 5-HT1A partiellement stimulé"
         },
         {
           "domaine": "digestif",
@@ -1352,7 +1436,8 @@
           "preuve": "prouve",
           "refs": [
             "guay2012"
-          ]
+          ],
+          "via": "SERT → 5-HT3 digestif, et 5-HT1A périphérique"
         },
         {
           "domaine": "anxiete",
@@ -1361,7 +1446,8 @@
           "preuve": "mecanistique",
           "refs": [
             "cipriani2018"
-          ]
+          ],
+          "via": "5-HT1A postsynaptique"
         }
       ],
       "a_retenir": "Belle idée mécanistique, bénéfice clinique sur les autres antidépresseurs non démontré à ce jour."
@@ -1412,7 +1498,8 @@
           "refs": [
             "celada2013"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "5-HT1A postsynaptique, agonisme partiel"
         },
         {
           "domaine": "humeur",
@@ -1421,7 +1508,8 @@
           "preuve": "prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "via": "5-HT1A postsynaptique, en appoint"
         },
         {
           "domaine": "digestif",
@@ -1430,7 +1518,8 @@
           "preuve": "prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "via": "5-HT1A périphérique"
         }
       ],
       "a_retenir": "Agoniste plein sur l'autorécepteur, partiel en postsynaptique : la même molécule inhibe puis stimule le système, et c'est tout le sens du délai d'action."
@@ -1505,7 +1594,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "NET",
@@ -1517,7 +1607,8 @@
             "cross2016",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "D2",
@@ -1527,7 +1618,8 @@
           "refs": [
             "bymaster1996",
             "schotte1996"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "alpha1",
@@ -1536,7 +1628,8 @@
           "note": "Hypotension orthostatique, titration nécessaire.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -1547,7 +1640,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué, et 5-HT2A"
         },
         {
           "domaine": "humeur",
@@ -1557,7 +1651,8 @@
           "refs": [
             "cross2016",
             "prieto2010"
-          ]
+          ],
+          "via": "NET de la norquétiapine, 5-HT1A stimulé, 5-HT2C et 5-HT7 bloqués"
         },
         {
           "domaine": "anxiete",
@@ -1566,7 +1661,8 @@
           "preuve": "prouve",
           "refs": [
             "cross2016"
-          ]
+          ],
+          "via": "5-HT1A stimulé, et H1"
         },
         {
           "domaine": "appetit",
@@ -1576,7 +1672,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "via": "H1 bloqué, avec le 5-HT2C"
         },
         {
           "domaine": "moteur",
@@ -1585,7 +1682,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "rapport 5-HT2A sur D2 élevé, et dissociation rapide du D2"
         }
       ],
       "a_retenir": "Demander à la quétiapine un effet antipsychotique au palier hypnotique, ou l'inverse, c'est se tromper de médicament."
@@ -1657,7 +1755,8 @@
           "note": "Pas un simple agoniste partiel : ligand fonctionnellement sélectif, qui active différemment les voies de signalisation du D2 (AMPc, MAPK, acide arachidonique) et n'internalise pas le récepteur. D'où un comportement variable selon la région et le système étudiés.",
           "refs": [
             "urban2007"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "H1",
@@ -1666,7 +1765,8 @@
           "note": "Faible : peu de sédation et peu de prise de poids.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -1677,7 +1777,8 @@
           "preuve": "prouve",
           "refs": [
             "urban2007"
-          ]
+          ],
+          "via": "D2 partiellement stimulé"
         },
         {
           "domaine": "moteur",
@@ -1688,7 +1789,8 @@
             "yokoi2002",
             "urban2007",
             "voruganti2004"
-          ]
+          ],
+          "via": "D2, activité intrinsèque fixe"
         },
         {
           "domaine": "appetit",
@@ -1697,7 +1799,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "peu de H1 et peu de 5-HT2C"
         },
         {
           "domaine": "humeur",
@@ -1706,7 +1809,8 @@
           "preuve": "prouve",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "via": "D2 partiellement stimulé, et 5-HT1A"
         },
         {
           "domaine": "anxiete",
@@ -1716,7 +1820,8 @@
           "refs": [
             "voruganti2004"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "D2, akathisie"
         }
       ],
       "a_retenir": "Agoniste partiel D2, mais surtout ligand fonctionnellement sélectif : l'effet dépend de la voie de signalisation et de la région, pas d'un simple pourcentage d'activité intrinsèque. L'expérience naturelle qui éclaire son akathisie est le brexpiprazole, bâti sur le même squelette avec une activité intrinsèque D2 plus basse et plus de 5-HT1A : moins d'akathisie, ce qui désigne l'activité intrinsèque plutôt que l'occupation.",
@@ -1766,16 +1871,28 @@
           "note": "Activité intrinsèque plus faible que l'aripiprazole : moins d'akathisie.",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
-          "cible": "alpha1B et alpha2C",
+          "cible": "alpha1B",
           "action": "antagoniste",
           "intensite": 2,
           "note": "Antagonisme adrénergique puissant, qui participe au profil.",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "cible_id": "alpha1"
+        },
+        {
+          "cible": "alpha2C",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Antagonisme adrénergique puissant, qui participe au profil.",
+          "refs": [
+            "maeda2014"
+          ],
+          "cible_id": "alpha2"
         },
         {
           "cible": "H1",
@@ -1784,7 +1901,8 @@
           "note": "Plus sédatif et plus pourvoyeur de poids que l'aripiprazole.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -1795,7 +1913,8 @@
           "preuve": "mecanistique",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "via": "5-HT1A stimulé et alpha2 bloqué, chez l’animal"
         },
         {
           "domaine": "moteur",
@@ -1804,7 +1923,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "via": "D2 partiellement stimulé, et 5-HT2A"
         },
         {
           "domaine": "perception",
@@ -1813,7 +1933,8 @@
           "preuve": "prouve",
           "refs": [
             "maeda2014"
-          ]
+          ],
+          "via": "D2 partiellement stimulé, et 5-HT2A"
         },
         {
           "domaine": "humeur",
@@ -1823,7 +1944,8 @@
           "refs": [
             "thase2015"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "D2 partiellement stimulé, 5-HT1A et alpha2"
         },
         {
           "domaine": "anxiete",
@@ -1832,7 +1954,8 @@
           "preuve": "prouve",
           "refs": [
             "thase2015"
-          ]
+          ],
+          "via": "D2, akathisie"
         }
       ],
       "a_retenir": "Un aripiprazole « adouci » sur la dopamine et renforcé sur la sérotonine : moins d'akathisie, plus de sédation et de poids."
@@ -1881,7 +2004,8 @@
           "note": "Mécanisme principal. Chez la souris invalidée pour le D3, l'effet antianhédonique de la cariprazine disparaît, alors qu'il persiste chez l'animal sauvage : la voie D3 est nécessaire.",
           "refs": [
             "duric2017"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "5-HT2B",
@@ -1890,7 +2014,8 @@
           "note": "Hors du périmètre du modèle, mais pertinent pour la sécurité valvulaire.",
           "refs": [
             "duric2017"
-          ]
+          ],
+          "cible_id": "2b"
         }
       ],
       "effets_cliniques": [
@@ -1901,7 +2026,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "duric2017"
-          ]
+          ],
+          "via": "D3 plus que D2"
         },
         {
           "domaine": "moteur",
@@ -1910,7 +2036,8 @@
           "preuve": "prouve",
           "refs": [
             "duric2017"
-          ]
+          ],
+          "via": "D2 et D3, akathisie"
         },
         {
           "domaine": "anxiete",
@@ -1919,7 +2046,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "via": "D2 et D3, akathisie"
         }
       ],
       "a_retenir": "La seule molécule où l'argument n'est pas 5-HT mais D3 : symptômes négatifs et anhédonie."
@@ -1991,17 +2119,30 @@
           "note": "Antagoniste, non agoniste partiel.",
           "refs": [
             "ishibashi2010"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
-          "cible": "H1 et muscariniques",
+          "cible": "H1",
           "action": "aucune",
           "intensite": 0,
           "note": "Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable.",
           "refs": [
             "ishibashi2010",
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
+        },
+        {
+          "cible": "Muscariniques",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable.",
+          "refs": [
+            "ishibashi2010",
+            "kroeze2003"
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha2C",
@@ -2010,7 +2151,8 @@
           "note": "Contribue à l'augmentation du renouvellement de la dopamine dans le cortex frontal, préférentiellement au striatum.",
           "refs": [
             "ishibashi2010"
-          ]
+          ],
+          "cible_id": "alpha2"
         }
       ],
       "effets_cliniques": [
@@ -2021,7 +2163,8 @@
           "preuve": "prouve",
           "refs": [
             "ishibashi2010"
-          ]
+          ],
+          "via": "5-HT7 bloqué et 5-HT1A stimulé"
         },
         {
           "domaine": "appetit",
@@ -2031,7 +2174,8 @@
           "refs": [
             "ishibashi2010",
             "kroeze2003"
-          ]
+          ],
+          "via": "pas de H1 ni de 5-HT2C"
         },
         {
           "domaine": "sommeil",
@@ -2040,7 +2184,8 @@
           "preuve": "prouve",
           "refs": [
             "ishibashi2010"
-          ]
+          ],
+          "via": "pas de H1 ni de M"
         },
         {
           "domaine": "anxiete",
@@ -2049,7 +2194,8 @@
           "preuve": "mecanistique",
           "refs": [
             "yatham2018"
-          ]
+          ],
+          "via": "5-HT7 et 5-HT1A, attribution non établie chez l’humain"
         }
       ],
       "a_retenir": "L'antipsychotique à choisir pour illustrer le 5-HT7 : effet thymique sans coût métabolique."
@@ -2122,7 +2268,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "D2",
@@ -2131,7 +2278,8 @@
           "note": "Occupation suffisante pour l'effet antipsychotique, avec peu d'effets extrapyramidaux.",
           "refs": [
             "bymaster1996"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "M1 à M5",
@@ -2140,7 +2288,8 @@
           "note": "Effets anticholinergiques, constipation, troubles cognitifs.",
           "refs": [
             "bymaster1996"
-          ]
+          ],
+          "cible_id": "m"
         }
       ],
       "effets_cliniques": [
@@ -2152,7 +2301,8 @@
           "refs": [
             "kroeze2003",
             "kim2007"
-          ]
+          ],
+          "via": "H1 bloqué, avec le 5-HT2C"
         },
         {
           "domaine": "perception",
@@ -2161,7 +2311,8 @@
           "preuve": "prouve",
           "refs": [
             "bymaster1996"
-          ]
+          ],
+          "via": "D2 bloqué, avec le 5-HT2A"
         },
         {
           "domaine": "sommeil",
@@ -2170,7 +2321,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "humeur",
@@ -2179,7 +2331,8 @@
           "preuve": "prouve",
           "refs": [
             "yatham2018"
-          ]
+          ],
+          "via": "5-HT2C et 5-HT2A bloqués, avec le D2"
         },
         {
           "domaine": "anxiete",
@@ -2188,7 +2341,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1, 5-HT2A et 5-HT2C bloqués"
         }
       ],
       "a_retenir": "Efficace et bien toléré sur le plan moteur, au prix d'un coût métabolique prévisible depuis le profil H1 et 5-HT2C."
@@ -2273,7 +2427,8 @@
           "refs": [
             "schotte1996",
             "bymaster1996"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "H1",
@@ -2283,7 +2438,8 @@
           "refs": [
             "schotte1996",
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "Muscariniques",
@@ -2292,7 +2448,8 @@
           "note": "Occupation muscarinique d'une puissance comparable au D2 ; antagonisme M1 et agonisme partiel M4, ce dernier expliquant l'hypersialorrhée paradoxale.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha1",
@@ -2301,7 +2458,8 @@
           "note": "Hypotension, titration lente obligatoire.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "alpha1"
         },
         {
           "cible": "Hématologique",
@@ -2310,7 +2468,8 @@
           "note": "Agranulocytose : surveillance de la numération imposée.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "surveillance": true
         }
       ],
       "effets_cliniques": [
@@ -2321,7 +2480,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 faible, 5-HT2A fort, et M4 : mécanisme non élucidé"
         },
         {
           "domaine": "appetit",
@@ -2331,7 +2491,8 @@
           "refs": [
             "kroeze2003",
             "buckland2005"
-          ]
+          ],
+          "via": "H1 bloqué, avec le 5-HT2C"
         },
         {
           "domaine": "cognition",
@@ -2340,7 +2501,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "celada2013"
-          ]
+          ],
+          "via": "M1 et M4, attribution non établie"
         },
         {
           "domaine": "moteur",
@@ -2349,7 +2511,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 faiblement occupé, et 5-HT2A"
         },
         {
           "domaine": "humeur",
@@ -2358,7 +2521,8 @@
           "preuve": "prouve",
           "refs": [
             "meltzer2003"
-          ]
+          ],
+          "via": "mécanisme non élucidé"
         },
         {
           "domaine": "anxiete",
@@ -2367,7 +2531,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1, 5-HT2A, 5-HT2C et alpha1 bloqués"
         }
       ],
       "a_retenir": "Faible blocage D2, blocage 5-HT2A et 5-HT2C massif, agonisme fonctionnel 5-HT1A : l'inverse du modèle dopaminergique pur, et la seule molécule efficace dans la résistance."
@@ -2427,16 +2592,28 @@
           "note": "Occupation D2 plus graduelle que celle des autres antipsychotiques de l'étude de référence ; au-delà d'un certain palier, les effets extrapyramidaux et l'hyperprolactinémie apparaissent. Le métabolite actif 9-OH-rispéridone, la palipéridone, a le même profil.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
-          "cible": "alpha1 et alpha2",
+          "cible": "alpha1",
           "action": "antagoniste",
           "intensite": 2,
           "note": "Hypotension orthostatique.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "alpha1"
+        },
+        {
+          "cible": "alpha2",
+          "action": "antagoniste",
+          "intensite": 2,
+          "note": "Hypotension orthostatique.",
+          "refs": [
+            "schotte1996"
+          ],
+          "cible_id": "alpha2"
         },
         {
           "cible": "H1",
@@ -2445,7 +2622,8 @@
           "note": "Sédation et poids intermédiaires.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -2456,7 +2634,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 bloqué, avec le 5-HT2A"
         },
         {
           "domaine": "moteur",
@@ -2465,7 +2644,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 nigrostrié, au-delà de 6 mg"
         },
         {
           "domaine": "sexualite",
@@ -2474,7 +2654,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 hypophysaire"
         },
         {
           "domaine": "humeur",
@@ -2483,7 +2664,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "via": "D2 du noyau accumbens"
         },
         {
           "domaine": "anxiete",
@@ -2492,7 +2674,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "via": "D2 bloqué, akathisie"
         }
       ],
       "a_retenir": "Son atypicité est dose-dépendante : au-delà du seuil d'occupation D2, elle se comporte comme un antipsychotique de première génération."
@@ -2575,7 +2758,8 @@
           "note": "Antagoniste sélectif et puissant, avec une préférence limbique par rapport au striatum.",
           "refs": [
             "abbas2009"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "5-HT2B",
@@ -2584,16 +2768,48 @@
           "note": "Cible non décrite auparavant, mise en évidence dans le même criblage. Antagoniste, donc a priori sans risque valvulaire, contrairement aux agonistes 5-HT2B.",
           "refs": [
             "abbas2009"
-          ]
+          ],
+          "cible_id": "2b"
         },
         {
-          "cible": "H1, muscariniques, alpha1, transporteurs",
+          "cible": "H1",
           "action": "aucune",
           "intensite": 0,
-          "note": "Aucune affinité mesurable : pas de sédation, pas d'effet anticholinergique, pas de prise de poids d'origine H1.",
+          "note": "Aucune affinité mesurable : ni sédation ni prise de poids d'origine histaminergique.",
           "refs": [
             "abbas2009"
-          ]
+          ],
+          "cible_id": "h1"
+        },
+        {
+          "cible": "Muscariniques",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune affinité mesurable : pas d'effet anticholinergique, ce qui le distingue nettement des tricycliques et de la clozapine.",
+          "refs": [
+            "abbas2009"
+          ],
+          "cible_id": "m"
+        },
+        {
+          "cible": "alpha1",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune affinité mesurable : pas d'hypotension orthostatique, ce qui est rare pour un antipsychotique.",
+          "refs": [
+            "abbas2009"
+          ],
+          "cible_id": "alpha1"
+        },
+        {
+          "cible": "SERT",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune affinité pour les transporteurs : son effet antidépresseur à dose basse ne passe par aucune recapture.",
+          "refs": [
+            "abbas2009"
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -2607,7 +2823,8 @@
             "boyer1999",
             "abbas2009"
           ],
-          "dose": "faible"
+          "dose": "faible",
+          "via": "D2 et D3 présynaptiques, ou 5-HT7 bloqué : les deux sont en concurrence"
         },
         {
           "domaine": "perception",
@@ -2617,7 +2834,8 @@
           "refs": [
             "abbas2009"
           ],
-          "dose": "haute"
+          "dose": "haute",
+          "via": "D2 et D3 bloqués"
         },
         {
           "domaine": "sexualite",
@@ -2626,7 +2844,8 @@
           "preuve": "prouve",
           "refs": [
             "abbas2009"
-          ]
+          ],
+          "via": "D2 hypophysaire"
         },
         {
           "domaine": "appetit",
@@ -2636,7 +2855,8 @@
           "refs": [
             "abbas2009",
             "kroeze2003"
-          ]
+          ],
+          "via": "ni H1 ni 5-HT2C"
         },
         {
           "domaine": "anxiete",
@@ -2646,7 +2866,8 @@
           "refs": [
             "voruganti2004"
           ],
-          "dose": "haute"
+          "dose": "haute",
+          "via": "D2 postsynaptique, akathisie"
         }
       ],
       "a_retenir": "L'exemple à montrer aux internes, pour deux raisons : un médicament dit purement dopaminergique dont l'effet antidépresseur est peut-être sérotoninergique, et une molécule dont l'effet recherché ne grandit pas avec la dose mais s'efface."
@@ -2696,7 +2917,8 @@
           "note": "Blocage D2 puissant, sans contrepoids sérotoninergique.",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "H1",
@@ -2705,7 +2927,8 @@
           "note": "Faible : pas de prise de poids notable.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -2716,7 +2939,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 nigrostrié, sans 5-HT2A pour le compenser"
         },
         {
           "domaine": "perception",
@@ -2725,7 +2949,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 bloqué"
         },
         {
           "domaine": "sexualite",
@@ -2734,7 +2959,8 @@
           "preuve": "prouve",
           "refs": [
             "schotte1996"
-          ]
+          ],
+          "via": "D2 hypophysaire"
         },
         {
           "domaine": "humeur",
@@ -2743,7 +2969,8 @@
           "preuve": "prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "via": "D2 du noyau accumbens"
         },
         {
           "domaine": "anxiete",
@@ -2752,7 +2979,8 @@
           "preuve": "prouve",
           "refs": [
             "voruganti2004"
-          ]
+          ],
+          "via": "D2 bloqué, akathisie"
         }
       ],
       "a_retenir": "Le témoin négatif du modèle : sans blocage 5-HT2A, le blocage D2 coûte le système moteur."
@@ -2801,7 +3029,8 @@
           "note": "Aucune action dopaminergique : c'est tout l'intérêt chez le parkinsonien.",
           "refs": [
             "cummings2014"
-          ]
+          ],
+          "cible_id": "d2"
         }
       ],
       "effets_cliniques": [
@@ -2812,7 +3041,8 @@
           "preuve": "prouve",
           "refs": [
             "cummings2014"
-          ]
+          ],
+          "via": "5-HT2A, agonisme inverse"
         },
         {
           "domaine": "moteur",
@@ -2821,21 +3051,24 @@
           "preuve": "prouve",
           "refs": [
             "cummings2014"
-          ]
+          ],
+          "via": "aucune affinité D2"
         },
         {
           "domaine": "humeur",
           "sens": "neutre",
           "texte": "Pas d'effet antidépresseur établi : l'appoint dans la dépression résistante a été exploré sans conclusion.",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [],
+          "via": "5-HT2A seul : pas d’effet thymique établi"
         },
         {
           "domaine": "anxiete",
           "sens": "neutre",
           "texte": "Pas d'effet anxiolytique établi, malgré l'agonisme inverse 5-HT2A : sans blocage D2 ni H1, le profil ne porte pas l'anxiolyse.",
           "preuve": "mecanistique",
-          "refs": []
+          "refs": [],
+          "via": "5-HT2A seul : pas d’anxiolyse propre"
         }
       ],
       "a_retenir": "La démonstration clinique que le 5-HT2A suffit, à lui seul, à porter un effet antipsychotique."
@@ -2884,7 +3117,8 @@
           "note": "Sédation et stimulation de l'appétit.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         }
       ],
       "effets_cliniques": [
@@ -2895,7 +3129,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "5-HT2A bloqué"
         },
         {
           "domaine": "appetit",
@@ -2904,14 +3139,16 @@
           "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "5-HT2C et H1 bloqués"
         },
         {
           "domaine": "humeur",
           "sens": "neutre",
           "texte": "Aucun effet thymique : ce n'est pas un antidépresseur, et son blocage 5-HT2 est utilisé pour corriger un effet indésirable, pas pour traiter l'humeur.",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [],
+          "via": "5-HT2 et H1 : pas d’effet thymique"
         },
         {
           "domaine": "anxiete",
@@ -2920,7 +3157,8 @@
           "preuve": "mecanistique",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         }
       ],
       "a_retenir": "L'antidote qui démontre le mécanisme : bloquer le 5-HT2A corrige l'effet sexuel des ISRS."
@@ -2984,7 +3222,8 @@
           "note": "Inhibition la plus puissante des imipraminiques, du même ordre que celle des ISRS.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -2996,7 +3235,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -3005,7 +3245,8 @@
           "note": "Sédation et prise de poids, moindres que sous amitriptyline.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -3014,7 +3255,8 @@
           "note": "Bouche sèche, constipation, troubles de l'accommodation, confusion chez le sujet âgé.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha1",
@@ -3023,7 +3265,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -3036,7 +3279,8 @@
             "owens1997",
             "celada2013"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "SERT → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -3045,7 +3289,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT → 5-HT1A postsynaptique, avec H1 et alpha1"
         },
         {
           "domaine": "sexualite",
@@ -3054,7 +3299,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "SERT → 5-HT2A"
         },
         {
           "domaine": "digestif",
@@ -3063,7 +3309,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "cognition",
@@ -3072,7 +3319,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "sommeil",
@@ -3082,7 +3330,8 @@
           "refs": [
             "cusack1994"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "H1 et alpha1 bloqués"
         }
       ],
       "a_retenir": "Si l'on veut une inhibition forte du SERT avec un tricyclique, c'est celle-là ; mais on prend en même temps un blocage muscarinique de rang 3 et, au fil des semaines, un métabolite noradrénergique qui change le profil."
@@ -3145,7 +3394,8 @@
           "note": "Inhibition modérée, nettement inférieure à celle de la clomipramine.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -3157,7 +3407,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -3166,7 +3417,8 @@
           "note": "Sédation modérée.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -3175,7 +3427,8 @@
           "note": "Effets anticholinergiques marqués.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha1",
@@ -3184,7 +3437,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -3196,7 +3450,8 @@
           "refs": [
             "owens1997"
           ],
-          "phase": "chronique"
+          "phase": "chronique",
+          "via": "SERT et NET → 5-HT1A postsynaptique"
         },
         {
           "domaine": "digestif",
@@ -3205,7 +3460,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "cognition",
@@ -3214,7 +3470,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "sommeil",
@@ -3224,7 +3481,8 @@
           "refs": [
             "cusack1994"
           ],
-          "phase": "aigu"
+          "phase": "aigu",
+          "via": "H1 et alpha1 bloqués"
         },
         {
           "domaine": "anxiete",
@@ -3233,7 +3491,8 @@
           "preuve": "prouve",
           "refs": [
             "rickels1993"
-          ]
+          ],
+          "via": "SERT et NET, avec H1 et alpha1"
         }
       ],
       "a_retenir": "Le profil noradrénergique l'emporte au fil du traitement, par la désipramine ; c'est un antidépresseur mixte qui devient surtout noradrénergique."
@@ -3284,7 +3543,8 @@
           "note": "Inhibition faible : la trimipramine est l'exception parmi les imipraminiques.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -3293,7 +3553,8 @@
           "note": "Inhibition faible également.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -3303,7 +3564,8 @@
           "refs": [
             "cusack1994",
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -3312,7 +3574,8 @@
           "note": "Effets anticholinergiques marqués.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "D2",
@@ -3321,7 +3584,8 @@
           "note": "Affinité D2 mesurable, inhabituelle pour un antidépresseur : elle explique les rares dyskinésies rapportées et fait considérer la molécule comme un antipsychotique faible.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "alpha1",
@@ -3330,7 +3594,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -3343,7 +3608,8 @@
             "sonntag1996",
             "wolf2001",
             "cusack1994"
-          ]
+          ],
+          "via": "H1 et 5-HT2A bloqués"
         },
         {
           "domaine": "appetit",
@@ -3352,7 +3618,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "digestif",
@@ -3361,7 +3628,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "cognition",
@@ -3370,7 +3638,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "H1 et M bloqués"
         },
         {
           "domaine": "humeur",
@@ -3380,7 +3649,8 @@
           "refs": [
             "sonntag1996",
             "arroll2009"
-          ]
+          ],
+          "via": "mécanisme non élucidé : ni SERT ni NET"
         },
         {
           "domaine": "anxiete",
@@ -3390,7 +3660,8 @@
           "refs": [
             "rickels1993",
             "baldwin2014"
-          ]
+          ],
+          "via": "H1, alpha1 et 5-HT2A bloqués"
         }
       ],
       "a_retenir": "Le contre-exemple utile. Elle n'inhibe pas la recapture, elle n'écrase pas le sommeil paradoxal, et elle marche quand même : la classe « antidépresseur » est définie par l'indication, pas par le mécanisme. En pratique c'est un antihistaminique puissant avec une touche de blocage D2, et si l'on attend un effet sur la recapture, ce n'est pas la bonne molécule."
@@ -3441,7 +3712,8 @@
           "note": "Inhibition faible.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -3453,7 +3725,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -3463,7 +3736,8 @@
           "refs": [
             "cusack1994",
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -3472,7 +3746,8 @@
           "note": "Effets anticholinergiques marqués aux doses antidépressives.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "m"
         },
         {
           "cible": "alpha1",
@@ -3481,7 +3756,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "alpha1"
         }
       ],
       "effets_cliniques": [
@@ -3493,7 +3769,8 @@
           "refs": [
             "cusack1994",
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "appetit",
@@ -3502,7 +3779,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "digestif",
@@ -3511,7 +3789,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "cognition",
@@ -3520,7 +3799,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "H1 et M bloqués"
         },
         {
           "domaine": "humeur",
@@ -3529,7 +3809,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "arroll2009"
-          ]
+          ],
+          "via": "SERT et NET → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -3539,7 +3820,8 @@
           "refs": [
             "rickels1993",
             "baldwin2014"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués"
         }
       ],
       "a_retenir": "Molécule à lire par la dose : hypnotique antihistaminique pur en bas, tricyclique complet en haut."
@@ -3582,7 +3864,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "SERT",
@@ -3591,7 +3874,8 @@
           "note": "Affinité mesurée mais négligeable aux doses cliniques : la sérotonine n'intervient pas dans son mécanisme.",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "H1",
@@ -3601,7 +3885,8 @@
           "refs": [
             "cusack1994",
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "alpha1",
@@ -3610,7 +3895,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "alpha1"
         },
         {
           "cible": "M1",
@@ -3619,7 +3905,8 @@
           "note": "Effets anticholinergiques plus faibles que ceux des imipraminiques.",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "cible_id": "m"
         }
       ],
       "effets_cliniques": [
@@ -3630,7 +3917,8 @@
           "preuve": "prouve",
           "refs": [
             "owens1997"
-          ]
+          ],
+          "via": "NET → 5-HT1A postsynaptique, voie noradrénergique seule"
         },
         {
           "domaine": "sommeil",
@@ -3640,7 +3928,8 @@
           "refs": [
             "cusack1994",
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "appetit",
@@ -3649,7 +3938,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "moteur",
@@ -3658,7 +3948,8 @@
           "preuve": "prouve",
           "refs": [
             "cusack1994"
-          ]
+          ],
+          "via": "seuil épileptogène, mécanisme non réceptoriel"
         },
         {
           "domaine": "anxiete",
@@ -3667,7 +3958,8 @@
           "preuve": "mecanistique",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués"
         }
       ],
       "a_retenir": "Antidépresseur noradrénergique presque pur : utile quand on veut raisonner sur la noradrénaline sans la sérotonine, à condition d'accepter le risque convulsif."
@@ -3729,7 +4021,8 @@
           "note": "Inhibition de la recapture de la 5-HT démontrée sur plaquettes humaines, de type compétitif ; le métabolite northiadène est moins puissant.",
           "refs": [
             "fulton1982"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "NET",
@@ -3740,7 +4033,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "H1",
@@ -3749,7 +4043,8 @@
           "note": "Sédation marquée : c'est son usage principal en pratique.",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "M1",
@@ -3758,7 +4053,8 @@
           "note": "Effets anticholinergiques.",
           "refs": [
             "fulton1982"
-          ]
+          ],
+          "cible_id": "m"
         }
       ],
       "effets_cliniques": [
@@ -3769,7 +4065,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués"
         },
         {
           "domaine": "appetit",
@@ -3778,7 +4075,8 @@
           "preuve": "prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "digestif",
@@ -3787,7 +4085,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "fulton1982"
-          ]
+          ],
+          "via": "M bloqué"
         },
         {
           "domaine": "humeur",
@@ -3796,7 +4095,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "arroll2009"
-          ]
+          ],
+          "via": "SERT et NET → 5-HT1A postsynaptique"
         },
         {
           "domaine": "anxiete",
@@ -3806,7 +4106,8 @@
           "refs": [
             "rickels1993",
             "baldwin2014"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués"
         }
       ],
       "a_retenir": "Peu de données modernes de liaison et la marge toxique la plus étroite : il n'y a pas de raison mécanistique de la préférer à l'amitriptyline."
@@ -3890,7 +4191,8 @@
           "refs": [
             "hameg2003",
             "benyamina2008"
-          ]
+          ],
+          "cible_id": "d2"
         },
         {
           "cible": "H1",
@@ -3900,7 +4202,8 @@
           "refs": [
             "hameg2003",
             "benyamina2008"
-          ]
+          ],
+          "cible_id": "h1"
         },
         {
           "cible": "alpha1",
@@ -3909,7 +4212,8 @@
           "note": "Hypotension orthostatique.",
           "refs": [
             "hameg2003"
-          ]
+          ],
+          "cible_id": "alpha1"
         },
         {
           "cible": "M1",
@@ -3918,7 +4222,8 @@
           "note": "Effets anticholinergiques modérés.",
           "refs": [
             "hameg2003"
-          ]
+          ],
+          "cible_id": "m"
         }
       ],
       "effets_cliniques": [
@@ -3929,7 +4234,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "hameg2003"
-          ]
+          ],
+          "via": "5-HT2C bloqué, plutôt que le 5-HT3"
         },
         {
           "domaine": "perception",
@@ -3938,7 +4244,8 @@
           "preuve": "prouve",
           "refs": [
             "hameg2003"
-          ]
+          ],
+          "via": "D2 bloqué, aux doses hautes seulement"
         },
         {
           "domaine": "sommeil",
@@ -3948,7 +4255,8 @@
           "refs": [
             "hameg2003",
             "benyamina2008"
-          ]
+          ],
+          "via": "H1 et alpha1 bloqués"
         },
         {
           "domaine": "moteur",
@@ -3957,7 +4265,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "hameg2003"
-          ]
+          ],
+          "via": "rapport 5-HT2A sur D2 élevé"
         },
         {
           "domaine": "appetit",
@@ -3966,14 +4275,16 @@
           "preuve": "quasi_prouve",
           "refs": [
             "kroeze2003"
-          ]
+          ],
+          "via": "H1 bloqué"
         },
         {
           "domaine": "humeur",
           "sens": "neutre",
           "texte": "Pas d'effet thymique propre : c'est un anxiolytique et un sédatif, pas un antidépresseur ni un thymorégulateur.",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [],
+          "via": "5-HT2A et D2 : pas d’effet thymique"
         }
       ],
       "a_retenir": "L'anxiolyse s'explique mieux par le 5-HT2C que par le 5-HT3, pour lequel la molécule est pratiquement inactive. L'argument est celui des affinités comparées, pas d'un essai dédié : à présenter comme une hypothèse solide, pas comme un fait démontré."
@@ -4015,7 +4326,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "DAT",
@@ -4024,7 +4336,8 @@
           "note": "Blocage à l'origine de l'effet sur l'attention et de l'essentiel du potentiel d'abus.",
           "refs": [
             "markowitz2006"
-          ]
+          ],
+          "cible_id": "dat"
         },
         {
           "cible": "SERT",
@@ -4033,7 +4346,8 @@
           "note": "Aucune affinité mesurable : la sérotonine n'est pas concernée.",
           "refs": [
             "markowitz2006"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -4044,7 +4358,8 @@
           "preuve": "prouve",
           "refs": [
             "markowitz2006"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "appetit",
@@ -4053,7 +4368,8 @@
           "preuve": "prouve",
           "refs": [
             "markowitz2006"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "sommeil",
@@ -4062,7 +4378,8 @@
           "preuve": "prouve",
           "refs": [
             "markowitz2006"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "humeur",
@@ -4072,7 +4389,8 @@
           "refs": [
             "mcintyre2017",
             "cheng2021"
-          ]
+          ],
+          "via": "DAT et NET : pas d’effet thymique établi"
         },
         {
           "domaine": "anxiete",
@@ -4081,7 +4399,8 @@
           "preuve": "prouve",
           "refs": [
             "coughlin2015"
-          ]
+          ],
+          "via": "DAT et NET : effet indirect, par les symptômes du TDAH"
         }
       ],
       "a_retenir": "Aucun récepteur du modèle n'est touché : il figure ici pour montrer ce qu'une molécule catécholaminergique pure fait aux jauges, et pour rappeler que son affinité NET dépasse son affinité DAT."
@@ -4108,7 +4427,8 @@
           "note": "Transport inversé : la dopamine est expulsée dans la fente, et non simplement non recaptée. L'effet sur les jauges est plus fort qu'un simple blocage.",
           "refs": [
             "heal2013"
-          ]
+          ],
+          "cible_id": "dat"
         },
         {
           "cible": "NET",
@@ -4120,7 +4440,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "SERT",
@@ -4129,7 +4450,8 @@
           "note": "Composante sérotoninergique faible pour la d-amfétamine, beaucoup plus marquée pour d'autres amfétamines substituées.",
           "refs": [
             "heal2013"
-          ]
+          ],
+          "cible_id": "sert"
         }
       ],
       "effets_cliniques": [
@@ -4140,7 +4462,8 @@
           "preuve": "prouve",
           "refs": [
             "heal2013"
-          ]
+          ],
+          "via": "DAT inversé et NET"
         },
         {
           "domaine": "appetit",
@@ -4149,7 +4472,8 @@
           "preuve": "prouve",
           "refs": [
             "heal2013"
-          ]
+          ],
+          "via": "DAT inversé et NET"
         },
         {
           "domaine": "sommeil",
@@ -4158,7 +4482,8 @@
           "preuve": "prouve",
           "refs": [
             "heal2013"
-          ]
+          ],
+          "via": "DAT inversé et NET"
         },
         {
           "domaine": "humeur",
@@ -4167,7 +4492,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "mcintyre2017"
-          ]
+          ],
+          "via": "DAT et NET : pas d’effet thymique établi"
         },
         {
           "domaine": "anxiete",
@@ -4176,7 +4502,8 @@
           "preuve": "prouve",
           "refs": [
             "coughlin2015"
-          ]
+          ],
+          "via": "DAT et NET : effet indirect, par les symptômes du TDAH"
         }
       ],
       "a_retenir": "Libérateur, pas bloqueur : c'est la distinction qui explique que son effet dopaminergique dépasse celui du méthylphénidate à occupation égale des transporteurs."
@@ -4230,7 +4557,8 @@
             "cass1995",
             "wayment2001",
             "williams2004"
-          ]
+          ],
+          "cible_id": "net"
         },
         {
           "cible": "DAT",
@@ -4239,7 +4567,8 @@
           "note": "Inhibition modérée : c'est l'autre moitié de son mécanisme.",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "cible_id": "dat"
         },
         {
           "cible": "SERT",
@@ -4249,7 +4578,8 @@
           "refs": [
             "stahl2004",
             "cusack1994"
-          ]
+          ],
+          "cible_id": "sert"
         },
         {
           "cible": "nicotiniques",
@@ -4258,7 +4588,8 @@
           "note": "Blocage non compétitif des récepteurs alpha3bêta2 et alpha4bêta2, sans déplacement de la nicotine tritiée : c'est le mécanisme de son efficacité dans le sevrage tabagique.",
           "refs": [
             "slemmer2000"
-          ]
+          ],
+          "cible_id": "nic"
         }
       ],
       "effets_cliniques": [
@@ -4269,7 +4600,8 @@
           "preuve": "prouve",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "sexualite",
@@ -4278,7 +4610,8 @@
           "preuve": "prouve",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "via": "ni SERT ni 5-HT2A stimulé"
         },
         {
           "domaine": "appetit",
@@ -4287,7 +4620,8 @@
           "preuve": "prouve",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "sommeil",
@@ -4296,7 +4630,8 @@
           "preuve": "prouve",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "via": "DAT et NET bloqués"
         },
         {
           "domaine": "moteur",
@@ -4305,7 +4640,8 @@
           "preuve": "prouve",
           "refs": [
             "stahl2004"
-          ]
+          ],
+          "via": "seuil épileptogène, mécanisme non réceptoriel"
         },
         {
           "domaine": "anxiete",
@@ -4314,7 +4650,8 @@
           "preuve": "quasi_prouve",
           "refs": [
             "baldwin2014"
-          ]
+          ],
+          "via": "NET et DAT, effet activateur"
         }
       ],
       "a_retenir": "La preuve vivante qu'un antidépresseur efficace peut ne toucher aucun récepteur de ce modèle : à garder sous la main quand l'effet sérotoninergique est mal toléré."
@@ -4353,7 +4690,8 @@
           "note": "Agoniste efficace du récepteur mu humain (Ki de l'ordre de 380 nM, EC50 de l'ordre de 190 nM), également agoniste delta à concentration bien plus élevée, inactif sur kappa.",
           "refs": [
             "gassaway2014"
-          ]
+          ],
+          "cible_id": "mu"
         }
       ],
       "effets_cliniques": [
@@ -4364,14 +4702,16 @@
           "preuve": "quasi_prouve",
           "refs": [
             "gassaway2014"
-          ]
+          ],
+          "via": "mu-opioïde"
         },
         {
           "domaine": "anxiete",
           "sens": "baisse",
           "texte": "Effet anxiolytique rapporté dans les essais français, rattaché à la plasticité hippocampique plutôt qu'à un récepteur 5-HT.",
           "preuve": "quasi_prouve",
-          "refs": []
+          "refs": [],
+          "via": "mu-opioïde, et plasticité hippocampique"
         }
       ],
       "a_retenir": "À connaître pour ce qu'elle n'est pas : elle ne touche aucun récepteur de ce modèle, et le risque de mésusage s'explique par son agonisme opioïde."

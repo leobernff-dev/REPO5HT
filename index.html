@@ -83,7 +83,8 @@ b.v{color:var(--ink);font-weight:600}
 .arrow{font-weight:800;font-size:17px;line-height:1.2}
 .p .t{display:block;font-size:14.5px}
 .p .d{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:2px}
-.p .pr{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+.p .via{display:block;margin-top:4px;font-size:11.5px;color:var(--dim);font-style:italic}
+    .p .pr{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
 .meds{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--dim)}
 .meds li{padding:3px 0 3px 14px;position:relative}
 .meds li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:2px;background:var(--faint)}
@@ -307,6 +308,8 @@ function effetsCliniques(m) {
 function ntFor(rid, sens, scale) {
   const r = RECS[rid]; if (!r || !scale) return { ht: 0, da: 0, na: 0 };
   const b = sens === 'blocage' ? r.antagoniste : r.agoniste, k = state.t / 2, o = {};
+  // les fiches hors 5-HT n'ont pas de champ nt : leur apport aux jauges est calculé dans horsCompte
+  if (!b || !b.nt) return { ht: 0, da: 0, na: 0 };
   for (const n of ['ht', 'da', 'na']) o[n] = (b.nt.aigu[n] + (b.nt.chronique[n] - b.nt.aigu[n]) * k) * scale;
   return o;
 }
@@ -339,6 +342,9 @@ function horsCompte(m) {
 
 // Le mot qui dit qu'un récepteur est stimulé, bloqué ou modulé.
 const SENSM = { stimulation: 'stimulé', blocage: 'bloqué', modulation: 'modulé' };
+// le sens fonctionnel d'une cible hors modèle, pour lui donner la même couleur que dans le profil 5-HT
+const SENSF = { agoniste: 'stimulation', indirect: 'stimulation', inhibiteur: 'blocage', antagoniste: 'blocage',
+  agoniste_inverse: 'blocage', agoniste_partiel: 'modulation' };
 const sigleDe = id => {
   const r = DATA.recepteurs.find(x => x.id === id);
   if (!r) return id;
@@ -430,6 +436,11 @@ function renderGauges() {
       + ' Sous chaque barre, le détail donne les cibles qui poussent et celles qui freinent, de la plus pesante à la plus faible. L\u2019ordre est celui du modèle, pas une mesure : il dit quelle cible l\u2019emporte, pas de combien. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.'
       + ' Ces trois barres mesurent des NIVEAUX, pas des effets cliniques : on ne peut pas classer deux molécules sur leur pouvoir anxiolytique ou sédatif en les comparant. Deux molécules peuvent faire monter la noradrénaline autant et sédater l\u2019une beaucoup, l\u2019autre pas du tout, selon les récepteurs qu\u2019elles bloquent par ailleurs.';
   } else {
+    if (!RECS[state.rec].agoniste.nt) {
+      $('#gnote').textContent = 'Les jauges restent à l\u2019état sans traitement : cette fiche décrit une cible hors du modèle 5-HT, '
+        + 'dont l\u2019apport aux niveaux est calculé molécule par molécule, pas récepteur par récepteur. Choisissez un médicament pour le voir.';
+      return;
+    }
     const pre = state.rec === '1a-auto' || state.rec === '1b';
     n = 'Échelle commune : ×1 est l\u2019état sans traitement, ×2 le double. ' + (pre
       ? 'Ce récepteur est situé avant la synapse : agir sur lui change la quantité de sérotonine libérée dans tout le cerveau.'
@@ -438,12 +449,15 @@ function renderGauges() {
   $('#gnote').textContent = n;
 }
 
-function pastille(dom, dir, txt, extra, dim) {
+// `via` nomme la cible à laquelle l'effet est attribué : demandé par Leo, parce que le texte le disait
+// une fois sur deux. Il est rendu sur sa propre ligne, et il dit aussi quand on ne sait pas attribuer.
+function pastille(dom, dir, txt, extra, dim, via) {
   const d = DOM[dom] || { nom: dom, couleur: '#8d97b4' }, c = d.couleur;
   const a = dir === 'up' || dir === 'hausse' ? '↑' : dir === 'neutre' ? '–' : '↓';
   return `<div class="p${dim ? ' off' : ''}" style="border-color:${c}55;background:${c}14">
     <span class="arrow" style="color:${c}">${a}</span>
     <span><span class="d" style="color:${c}">${esc(d.nom)}</span><span class="t">${esc(txt)}</span>
+    ${via ? `<span class="via">par ${esc(via)}</span>` : ''}
     ${extra ? `<span class="pr">${esc(extra)}</span>` : ''}</span></div>`;
 }
 
@@ -496,7 +510,7 @@ function panelMolecule() {
       const horsDose = e.dose === 'faible' ? state.dose === 2 : e.dose === 'haute' ? state.dose === 0 : false;
       const marq = [e.phase ? PHL[e.phase] : '', e.dose ? DOL[e.dose] : '', e._h ? 'Effet de classe' : '']
         .filter(Boolean).join(' \u00b7 ');
-      return pastille(e.domaine, e.sens, e.texte, marq, horsPhase || horsDose);
+      return pastille(e.domaine, e.sens, e.texte, marq, horsPhase || horsDose, e.via);
     }).join('')}</div>
     ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}
     <p class="small"><b>Règle du curseur de dose.</b> À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p>`;
@@ -520,11 +534,22 @@ function detailMolecule() {
   pf.forEach(x => (x.refs || []).forEach(r => refIds.add(r)));
   effetsCliniques(m).forEach(e => (e.refs || []).forEach(r => refIds.add(r)));
 
+  // Les cibles hors 5-HT rejoignent l'empreinte au même format : même ligne, mêmes barres, même clic vers
+  // leur fiche. Une cible sans fiche (surveillance biologique) reste listée, mais sans lien.
+  const rowsHors = hors.map(h => {
+    const c = ACTC[SENSF[h.action]] || 'var(--faint)', n = h.eff || 0, fiche = h.cible_id && RECS[h.cible_id];
+    return `<div class="pr-row${n ? '' : ' nul'}"${fiche ? ` data-rec="${esc(h.cible_id)}" role="button" tabindex="0" style="cursor:pointer"` : ''}>
+      <span class="pr-r">${esc(h.cible)}<small>${esc(fiche ? RECS[h.cible_id].site : 'surveillance biologique')}</small></span>
+      <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[h.action] || h.action)}</span>
+      <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
+      <span class="pr-n">${esc(h.note)}${h._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+  }).join('');
+
   return `<h2>Empreinte de ${esc(m.nom)} sur les récepteurs</h2>
-    <p class="sub">Cliquez une ligne pour ouvrir le récepteur et voir ce que ce blocage ou cette stimulation produit.</p>
+    <p class="sub">Cliquez une ligne pour ouvrir la cible et voir ce que ce blocage ou cette stimulation produit.</p>
+    <h3 class="hd">Récepteurs de la sérotonine</h3>
     <div class="prof">${rows}</div>
-    ${hors.length ? `<h3 class="hd">Cibles hors du modèle 5-HT</h3><div class="hm">${hors.map(h =>
-      `<span><b>${esc(h.cible)}</b> · ${esc(ACTN[h.action] || h.action)} ${'+'.repeat(h.eff) || '—'}<br>${esc(h.note)}</span>`).join('')}</div>` : ''}
+    ${hors.length ? `<h3 class="hd">Autres cibles</h3><div class="prof">${rowsHors}</div>` : ''}
     ${refIds.size ? `<details><summary>Références (${refIds.size})</summary><ul class="refs">${[...refIds].map(id => {
       const r = MED.references[id]; if (!r) return '';
       return `<li>${esc(r.citation)}${r.doi ? ` <a href="https://doi.org/${encodeURIComponent(r.doi)}">doi</a>` : ''}</li>`;
@@ -856,8 +881,15 @@ function renderMatrix() {
     const c = DOM[e.dom].couleur;
     return `<span class="mini" style="color:${c};border-color:${c}55;background:${c}12">${e.dir === 'up' ? '↑' : '↓'} ${esc(DOM[e.dom].nom)}</span>`;
   }).join('');
-  $('#mx').innerHTML = DATA.recepteurs.map(r =>
-    `<tr><td class="r">${esc(r.sigle)}<small>${esc(r.site)}</small></td><td>${line(r.agoniste)}</td><td>${line(r.antagoniste)}</td></tr>`).join('');
+  // les cibles hors 5-HT figurent dans la même synthèse, sous un intertitre : ce sont des fiches de
+  // même nature, et c'est le seul endroit où on peut les ouvrir sans passer par un médicament.
+  const tr = r => `<tr data-rec="${esc(r.id)}" style="cursor:pointer"><td class="r">${esc(r.sigle)}<small>${esc(r.site)}</small></td><td>${line(r.agoniste)}</td><td>${line(r.antagoniste)}</td></tr>`;
+  const sep = t => `<tr><td colspan="3" style="padding:16px 10px 6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border:0">${t}</td></tr>`;
+  $('#mx').innerHTML = sep('Récepteurs de la sérotonine') + DATA.recepteurs.map(tr).join('')
+    + sep('Autres cibles des psychotropes') + (DATA.autres_recepteurs || []).map(tr).join('');
+  $('#mx').querySelectorAll('tr[data-rec]').forEach(el => el.addEventListener('click', () => {
+    state.mode = 'recepteur'; state.rec = el.dataset.rec; draw(); scrollTo({ top: 0, behavior: 'smooth' });
+  }));
 }
 
 // Les récepteurs noradrénergiques ne sont pas dans le modèle 5-HT, mais sans eux
@@ -925,7 +957,8 @@ function draw() {
 
 function boot(d, med) {
   DATA = d; DOM = d.domaines; MED = med;
-  RECS = Object.fromEntries(d.recepteurs.map(r => [r.id, r]));
+  // les cibles hors 5-HT ont leur fiche sur le même modèle, mais ne figurent pas sur le schéma de la synapse
+  RECS = Object.fromEntries([...d.recepteurs, ...(d.autres_recepteurs || [])].map(r => [r.id, r]));
   MOLS = Object.fromEntries(med.molecules.map(m => [m.id, m]));
   if (!MOLS[state.mol]) state.mol = med.molecules.find(m => !/-classe$/.test(m.id)).id;
   $('#legend').innerHTML = Object.values(DOM).map(v =>
@@ -933,7 +966,7 @@ function boot(d, med) {
   $('#tps').addEventListener('input', e => { state.t = +e.target.value; draw(); });
   renderMatrix(); renderNoradrenergiques(); draw();
   $('#app').hidden = false;
-  addEventListener('claude:export', e => e.detail.setRows('#mx', DATA.recepteurs.map(r => ({
+  addEventListener('claude:export', e => e.detail.setRows('#mx', [...DATA.recepteurs, ...(DATA.autres_recepteurs || [])].map(r => ({
     'Récepteur': r.sigle + ' — ' + r.site,
     'Stimulation : effets cliniques': r.agoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; '),
     'Blocage : effets cliniques': r.antagoniste.effets.map(x => (x.dir === 'up' ? '↑ ' : '↓ ') + DOM[x.dom].nom + ' : ' + x.txt).join(' ; ')

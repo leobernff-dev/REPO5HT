@@ -24,7 +24,7 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 | **Paroxétine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET, M1 |
 | **Sertraline** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, DAT |
 | **Venlafaxine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
-| **Amitriptyline (antidépresseurs tricycliques)** | ind ++ | ind ++ |  | ant ++ |  |  |  | SERT et NET, H1, M1, alpha1 |
+| **Amitriptyline (antidépresseurs tricycliques)** | ind ++ | ind ++ |  | ant ++ |  |  |  | SERT, NET, H1, M1, alpha1 |
 | **Mirtazapine** | ind + | ind ++ |  | ant +++ | ant +++ | ant +++ |  | alpha2 (auto et hétérorécepteurs), H1 |
 | **Miansérine** |  |  |  | ant +++ | ant ++ |  |  | alpha2, H1 |
 | **Vortioxétine** | ag ++ | ag +++ | ap ++ | ind + | ind + | ant +++ | ant ++ | SERT, 5-HT1D |
@@ -34,12 +34,12 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 | **Buspirone** | ag +++ | ap ++ |  |  |  |  |  | — |
 | **Quétiapine et norquétiapine** |  | ap ++ |  | ant +++ | ant ++ |  | ant ++ | H1, NET, D2, alpha1 |
 | **Aripiprazole** |  | ap ++ |  | ant ++ | ap + |  | ant + | D2 et D3, H1 |
-| **Brexpiprazole** |  | ap +++ |  | ant +++ |  |  |  | D2 et D3, alpha1B et alpha2C, H1 |
+| **Brexpiprazole** |  | ap +++ |  | ant +++ |  |  |  | D2 et D3, alpha1B, alpha2C, H1 |
 | **Cariprazine** |  | ap ++ |  | ant + |  |  |  | D3 puis D2, 5-HT2B |
 | **Lurasidone** |  | ap ++ |  | ant +++ | ant + |  | ant +++ | D2, alpha2C |
 | **Olanzapine** |  | — |  | ant +++ | ant +++ | ant ++ |  | H1, D2, M1 à M5 |
 | **Clozapine** |  | ag ++ |  | ant +++ | ai +++ | ant ++ | ant ++ | D4 plus que D2, H1, Muscariniques, alpha1 |
-| **Rispéridone et palipéridone** |  |  |  | ant +++ | ant ++ |  | ant ++ | D2, alpha1 et alpha2, H1 |
+| **Rispéridone et palipéridone** |  |  |  | ant +++ | ant ++ |  | ant ++ | D2, alpha1, alpha2, H1 |
 | **Amisulpride** |  | — |  | — | — | — | ant +++ | D2 et D3, 5-HT2B |
 | **Halopéridol** |  |  |  | ant + | — |  |  | D2, H1 |
 | **Pimavansérine** |  |  |  | ai +++ | ai + |  |  | — |
@@ -229,7 +229,8 @@ Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A expl
 
 | Cible | Action | Intensité | Portée clinique |
 |---|---|---|---|
-| SERT et NET | inhibiteur | +++ | Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| SERT | inhibiteur | +++ | Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| NET | inhibiteur | +++ | Double inhibition. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
 | H1 | ant | +++ | Sédation et prise de poids. |
 | M1 | ant | +++ | Effets anticholinergiques, confusion chez le sujet âgé. |
 | alpha1 | ant | +++ | Hypotension orthostatique, chutes. |
@@ -258,7 +259,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 |---|---|---|---|
 | 1A post | ind | ++ | La 5-HT libérée, tous les autres récepteurs étant bloqués, agit de façon quasi sélective sur le 5-HT1A postsynaptique : c'est l'effet « 5-HT1A-like » décrit chez l'animal, bien que l'affinité directe pour le 1A soit faible. |
 | 1A auto | ind | + | Pas d'inhibition du SERT, donc pas d'accumulation massive de 5-HT au raphé : le frein autorécepteur est contourné. C'est une explication avancée pour son délai d'action plus court. |
-| 2A | ant | +++ | Blocage puissant : augmentation du sommeil lent profond, absence d'akathisie et d'anorgasmie. |
+| 2A | ant | +++ | Blocage puissant : augmentation du sommeil lent profond, absence d'anorgasmie, et correction de l'akathisie (si associée à un anti-D2 : seule, la mirtazapine n'en provoque pas, faute de blocage D2). |
 | 2C | ant | +++ | Deux conséquences opposées : levée du frein 5-HT2C sur les voies DA et NA préfrontales, utile sur l'humeur et l'anxiété, et stimulation de l'appétit, qui s'ajoute à l'effet H1. |
 | 3 | ant | +++ | Pas de nausées en début de traitement, et effet antiémétique utilisable en pratique. |
 
@@ -277,7 +278,7 @@ L'exemple le plus clair de prescription mécanistique : elle augmente la 5-HT sa
 - ↓ **digestif** — Absence de nausées, et antiémétique par blocage 5-HT3. *(démontré chez l'humain)*
 - ↑ **sexualite** — Pas de dysfonction sexuelle, le 5-HT2A étant bloqué : d'où son usage en relais ou en association après un ISRS. *(démontré chez l'humain)*
 - ↑ **humeur** — Parmi les antidépresseurs les plus efficaces en comparaison directe (Cipriani 2018). *(démontré chez l'humain)*
-- ↓ **moteur** — Traitement de l'akathisie des antipsychotiques, à 15 mg, par l'antagonisme 5-HT2A. Essai contrôlé sur 90 patients, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol. C'est l'une des rares indications où la molécule est prescrite pour une cible réceptorielle précise et non pour son effet thymique. *(démontré chez l'humain)*
+- ↓ **moteur** — Traitement de l'akathisie, à 15 mg, par l'antagonisme 5-HT2A (si associée à un anti-D2 : seule, la mirtazapine ne provoque pas d'akathisie et n'a rien à corriger). Essai contrôlé sur 90 patients sous antipsychotique, sept jours : 43 % de répondeurs contre 30 % sous propranolol 80 mg et 7 % sous placebo, et aucun arrêt pour hypotension ou bradycardie, contre cinq sur trente sous propranolol. *(démontré chez l'humain)*
 
 > **À retenir.** Augmenter la 5-HT puis fermer les mauvaises portes : la démonstration que le profil réceptoriel, et non la quantité de 5-HT, décide de la tolérance.
 
@@ -557,7 +558,8 @@ Rééquilibrage de l'aripiprazole vers la sérotonine : agonisme partiel 5-HT1A 
 | Cible | Action | Intensité | Portée clinique |
 |---|---|---|---|
 | D2 et D3 | ap | +++ | Activité intrinsèque plus faible que l'aripiprazole : moins d'akathisie. |
-| alpha1B et alpha2C | ant | ++ | Antagonisme adrénergique puissant, qui participe au profil. |
+| alpha1B | ant | ++ | Antagonisme adrénergique puissant, qui participe au profil. |
+| alpha2C | ant | ++ | Antagonisme adrénergique puissant, qui participe au profil. |
 | H1 | ant | ++ | Plus sédatif et plus pourvoyeur de poids que l'aripiprazole. |
 
 **Effets cliniques.**
@@ -620,7 +622,8 @@ Le profil 5-HT7 le plus net de la classe : antagoniste D2, 5-HT2A et 5-HT7 puiss
 | Cible | Action | Intensité | Portée clinique |
 |---|---|---|---|
 | D2 | ant | +++ | Antagoniste, non agoniste partiel. |
-| H1 et muscariniques | — | — | Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable. |
+| H1 | — | — | Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable. |
+| Muscariniques | — | — | Affinité négligeable : ni sédation marquée, ni effet anticholinergique, ni prise de poids notable. |
 | alpha2C | ant | ++ | Contribue à l'augmentation du renouvellement de la dopamine dans le cortex frontal, préférentiellement au striatum. |
 
 **Effets cliniques.**
@@ -724,7 +727,8 @@ Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 p
 | Cible | Action | Intensité | Portée clinique |
 |---|---|---|---|
 | D2 | ant | +++ | Occupation D2 plus graduelle que celle des autres antipsychotiques de l'étude de référence ; au-delà d'un certain palier, les effets extrapyramidaux et l'hyperprolactinémie apparaissent. Le métabolite actif 9-OH-rispéridone, la palipéridone, a le même profil. |
-| alpha1 et alpha2 | ant | ++ | Hypotension orthostatique. |
+| alpha1 | ant | ++ | Hypotension orthostatique. |
+| alpha2 | ant | ++ | Hypotension orthostatique. |
 | H1 | ant | ++ | Sédation et poids intermédiaires. |
 
 **Effets cliniques.**
@@ -762,7 +766,10 @@ Réputé antagoniste dopaminergique pur, c'est aussi un antagoniste 5-HT7 puissa
 |---|---|---|---|
 | D2 et D3 | ant | +++ | Antagoniste sélectif et puissant, avec une préférence limbique par rapport au striatum. |
 | 5-HT2B | ant | +++ | Cible non décrite auparavant, mise en évidence dans le même criblage. Antagoniste, donc a priori sans risque valvulaire, contrairement aux agonistes 5-HT2B. |
-| H1, muscariniques, alpha1, transporteurs | — | — | Aucune affinité mesurable : pas de sédation, pas d'effet anticholinergique, pas de prise de poids d'origine H1. |
+| H1 | — | — | Aucune affinité mesurable : ni sédation ni prise de poids d'origine histaminergique. |
+| Muscariniques | — | — | Aucune affinité mesurable : pas d'effet anticholinergique, ce qui le distingue nettement des tricycliques et de la clozapine. |
+| alpha1 | — | — | Aucune affinité mesurable : pas d'hypotension orthostatique, ce qui est rare pour un antipsychotique. |
+| SERT | — | — | Aucune affinité pour les transporteurs : son effet antidépresseur à dose basse ne passe par aucune recapture. |
 
 **Effets cliniques.**
 

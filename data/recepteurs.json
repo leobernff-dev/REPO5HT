@@ -36,6 +36,10 @@
     "sexualite": {
       "nom": "Sexualité",
       "couleur": "#ff5a6e"
+    },
+    "cardio": {
+      "nom": "Cardiovasculaire",
+      "couleur": "#f43f5e"
     }
   },
   "recepteurs": [
@@ -1007,5 +1011,1064 @@
         "citation": "Raskind MA, Peskind ER, Chow B, et al. Trial of prazosin for post-traumatic stress disorder in military veterans. N Engl J Med. 2018;378(6):507-17."
       }
     ]
-  }
+  },
+  "autres_recepteurs": [
+    {
+      "id": "sert",
+      "sigle": "SERT",
+      "site": "Transporteur, membrane présynaptique",
+      "nom": "Transporteur de la sérotonine",
+      "couplage": "Transporteur sodium-dépendant, pas un récepteur : il récupère la sérotonine de la fente.",
+      "localisation": "Terminaisons sérotoninergiques de tout le cerveau, et plaquettes.",
+      "role": "La pompe qui met fin au signal sérotoninergique. C'est la cible de la quasi-totalité des antidépresseurs modernes, et le seul moyen d'augmenter la sérotonine sans toucher à sa synthèse.",
+      "retrocontrole": "Le bloquer fait monter la sérotonine d'abord dans le raphé, où l'autorécepteur 5-HT1A freine la décharge : c'est pourquoi la sérotonine terminale ne monte pas le premier jour. Il faut deux à quatre semaines pour que cet autorécepteur se désensibilise et que le blocage se traduise enfin dans la fente.",
+      "agoniste": {
+        "mecanisme": "Aucune molécule ne stimule le transporteur en psychiatrie. La tianeptine a longtemps été décrite comme l'augmentant, ce que les travaux récents ne confirment pas : son effet passe par le récepteur mu-opioïde.",
+        "meds": [
+          "Aucune molécule psychiatrique"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Pas d'usage : vider la fente de sa sérotonine est le modèle expérimental de la rechute dépressive, pas un traitement.",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "mecanistique"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il laisse la sérotonine dans la fente. Mais c'est une augmentation NON SÉLECTIVE : elle atteint tous les récepteurs à la fois, les utiles comme les autres. Toute la pharmacologie des antidépresseurs consiste à corriger ce défaut de ciblage, soit en attendant la désensibilisation, soit en bloquant par ailleurs les récepteurs indésirables.",
+        "meds": [
+          "Tous les ISRS",
+          "Venlafaxine, duloxétine, milnacipran",
+          "Clomipramine, amitriptyline, imipramine",
+          "Vortioxétine, vilazodone"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur, mais seulement après deux à quatre semaines : le délai est celui de l'autorécepteur, pas celui du transporteur, qui est bloqué dès la première prise.",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Aggravation anxieuse des premiers jours, par stimulation du 5-HT2A, du 5-HT2C et du 5-HT3 que l'excès de sérotonine provoque.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique une fois le 5-HT1A postsynaptique durablement stimulé, qui est l'indication de première intention dans tous les troubles anxieux.",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "down",
+            "txt": "Dysfonction sexuelle, l'effet indésirable le plus durable de la classe : elle ne se désensibilise pas.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "digestif",
+            "dir": "down",
+            "txt": "Nausées des premiers jours, par le 5-HT3 du tube digestif, où se trouve la plus grande part de la sérotonine du corps.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "cusack1994",
+          "citation": "Cusack B, Nelson A, Richelson E. Binding of antidepressants to human brain receptors: focus on newer generation compounds. Psychopharmacology (Berl). 1994;114(4):559-65.",
+          "doi": "10.1007/BF02244985",
+          "pmid": "7855217"
+        },
+        {
+          "id": "westenberg1999",
+          "citation": "Westenberg HG. Pharmacology of antidepressants: selectivity or multiplicity? J Clin Psychiatry. 1999;60 Suppl 17:4-8.",
+          "doi": null,
+          "pmid": "10446734"
+        }
+      ]
+    },
+    {
+      "id": "net",
+      "sigle": "NET",
+      "site": "Transporteur, membrane présynaptique",
+      "nom": "Transporteur de la noradrénaline",
+      "couplage": "Transporteur sodium-dépendant.",
+      "localisation": "Terminaisons noradrénergiques, et cortex préfrontal où il recapte aussi la dopamine.",
+      "role": "La pompe de la noradrénaline. Le fait à retenir, et il surprend : dans le cortex préfrontal, pauvre en transporteur de la dopamine, c'est le NET qui recapte la dopamine. Le bloquer y augmente donc les deux à la fois.",
+      "retrocontrole": "Pas de boucle de rétrocontrôle aussi nette que pour la sérotonine : la noradrénaline monte dès les premiers jours, et c'est la nervosité de début de traitement sous IRSNa.",
+      "agoniste": {
+        "mecanisme": "Aucune molécule ne le stimule.",
+        "meds": [
+          "Aucune molécule psychiatrique"
+        ],
+        "effets": [
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Sans usage clinique.",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "mecanistique"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il augmente la noradrénaline partout et la dopamine dans le seul cortex préfrontal. Attention à ne pas confondre la quantité libérée et le signal reçu : si la molécule bloque aussi l'alpha1, la noradrénaline s'accumule sans passer.",
+        "meds": [
+          "Venlafaxine à dose haute, duloxétine, milnacipran",
+          "Réboxétine",
+          "Maprotiline, désipramine, nortriptyline",
+          "Méthylphénidate, atomoxétine"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur, en particulier sur le ralentissement et la perte d'élan.",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Amélioration de l'attention soutenue, par la dopamine et la noradrénaline préfrontales.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Nervosité, tachycardie et poussée tensionnelle du début de traitement, qui s'amortissent.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "digestif",
+            "dir": "down",
+            "txt": "Bouche sèche, constipation et rétention d'urine, par effet noradrénergique périphérique et non anticholinergique.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "cusack1994",
+          "citation": "Cusack B, Nelson A, Richelson E. Binding of antidepressants to human brain receptors: focus on newer generation compounds. Psychopharmacology (Berl). 1994;114(4):559-65.",
+          "doi": "10.1007/BF02244985",
+          "pmid": "7855217"
+        },
+        {
+          "id": "wayment2001",
+          "citation": "Wayment HK, Schenk JO, Sorg BA. Characterization of extracellular dopamine clearance in the medial prefrontal cortex: role of monoamine uptake and monoamine oxidase inhibition. J Neurosci. 2001;21(1):35-44.",
+          "doi": "10.1523/JNEUROSCI.21-01-00035.2001",
+          "pmid": "11150317"
+        },
+        {
+          "id": "williams2004",
+          "citation": "Williams JM, Steketee JD. Characterization of dopamine transport in crude synaptosomes prepared from rat medial prefrontal cortex. J Neurosci Methods. 2004;137(2):161-5.",
+          "doi": "10.1016/j.jneumeth.2004.02.022",
+          "pmid": "15262056"
+        },
+        {
+          "id": "cass1995",
+          "citation": "Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7.",
+          "doi": "10.1046/j.1471-4159.1995.65010201.x",
+          "pmid": "7790861"
+        }
+      ]
+    },
+    {
+      "id": "dat",
+      "sigle": "DAT",
+      "site": "Transporteur, membrane présynaptique",
+      "nom": "Transporteur de la dopamine",
+      "couplage": "Transporteur sodium-dépendant.",
+      "localisation": "Striatum et noyau accumbens surtout ; très peu présent dans le cortex préfrontal.",
+      "role": "La pompe de la dopamine, et la cible commune de tous les produits à potentiel d'abus. Sa distribution explique tout : le bloquer agit sur le striatum et l'accumbens, c'est-à-dire sur l'éveil, le mouvement et la récompense, bien plus que sur l'humeur.",
+      "retrocontrole": "L'élévation est phasique et brève, suivie d'un retour à la ligne de base et d'une tolérance à l'effet euphorisant. C'est l'inverse d'une adaptation maintenue, et c'est pourquoi monter la dopamine n'est pas un mécanisme antidépresseur.",
+      "agoniste": {
+        "mecanisme": "Aucun agoniste du transporteur. Les amphétamines font mieux : elles l'INVERSENT, ce qui éjecte la dopamine des vésicules dans la fente, indépendamment de la décharge neuronale. C'est la différence de fond avec le méthylphénidate, qui se contente de bloquer.",
+        "meds": [
+          "Amphétamine et lisdexamfétamine (libération par inversion du transport)"
+        ],
+        "effets": [
+          {
+            "dom": "moteur",
+            "dir": "up",
+            "txt": "Éveil, activation psychomotrice, et à forte dose mouvements stéréotypés.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "appetit",
+            "dir": "down",
+            "txt": "Coupe-faim marqué.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il augmente la dopamine dans le striatum et l'accumbens. Effet sur l'attention et l'impulsivité du TDAH, pas sur l'humeur : les essais contrôlés dans la dépression sont négatifs.",
+        "meds": [
+          "Méthylphénidate",
+          "Bupropion (faiblement)",
+          "Cocaïne (pas d'usage thérapeutique)"
+        ],
+        "effets": [
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Amélioration de l'attention et réduction de l'impulsivité dans le TDAH.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Pas d'effet antidépresseur établi : le méthylphénidate seul donne un odds ratio de 1,49 dont l'intervalle traverse 1.",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Insomnie d'endormissement si la prise est tardive.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Poussée anxieuse hors TDAH ; dans le TDAH de l'enfant, à l'inverse, le risque d'anxiété diminue.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "markowitz2006",
+          "citation": "Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98.",
+          "doi": "10.1089/cap.2006.16.687",
+          "pmid": "17201613"
+        },
+        {
+          "id": "heal2013",
+          "citation": "Heal DJ, Smith SL, Gosden J, Nutt DJ. Amphetamine, past and present — a pharmacological and clinical perspective. J Psychopharmacol. 2013;27(6):479-96.",
+          "doi": "10.1177/0269881113482532",
+          "pmid": "23539642"
+        },
+        {
+          "id": "mcintyre2017",
+          "citation": "McIntyre RS, Lee Y, Zhou AJ, Rosenblat JD, et al. The efficacy of psychostimulants in major depressive episodes: a systematic review and meta-analysis. J Clin Psychopharmacol. 2017;37(4):412-18.",
+          "doi": "10.1097/JCP.0000000000000723",
+          "pmid": "28590365"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "sigle": "D2 et D3",
+      "site": "Postsynaptique et autorécepteur",
+      "nom": "Récepteurs dopaminergiques D2 et D3",
+      "couplage": "Gi : inhibiteur. Un même récepteur sert d'autorécepteur avant la synapse et de récepteur cible après.",
+      "localisation": "Striatum (mouvement), noyau accumbens (motivation et psychose), hypophyse (prolactine), aire tegmentale ventrale (autorécepteur).",
+      "role": "Le récepteur de tous les antipsychotiques, sans exception. La fenêtre utile est étroite : il faut environ 65 à 80 % d'occupation pour l'effet antipsychotique, et au-delà les effets moteurs apparaissent.",
+      "retrocontrole": "Bloquer l'autorécepteur lève le frein de la cellule dopaminergique : elle décharge davantage, et c'est pourquoi un blocage D2 n'est pas un fond neutre. À dose basse, ce blocage préférentiellement présynaptique AUGMENTE la transmission : c'est le registre désinhibiteur et antidépresseur de l'amisulpride à 50 mg.",
+      "agoniste": {
+        "mecanisme": "Stimulé, il reproduit l'effet de la dopamine. Aucun agoniste plein n'a d'usage psychiatrique : ils induisent psychose et troubles du contrôle des impulsions. Les agonistes PARTIELS, eux, ont changé la classe : ils stabilisent au lieu de bloquer.",
+        "meds": [
+          "Aripiprazole, brexpiprazole, cariprazine (agonistes partiels)",
+          "Pramipexole, ropinirole (neurologie)"
+        ],
+        "effets": [
+          {
+            "dom": "perception",
+            "dir": "down",
+            "txt": "Effet antipsychotique sans blocage complet : l'agoniste partiel impose une activité intermédiaire, trop faible pour l'excès dopaminergique, suffisante pour éviter la rigidité.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "moteur",
+            "dir": "up",
+            "txt": "Akathisie, effet indésirable caractéristique de l'agonisme partiel. Elle n'est pas un syndrome extrapyramidal : au-delà de 90 % d'occupation l'aripiprazole ne donne pas de rigidité, et donne pourtant de l'akathisie.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "perception",
+            "dir": "up",
+            "txt": "Risque de psychose et de troubles du contrôle des impulsions avec un agoniste plein.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il éteint la transmission dopaminergique. La région décide de l'effet, et c'est le point que les internes confondent le plus souvent : le striatum donne les symptômes extrapyramidaux, le noyau accumbens donne l'effet antipsychotique ET la dysphorie, l'hypophyse donne l'hyperprolactinémie.",
+        "meds": [
+          "Halopéridol, amisulpride à dose antipsychotique",
+          "Rispéridone, palipéridone, olanzapine",
+          "Quétiapine et clozapine (faiblement)"
+        ],
+        "effets": [
+          {
+            "dom": "perception",
+            "dir": "down",
+            "txt": "Effet antipsychotique sur les symptômes positifs, par le noyau accumbens.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "moteur",
+            "dir": "down",
+            "txt": "Syndrome extrapyramidal : rigidité, akinésie, tremblement, par le striatum dorsal.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "humeur",
+            "dir": "down",
+            "txt": "Dysphorie neuroleptique, émoussement, perte d'élan : elle vient du blocage D2 du noyau ACCUMBENS, et non du blocage nigrostrié. Ce n'est donc pas une variante du syndrome extrapyramidal, contrairement à ce qu'on a longtemps écrit.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "sexualite",
+            "dir": "down",
+            "txt": "Hyperprolactinémie, par levée du frein dopaminergique sur l'hypophyse : galactorrhée, aménorrhée, baisse de libido.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "circuits": "Deux idées à ne pas mélanger. L'OCCUPATION dit combien de récepteurs sont pris ; l'ACTIVITÉ INTRINSÈQUE dit ce que le ligand y fait. Un antagoniste à 70 % d'occupation laisse 30 % des récepteurs à la dopamine endogène, qui continue donc de moduler. Un agoniste partiel à 90 % ne laisse presque rien : il impose partout une activité fixe, la même au repos et sous stimulus. C'est pourquoi l'aripiprazole peut n'avoir aucune rigidité et beaucoup d'akathisie : le tonus n'est pas bloqué, il est verrouillé. L'hypothèse tient debout mais n'est pas démontrée.",
+      "references": [
+        {
+          "id": "yokoi2002",
+          "citation": "Yokoi F, Gründer G, Biziere K, et al. Dopamine D2 and D3 receptor occupancy in normal humans treated with the antipsychotic drug aripiprazole (OPC 14597): a study using positron emission tomography and [11C]raclopride. Neuropsychopharmacology. 2002;27(2):248-59.",
+          "doi": "10.1016/S0893-133X(02)00304-4",
+          "pmid": "12093598"
+        },
+        {
+          "id": "voruganti2004",
+          "citation": "Voruganti LP, Awad AG. Is neuroleptic dysphoria a variant of drug-induced extrapyramidal side effects? Can J Psychiatry. 2004;49(5):285-9.",
+          "doi": "10.1177/070674370404900502",
+          "pmid": "15198463"
+        },
+        {
+          "id": "urban2007",
+          "citation": "Urban JD, Vargas GA, von Zastrow M, Mailman RB. Aripiprazole has functionally selective actions at dopamine D2 receptor-mediated signaling pathways. Neuropsychopharmacology. 2007;32(1):67-77.",
+          "doi": "10.1038/sj.npp.1301071",
+          "pmid": "16554739"
+        }
+      ]
+    },
+    {
+      "id": "h1",
+      "sigle": "H1",
+      "site": "Postsynaptique",
+      "nom": "Récepteur histaminergique H1",
+      "couplage": "Gq : excitateur. Le bloquer éteint un système éveillant.",
+      "localisation": "Noyau tubéromamillaire et ses projections diffuses, qui maintiennent l'éveil cortical.",
+      "role": "Le récepteur de la sédation et de la prise de poids. Son affinité pour les psychotropes prédit mieux la prise de poids à court terme que n'importe quelle autre cible.",
+      "retrocontrole": "Pas de rétrocontrôle utile, mais une TOLÉRANCE : la sédation antihistaminique s'atténue en une à trois semaines, alors que la prise de poids, elle, ne s'atténue pas. C'est la dissociation à annoncer au patient.",
+      "agoniste": {
+        "mecanisme": "Stimulé, il maintient l'éveil. Aucune molécule psychiatrique ne le cherche.",
+        "meds": [
+          "Aucune molécule psychiatrique"
+        ],
+        "effets": [
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Éveil, vigilance.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "mecanistique"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il sède et fait prendre du poids. C'est l'effet le plus immédiat de beaucoup de psychotropes, et le plus mal attribué : on le met souvent sur le compte de la sérotonine. Son autre particularité est son PLAFOND, parce que l'affinité est très élevée : en TEP, 15 mg de mirtazapine occupent déjà 80 à 90 % des H1 du cortex. Monter la dose n'ajoute donc presque pas de sédation, alors que les autres effets de la molécule, eux, continuent de croître.",
+        "meds": [
+          "Mirtazapine, miansérine",
+          "Amitriptyline, doxépine, trimipramine",
+          "Olanzapine, quétiapine, clozapine",
+          "Cyamémazine, cyproheptadine"
+        ],
+        "effets": [
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Endormissement rapide et sommeil continu, dès la première prise. C'est le seul effet d'un psychotrope qui soit immédiat et fiable.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "appetit",
+            "dir": "up",
+            "txt": "Prise de poids, et c'est la cible qui la prédit le mieux. Elle ne se désensibilise pas, contrairement à la sédation.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Sédation diurne et trouble attentionnel, surtout chez le sujet âgé.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique dès le premier jour, par sédation. Il est réel mais non spécifique : il ne traite pas le trouble anxieux, il en couvre les symptômes.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "kroeze2003",
+          "citation": "Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26.",
+          "doi": "10.1038/sj.npp.1300027",
+          "pmid": "12629531"
+        },
+        {
+          "id": "sato2013",
+          "citation": "Sato H, Ito C, Tashiro M, et al. Histamine H1 receptor occupancy by the new-generation antidepressants fluvoxamine and mirtazapine: a positron emission tomography study in healthy volunteers. Psychopharmacology (Berl). 2013;230(2):227-34.",
+          "doi": "10.1007/s00213-013-3146-1",
+          "pmid": "23728612"
+        },
+        {
+          "id": "kim2007",
+          "citation": "Kim SF, Huang AS, Snowman AM, Teuscher C, Snyder SH. Antipsychotic drug-induced weight gain mediated by histamine H1 receptor-linked activation of hypothalamic AMP-kinase. Proc Natl Acad Sci U S A. 2007;104(9):3456-9.",
+          "doi": "10.1073/pnas.0611417104",
+          "pmid": "17360666"
+        }
+      ]
+    },
+    {
+      "id": "m",
+      "sigle": "M1 à M5",
+      "site": "Postsynaptique",
+      "nom": "Récepteurs muscariniques",
+      "couplage": "Gq pour M1, M3, M5 ; Gi pour M2 et M4.",
+      "localisation": "Cortex et hippocampe (mémoire), cœur, tube digestif, vessie, glandes salivaires, œil.",
+      "role": "Le récepteur des effets indésirables anticholinergiques, et la raison pour laquelle on évite les tricycliques chez le sujet âgé. Depuis peu, c'est aussi une cible recherchée : la xanoméline, agoniste M1 et M4, est le premier antipsychotique sans action D2.",
+      "retrocontrole": "Pas de rétrocontrôle utile. En revanche, l'arrêt brutal d'un anticholinergique donne un rebond cholinergique : nausées, sueurs, insomnie, anxiété, souvent pris pour une rechute.",
+      "agoniste": {
+        "mecanisme": "Stimulé en M1 et M4, il réduit la transmission dopaminergique de l'accumbens sans toucher au D2. C'est la voie antipsychotique nouvelle, et elle n'a ni syndrome extrapyramidal ni hyperprolactinémie.",
+        "meds": [
+          "Xanoméline (nouvelle classe, hors du périmètre de cette page)",
+          "N-desméthylclozapine, métabolite de la clozapine"
+        ],
+        "effets": [
+          {
+            "dom": "perception",
+            "dir": "down",
+            "txt": "Effet antipsychotique sans blocage D2.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "digestif",
+            "dir": "up",
+            "txt": "Nausées, sueurs et hypersialorrhée, qui limitent la tolérance.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il donne le cortège classique, et surtout un trouble cognitif qu'on sous-estime. Chez le sujet âgé, la charge anticholinergique cumulée est un facteur de confusion et de chute à part entière.",
+        "meds": [
+          "Amitriptyline, clomipramine, trimipramine, doxépine",
+          "Clozapine, olanzapine",
+          "Correcteurs antiparkinsoniens"
+        ],
+        "effets": [
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Trouble de la mémoire récente, ralentissement, et risque confusionnel chez le sujet âgé. C'est l'effet le plus grave de la liste, et le moins visible.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "digestif",
+            "dir": "down",
+            "txt": "Bouche sèche, constipation, parfois jusqu'à l'occlusion.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "moteur",
+            "dir": "down",
+            "txt": "Correction des symptômes extrapyramidaux : c'est l'usage recherché des correcteurs, et l'explication de la rareté des SEP sous clozapine.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Rétention d'urine et trouble de l'accommodation ; glaucome par fermeture de l'angle, rare mais grave.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "cusack1994",
+          "citation": "Cusack B, Nelson A, Richelson E. Binding of antidepressants to human brain receptors: focus on newer generation compounds. Psychopharmacology (Berl). 1994;114(4):559-65.",
+          "doi": "10.1007/BF02244985",
+          "pmid": "7855217"
+        },
+        {
+          "id": "bymaster1996",
+          "citation": "Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96.",
+          "doi": "10.1016/0893-133X(94)00129-N",
+          "pmid": "8822531"
+        }
+      ]
+    },
+    {
+      "id": "alpha1",
+      "sigle": "Alpha1",
+      "site": "Postsynaptique",
+      "nom": "Récepteur adrénergique alpha1",
+      "couplage": "Gq : excitateur. De BASSE affinité pour la noradrénaline, donc engagé seulement aux concentrations élevées.",
+      "localisation": "Amygdale, cortex préfrontal, vaisseaux, muscle lisse.",
+      "role": "Le récepteur de la branche descendante de la courbe en U noradrénergique. Tant que la noradrénaline reste modérée, il ne fait rien ; au-delà, il éteint la décharge préfrontale et renforce l'amygdale. C'est lui qui rend une poussée noradrénergique anxiogène.",
+      "retrocontrole": "Dans le modèle, l'alpha1 bloqué est un VERROU : la noradrénaline continue d'être libérée mais le signal ne passe plus. C'est pourquoi un tricyclique peut libérer beaucoup de noradrénaline et rester sédatif, ce que la jauge et les billes montrent séparément.",
+      "agoniste": {
+        "mecanisme": "Stimulé par le stress, la yohimbine ou la première semaine d'un traitement noradrénergique. Aucun médicament psychiatrique ne le cherche.",
+        "meds": [
+          "Aucune molécule psychiatrique",
+          "Stress, yohimbine, début d'IRSNa"
+        ],
+        "effets": [
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Anxiété, hypervigilance, cauchemars. La yohimbine a déclenché des attaques de panique chez 37 patients paniqueurs sur 68, contre 1 sujet sain sur 20.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "cognition",
+            "dir": "down",
+            "txt": "Extinction de la décharge préfrontale, donc perte du contrôle descendant sur l'amygdale.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il coupe le signal noradrénergique sans toucher à la libération. Effet anxiolytique et sédatif réel mais peu spécifique, et payé en hypotension orthostatique. La prazosine en a fait une indication propre.",
+        "meds": [
+          "Prazosine (cauchemars du stress post-traumatique)",
+          "Amitriptyline, trazodone, clozapine",
+          "Quétiapine, rispéridone, cyamémazine"
+        ],
+        "effets": [
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique et sédatif, dès la première prise et durable. Il n'est pas spécifique : l'halopéridol bloque l'alpha1 et n'est pas anxiolytique.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Réduction des cauchemars du stress post-traumatique sous prazosine : deux essais croisés positifs, mais le grand essai coopératif sur 304 vétérans est négatif sur ses trois critères principaux. Ne pas la présenter comme acquise.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "cardio",
+            "dir": "down",
+            "txt": "Hypotension orthostatique, vertiges et chutes, surtout à l'instauration et chez le sujet âgé.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "charney1987",
+          "citation": "Charney DS, Woods SW, Goodman WK, Heninger GR. Neurobiological mechanisms of panic anxiety: biochemical and behavioral correlates of yohimbine-induced panic attacks. Am J Psychiatry. 1987;144(8):1030-6.",
+          "doi": "10.1176/ajp.144.8.1030",
+          "pmid": "3300391"
+        },
+        {
+          "id": "arnsten2007",
+          "citation": "Arnsten AFT. Catecholamine and second messenger influences on prefrontal cortical networks of « representational knowledge »: a rational bridge between genetics and the symptoms of mental illness. Cereb Cortex. 2007;17 Suppl 1:i6-15.",
+          "doi": "10.1093/cercor/bhm033",
+          "pmid": "17434905"
+        },
+        {
+          "id": "raskind2003",
+          "citation": "Raskind MA, Peskind ER, Kanter ED, et al. Reduction of nightmares and other PTSD symptoms in combat veterans by prazosin: a placebo-controlled study. Am J Psychiatry. 2003;160(2):371-3.",
+          "doi": "10.1176/appi.ajp.160.2.371",
+          "pmid": "12562588"
+        },
+        {
+          "id": "taylor2008",
+          "citation": "Taylor FB, Martin P, Thompson C, et al. Prazosin effects on objective sleep measures and clinical symptoms in civilian trauma posttraumatic stress disorder: a placebo-controlled study. Biol Psychiatry. 2008;63(6):629-32.",
+          "doi": "10.1016/j.biopsych.2007.07.001",
+          "pmid": "17868655"
+        },
+        {
+          "id": "raskind2018",
+          "citation": "Raskind MA, Peskind ER, Chow B, et al. Trial of prazosin for post-traumatic stress disorder in military veterans. N Engl J Med. 2018;378(6):507-17.",
+          "doi": "10.1056/NEJMoa1507598",
+          "pmid": "29414272"
+        }
+      ]
+    },
+    {
+      "id": "alpha2",
+      "sigle": "Alpha2",
+      "site": "Autorécepteur présynaptique et récepteur postsynaptique",
+      "nom": "Récepteur adrénergique alpha2",
+      "couplage": "Gi : inhibiteur. De HAUTE affinité pour la noradrénaline, donc occupé en premier.",
+      "localisation": "Terminaisons noradrénergiques et sérotoninergiques (autorécepteur et hétérorécepteur) ; cortex préfrontal (alpha2A postsynaptique).",
+      "role": "Le récepteur à ne pas confondre avec lui-même, exactement comme le 5-HT1A. Avant la synapse, c'est un frein sur la libération. Après la synapse, dans le cortex préfrontal, c'est le bras ANXIOLYTIQUE du système : son occupation est le sommet de la courbe en U.",
+      "retrocontrole": "Bloquer l'autorécepteur lève le frein : plus de noradrénaline, et plus de sérotonine aussi, parce que les hétérorécepteurs alpha2 des terminaisons sérotoninergiques sautent en même temps. C'est le mécanisme entier de la mirtazapine.",
+      "agoniste": {
+        "mecanisme": "Stimulé, il réduit la décharge noradrénergique par l'autorécepteur, et renforce le contrôle préfrontal par l'alpha2A postsynaptique. Deux effets opposés en apparence, qui tiennent au site.",
+        "meds": [
+          "Clonidine",
+          "Guanfacine (plus sélective du site postsynaptique)",
+          "Dexmédétomidine (sédation en réanimation)"
+        ],
+        "effets": [
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Atténuation des syndromes de sevrage aux opiacés, en éteignant la tempête noradrénergique.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Amélioration de l'attention soutenue et de la mémoire de travail par l'alpha2A préfrontal, et baisse de la réactivité émotionnelle : c'est la place de la guanfacine dans le TDAH.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "cardio",
+            "dir": "up",
+            "txt": "Sédation et baisse de la pression artérielle, par l'autorécepteur.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, le frein saute : la noradrénaline ET la sérotonine augmentent, sans toucher à aucun transporteur. Seul, ce serait anxiogène, et la yohimbine le prouve. C'est pourquoi la mirtazapine y ajoute le blocage du 5-HT2A, du 5-HT2C et du 5-HT3 : ce qui est libéré n'arrive plus que sur le 5-HT1A.",
+        "meds": [
+          "Mirtazapine, miansérine",
+          "Yohimbine (pas d'usage thérapeutique)"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur sans inhibition de la recapture : c'est la démonstration qu'on peut monter la sérotonine autrement que par le transporteur.",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Anxiété et attaques de panique si le blocage est isolé, sans les blocages sérotoninergiques qui l'accompagnent dans la mirtazapine.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "deboer1996",
+          "citation": "de Boer T. The pharmacologic profile of mirtazapine. J Clin Psychiatry. 1996;57 Suppl 4:19-25.",
+          "doi": null,
+          "pmid": "8636062"
+        },
+        {
+          "id": "charney1987",
+          "citation": "Charney DS, Woods SW, Goodman WK, Heninger GR. Neurobiological mechanisms of panic anxiety: biochemical and behavioral correlates of yohimbine-induced panic attacks. Am J Psychiatry. 1987;144(8):1030-6.",
+          "doi": "10.1176/ajp.144.8.1030",
+          "pmid": "3300391"
+        },
+        {
+          "id": "arnsten2007",
+          "citation": "Arnsten AFT. Catecholamine and second messenger influences on prefrontal cortical networks of « representational knowledge »: a rational bridge between genetics and the symptoms of mental illness. Cereb Cortex. 2007;17 Suppl 1:i6-15.",
+          "doi": "10.1093/cercor/bhm033",
+          "pmid": "17434905"
+        }
+      ]
+    },
+    {
+      "id": "mt",
+      "sigle": "MT1 et MT2",
+      "site": "Postsynaptique",
+      "nom": "Récepteurs mélatoninergiques",
+      "couplage": "Gi : inhibiteur.",
+      "localisation": "Noyau suprachiasmatique, l'horloge centrale.",
+      "role": "La seule cible du modèle qui n'agit sur aucune monoamine. Son intérêt est de resynchroniser le rythme veille-sommeil, et l'hypothèse de l'agomélatine est que cette resynchronisation, associée au blocage du 5-HT2C, suffit à un effet antidépresseur.",
+      "retrocontrole": "Pas de rétrocontrôle monoaminergique. L'effet dépend entièrement de l'HEURE de la prise, ce qui est unique en psychiatrie : donnée le matin, la molécule décale l'horloge dans le mauvais sens.",
+      "agoniste": {
+        "mecanisme": "Stimulés, ils avancent la phase circadienne et facilitent l'endormissement, sans effet hypnotique direct : ce n'est pas un somnifère, c'est un synchroniseur.",
+        "meds": [
+          "Agomélatine",
+          "Mélatonine à libération prolongée"
+        ],
+        "effets": [
+          {
+            "dom": "sommeil",
+            "dir": "up",
+            "txt": "Endormissement facilité et rythme veille-sommeil resynchronisé, sans sédation résiduelle le lendemain ni dépendance.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          },
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Contribution à l'effet antidépresseur de l'agomélatine, en synergie avec son blocage du 5-HT2C. Seule, la mélatonine n'est pas antidépressive.",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Aucun antagoniste en usage.",
+        "meds": [
+          "Aucune molécule psychiatrique"
+        ],
+        "effets": [
+          {
+            "dom": "sommeil",
+            "dir": "down",
+            "txt": "Sans usage clinique.",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "mecanistique"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "racagni2011",
+          "citation": "Racagni G, Riva MA, Molteni R, et al. Mode of action of agomelatine: synergy between melatonergic and 5-HT2C receptors. World J Biol Psychiatry. 2011;12(8):574-87.",
+          "doi": "10.3109/15622975.2011.595823",
+          "pmid": "21999473"
+        },
+        {
+          "id": "dubovsky2009",
+          "citation": "Dubovsky SL, Warren C. Agomelatine, a melatonin agonist with antidepressant properties. Expert Opin Investig Drugs. 2009;18(10):1533-40.",
+          "doi": "10.1517/13543780903292634",
+          "pmid": "19758108"
+        }
+      ]
+    },
+    {
+      "id": "2b",
+      "sigle": "5-HT2B",
+      "site": "Postsynaptique et périphérique",
+      "nom": "Récepteur 5-HT2B",
+      "couplage": "Gq : excitateur.",
+      "localisation": "Valves cardiaques, artères pulmonaires, et quelques populations centrales.",
+      "role": "Le récepteur qu'il faut connaître pour ce qu'il ne faut PAS faire : sa stimulation prolongée est la cause des valvulopathies et de l'hypertension artérielle pulmonaire qui ont fait retirer la fenfluramine, le benfluorex et le pergolide.",
+      "retrocontrole": "Pas de rétrocontrôle. Le risque est cumulatif et dépend de la durée d'exposition, pas d'un pic.",
+      "agoniste": {
+        "mecanisme": "Stimulé durablement, il fait proliférer les fibroblastes des valves cardiaques. C'est une contre-indication de principe pour tout nouveau sérotoninergique : le criblage 5-HT2B est devenu systématique en développement.",
+        "meds": [
+          "Fenfluramine, benfluorex (retirés)",
+          "Pergolide, cabergoline à forte dose"
+        ],
+        "effets": [
+          {
+            "dom": "cardio",
+            "dir": "down",
+            "txt": "Valvulopathie et hypertension artérielle pulmonaire, après exposition prolongée.",
+            "force": 3,
+            "phase": "chronique",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il est sans risque valvulaire. Plusieurs antipsychotiques sont antagonistes 5-HT2B sans que cela leur confère d'effet recherché : c'est une propriété rassurante, pas un mécanisme.",
+        "meds": [
+          "Amisulpride",
+          "Plusieurs antipsychotiques, de façon incidente"
+        ],
+        "effets": [
+          {
+            "dom": "cardio",
+            "dir": "up",
+            "txt": "Pas d'effet clinique recherché : l'intérêt est l'absence de risque, non un bénéfice.",
+            "force": 1,
+            "phase": "tous",
+            "preuve": "mecanistique"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "abbas2009",
+          "citation": "Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28.",
+          "doi": "10.1007/s00213-009-1521-8",
+          "pmid": "19337725"
+        }
+      ]
+    },
+    {
+      "id": "1d",
+      "sigle": "5-HT1D",
+      "site": "Autorécepteur terminal",
+      "nom": "Récepteur 5-HT1D",
+      "couplage": "Gi : inhibiteur.",
+      "localisation": "Terminaisons sérotoninergiques, et vaisseaux méningés.",
+      "role": "Le cousin du 5-HT1B, avec lequel il partage le rôle d'autorécepteur terminal : il freine la libération de sérotonine à la terminaison, en aval de l'autorécepteur du raphé.",
+      "retrocontrole": "Le bloquer lève un frein supplémentaire sur la libération et s'ajoute à l'inhibition du transporteur. C'est l'un des bras du profil multimodal de la vortioxétine.",
+      "agoniste": {
+        "mecanisme": "Stimulé, il est la cible des triptans : la vasoconstriction méningée de la crise migraineuse.",
+        "meds": [
+          "Sumatriptan et les autres triptans (neurologie)"
+        ],
+        "effets": [
+          {
+            "dom": "cardio",
+            "dir": "down",
+            "txt": "Vasoconstriction méningée, traitement de la crise de migraine.",
+            "force": 3,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il augmente la libération de sérotonine à la terminaison, en plus du blocage du transporteur.",
+        "meds": [
+          "Vortioxétine"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Contribution à l'effet antidépresseur, par une sérotonine terminale plus abondante que sous un ISRS seul.",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "sanchez2015",
+          "citation": "Sanchez C, Asin KE, Artigas F. Vortioxetine, a novel antidepressant with multimodal activity: review of preclinical and clinical data. Pharmacol Ther. 2015;145:43-57.",
+          "doi": "10.1016/j.pharmthera.2014.07.001",
+          "pmid": "25016186"
+        }
+      ]
+    },
+    {
+      "id": "nic",
+      "sigle": "Nicotiniques",
+      "site": "Ionotrope",
+      "nom": "Récepteurs nicotiniques à l'acétylcholine",
+      "couplage": "Canal ionique, pas un récepteur couplé à une protéine G : l'effet est immédiat.",
+      "localisation": "Aire tegmentale ventrale, noyau accumbens, cortex, ganglions.",
+      "role": "La cible de la dépendance tabagique, et un mécanisme discret du bupropion : il n'est pas seulement inhibiteur de la recapture, il est aussi antagoniste non compétitif de ces récepteurs.",
+      "retrocontrole": "L'exposition chronique à la nicotine les fait AUGMENTER en nombre, ce qui explique le manque au sevrage : des récepteurs surnuméraires sans leur ligand.",
+      "agoniste": {
+        "mecanisme": "Stimulés, ils libèrent de la dopamine dans l'accumbens. C'est la voie de la dépendance, et celle des substituts nicotiniques.",
+        "meds": [
+          "Nicotine et ses substituts",
+          "Varénicline (agoniste partiel)"
+        ],
+        "effets": [
+          {
+            "dom": "cognition",
+            "dir": "up",
+            "txt": "Amélioration transitoire de l'attention.",
+            "force": 2,
+            "phase": "aigu",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Soulagement du manque, qui est la raison de la poursuite du tabagisme bien plus que le plaisir.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqués, ils atténuent l'effet renforçant de la nicotine. C'est la part de l'effet du bupropion sur le sevrage tabagique qui ne s'explique pas par la recapture.",
+        "meds": [
+          "Bupropion"
+        ],
+        "effets": [
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Contribution à l'aide au sevrage tabagique, en plus de l'effet dopaminergique et noradrénergique.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "slemmer2000",
+          "citation": "Slemmer JE, Martin BR, Damaj MI. Bupropion is a nicotinic antagonist. J Pharmacol Exp Ther. 2000;295(1):321-7.",
+          "doi": null,
+          "pmid": "10991997"
+        },
+        {
+          "id": "stahl2004",
+          "citation": "Stahl SM, Pradko JF, Haight BR, Modell JG, Rockett CB, Learned-Coughlin S. A review of the neuropharmacology of bupropion, a dual norepinephrine and dopamine reuptake inhibitor. Prim Care Companion J Clin Psychiatry. 2004;6(4):159-66.",
+          "doi": "10.4088/pcc.v06n0403",
+          "pmid": "15361919"
+        }
+      ]
+    },
+    {
+      "id": "mu",
+      "sigle": "Mu-opioïde",
+      "site": "Postsynaptique",
+      "nom": "Récepteur mu-opioïde",
+      "couplage": "Gi : inhibiteur.",
+      "localisation": "Système limbique, tronc cérébral, moelle, tube digestif.",
+      "role": "La cible inattendue de la tianeptine. On a longtemps enseigné qu'elle augmentait la recapture de la sérotonine, ce qui était faux : son action est un agonisme mu, d'affinité modeste mais réelle.",
+      "retrocontrole": "Tolérance et dépendance, comme pour tout agoniste mu. C'est la raison des mésusages de la tianeptine à forte dose, documentés et parfois graves.",
+      "agoniste": {
+        "mecanisme": "Stimulé, il donne analgésie, euphorie et apaisement. L'affinité de la tianeptine est faible, ce qui explique qu'elle soit bien tolérée aux doses usuelles et détournée aux doses fortes.",
+        "meds": [
+          "Tianeptine",
+          "Buprénorphine (agoniste partiel, addictologie)"
+        ],
+        "effets": [
+          {
+            "dom": "humeur",
+            "dir": "up",
+            "txt": "Effet antidépresseur de la tianeptine, aujourd'hui rapporté à cette cible et non à un effet sérotoninergique.",
+            "force": 2,
+            "phase": "chronique",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "anxiete",
+            "dir": "down",
+            "txt": "Effet anxiolytique.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "quasi_prouve"
+          },
+          {
+            "dom": "digestif",
+            "dir": "down",
+            "txt": "Constipation, et à forte dose dépression respiratoire.",
+            "force": 2,
+            "phase": "tous",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "antagoniste": {
+        "mecanisme": "Bloqué, il est la cible de la naltrexone en addictologie, hors du périmètre de cette page.",
+        "meds": [
+          "Naltrexone, naloxone (addictologie)"
+        ],
+        "effets": [
+          {
+            "dom": "anxiete",
+            "dir": "up",
+            "txt": "Syndrome de sevrage si un agoniste est en place.",
+            "force": 3,
+            "phase": "aigu",
+            "preuve": "prouve"
+          }
+        ]
+      },
+      "references": [
+        {
+          "id": "gassaway2014",
+          "citation": "Gassaway MM, Rives ML, Kruegel AC, Javitch JA, Sames D. The atypical antidepressant and neurorestorative agent tianeptine is a μ-opioid receptor agonist. Transl Psychiatry. 2014;4(7):e411.",
+          "doi": "10.1038/tp.2014.30",
+          "pmid": "25026323"
+        }
+      ]
+    }
+  ]
 }
