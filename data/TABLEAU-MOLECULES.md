@@ -24,7 +24,7 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 | **Paroxétine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET, M1 |
 | **Sertraline** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, DAT |
 | **Venlafaxine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
-| **Amitriptyline (antidépresseurs tricycliques)** | ind ++ |  |  | ant ++ |  |  |  | SERT et NET, H1, M1, alpha1 |
+| **Amitriptyline (antidépresseurs tricycliques)** | ind ++ | ind ++ |  | ant ++ |  |  |  | SERT et NET, H1, M1, alpha1 |
 | **Mirtazapine** | ind + | ind ++ |  | ant +++ | ant +++ | ant +++ |  | alpha2 (auto et hétérorécepteurs), H1 |
 | **Miansérine** |  |  |  | ant +++ | ant ++ |  |  | alpha2, H1 |
 | **Vortioxétine** | ag ++ | ag +++ | ap ++ | ind + | ind + | ant +++ | ant ++ | SERT, 5-HT1D |
@@ -222,6 +222,7 @@ Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A expl
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
 | 2A | ant | ++ | Neutralise d'emblée la stimulation 5-HT2A produite par la hausse de 5-HT : sommeil lent profond préservé, pas d'akathisie, moins d'anorgasmie que sous ISRS. |
+| 1A post | ind | ++ | La sérotonine accumulée par le blocage du SERT atteint le 5-HT1A postsynaptique, une fois l'autorécepteur désensibilisé : c'est la même voie que sous ISRS, et c'est elle qui porte l'effet antidépresseur. Le blocage 5-HT2A ne s'y oppose pas, il retire seulement l'insomnie et l'akathisie. |
 | 1A auto | ind | ++ | Même rétrocontrôle initial que les ISRS. |
 
 **Cibles hors modèle.**
@@ -237,7 +238,7 @@ Inhibition SERT et NET plus un antagonisme 5-HT2A franc : le blocage 5-HT2A expl
 
 - ↑ **sommeil** — Sommeil amélioré par le double blocage H1 et 5-HT2A. *(démontré chez l'humain)*
 - ↑ **appetit** — Prise de poids, principalement H1. *(démontré chez l'humain)*
-- ↑ **humeur** — Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), mais aussi l'un des plus forts taux d'arrêt pour effets indésirables. *(démontré chez l'humain)*
+- ↑ **humeur** — Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), au prix de la tolérance. La voie est la même que sous ISRS : le blocage du SERT accumule la sérotonine, qui atteint le 5-HT1A postsynaptique une fois l'autorécepteur désensibilisé. S'y ajoute la dopamine préfrontale, que le blocage du NET fait monter là où il n'y a pas de DAT. *(démontré chez l'humain)*
 - ↓ **anxiete** — Anxiolyse dès les premiers jours, par les blocages H1, alpha1 et 5-HT2A : la noradrénaline libérée monte, mais le signal alpha1 ne passe pas. Les tricycliques sont efficaces dans le TAG, démontré pour l'imipramine. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
 > **À retenir.** Un ISRS plus un antagoniste 5-HT2A : même renforcement sérotoninergique, tolérance opposée sur le sommeil et la sexualité, au prix des effets H1, M1 et alpha1.

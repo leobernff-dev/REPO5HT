@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.3",
+    "version": "1.4",
     "date": "2026-12-30",
     "titre": "Profils réceptoriels des psychotropes — mode « profil de molécule »",
     "recepteurs": [
@@ -502,6 +502,18 @@
           ]
         },
         {
+          "recepteur": "1a-post",
+          "action": "indirect",
+          "intensite": 2,
+          "sens_fonctionnel": "stimulation",
+          "note": "La sérotonine accumulée par le blocage du SERT atteint le 5-HT1A postsynaptique, une fois l'autorécepteur désensibilisé : c'est la même voie que sous ISRS, et c'est elle qui porte l'effet antidépresseur. Le blocage 5-HT2A ne s'y oppose pas, il retire seulement l'insomnie et l'akathisie.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013",
+            "owens1997"
+          ]
+        },
+        {
           "recepteur": "1a-auto",
           "action": "indirect",
           "intensite": 2,
@@ -577,10 +589,12 @@
         {
           "domaine": "humeur",
           "sens": "hausse",
-          "texte": "Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), mais aussi l'un des plus forts taux d'arrêt pour effets indésirables.",
+          "texte": "Efficacité antidépressive la plus élevée du réseau de Cipriani (OR 2,13 contre placebo), au prix de la tolérance. La voie est la même que sous ISRS : le blocage du SERT accumule la sérotonine, qui atteint le 5-HT1A postsynaptique une fois l'autorécepteur désensibilisé. S'y ajoute la dopamine préfrontale, que le blocage du NET fait monter là où il n'y a pas de DAT.",
           "preuve": "prouve",
           "refs": [
-            "cipriani2018"
+            "cipriani2018",
+            "celada2013",
+            "wayment2001"
           ]
         },
         {
