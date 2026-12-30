@@ -371,14 +371,38 @@
           "cible": "M1",
           "action": "antagoniste",
           "intensite": 2,
-          "note": "Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué.",
+          "note": "Effet anticholinergique le plus marqué de la classe, coté ++ : au-dessus de la maprotiline et de la cyamémazine, en dessous des tricycliques qui sont à +++. Sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué, et c'est à lui qu'on rapporte sa sédation.",
           "refs": [
-            "owens1997"
+            "owens1997",
+            "pae2007"
           ],
           "cible_id": "m"
         }
       ],
       "effets_cliniques": [
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Plutôt sédative, à la différence des autres ISRS, ce qui justifie la prise du soir. Elle reste soumise à l'insomnie de classe des premiers jours : les deux coexistent.",
+          "preuve": "mecanistique",
+          "refs": [
+            "pae2007",
+            "owens1997"
+          ],
+          "via": "M1 bloqué, attribution probable et non démontrée : la revue écrit « peut-être du fait de son activité anticholinergique »"
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "baisse",
+          "texte": "Effet anxiolytique à moyen terme, qui s'installe en quelques semaines comme pour toute la classe. Ce qui lui est propre est l'étendue de ses indications : TOC, trouble panique, TAG, état de stress post-traumatique et phobie sociale, soit plus que tout autre antidépresseur. Son efficacité dans la dépression reste en revanche comparable à celle des autres ISRS.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013",
+            "pae2007"
+          ],
+          "phase": "chronique",
+          "via": "SERT → 5-HT1A postsynaptique ; l'étendue des indications vient des essais, pas d'une supériorité réceptorielle"
+        },
         {
           "domaine": "appetit",
           "sens": "hausse",
@@ -5616,6 +5640,13 @@
       "pmid": "9231825",
       "doi_verifie": true,
       "lecture": "résumé"
+    },
+    "pae2007": {
+      "citation": "Pae CU, Patkar AA. Paroxetine: current status in psychiatry. Expert Rev Neurother. 2007;7(2):107-20.",
+      "doi": "10.1586/14737175.7.2.107",
+      "pmid": "17286545",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier) ; revue portant un erratum publié (Expert Rev Neurother 2007;7(3):313-4)"
     }
   }
 }

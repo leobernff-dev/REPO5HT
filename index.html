@@ -814,6 +814,12 @@ function anxiete(brut) {
   add(1.5 * act('2a', 'blocage'), '5-HT2A bloqué', retient);
   add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
   add(1.5 * cible(/H1/, 'antagoniste'), 'H1 bloqué', retient);
+  // Demandé par Leo (30/12) : la bande ne voyait pas l'anticholinergique, alors que c'est à lui
+  // qu'on rapporte la sédation de la paroxétine, l'ISRS qu'on donne le soir. Poids 1, donc sous
+  // le H1 : la sédation anticholinergique est réelle mais moins franche, et l'attribution de
+  // l'effet clinique reste une inférence du profil de liaison (Pae et Patkar 2007 écrivent
+  // « peut-être »). Les libellés de la base sont M1, M1 à M5 et Muscariniques : les trois.
+  add(1 * cible(/^M1|MUSCARIN/, 'antagoniste'), 'muscariniques bloqués', retient);
   add(0.8 * a1bloc, a1bloc && surcharge > 0.4 ? 'noradrénaline : alpha1 bloqué' : 'alpha1 bloqué', retient);
   // Un agoniste alpha2 fait les deux bras du U d'un coup : il éteint la décharge noradrénergique,
   // donc la poussée anxiogène, ET occupe directement l'alpha2A préfrontal. C'est la clonidine, et
@@ -912,6 +918,18 @@ function renderDynamique() {
     txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
       : '5-HT2A bloqué seul \u2192 pas d\u2019action sur les taux de DA et de NA, mais sommeil lent profond et moins d\u2019akathisie sous anti-D2. Stimulé, il monte la dopamine.',
     c: '#4ad7ff', f: '#7fe3ff' });
+  // Demandé par Leo (30/12) : « tu mets un cartel M1 bloqué = anticholinergique pour ceux qui ont
+  // ça ». Il manquait, alors que c'est ce qui explique qu'on donne la paroxétine le soir, et que
+  // la seule ligne de sommeil visible était l'insomnie de classe par le 5-HT2A. Le qualificatif
+  // suit l'intensité : +++ pour les tricycliques, ++ pour la paroxétine, + pour la maprotiline.
+  const im = state.mode === 'molecule'
+    ? (horsModele(MOLS[state.mol]).find(h => /^M1|MUSCARIN/.test(h.cible.toUpperCase())
+        && h.action === 'antagoniste' && h.effN) || {}).effN || 0
+    : 0;
+  if (im) cartels.push({
+    txt: 'M1 bloqué \u2192 effet anticholinergique ' + (im > 0.8 ? 'marqué' : im > 0.5 ? 'net' : 'léger')
+      + ' : sédation, bouche sèche, constipation',
+    c: '#a78bfa', f: '#c4b5fd' });
   // La taille suit la dose. Un texte trop long se réduit, puis passe sur deux lignes :
   // il ne doit jamais déborder du cartel, ce qui arrivait dès qu'une phrase s'allongeait.
   const MAXW = 606, FSMAX = [12, 13.5, 15.5][state.dose], UNL = [26, 30, 34][state.dose];
@@ -960,9 +978,15 @@ function renderDynamique() {
     let g = `<text x="${x}" y="586" font-size="9.5" font-weight="800" fill="${col}">${esc(titre)}</text>`;
     if (!liste.length) return g + `<text x="${x}" y="602" font-size="10" fill="#4e5775">rien ici</text>`;
     // la colonne ne doit jamais déborder de la bande : un libellé long se réduit
-    return g + liste.slice(0, 5).map((n, i) => {
+    // La colonne était plafonnée à CINQ lignes, et le terme muscarinique ajouté le 30/12 en
+    // portait certaines à six : la sixième aurait disparu en silence, ce que Leo avait déjà
+    // relevé une fois. Plafond porté à SEPT, avec un interligne qui se resserre quand il le
+    // faut, pour que la dernière ligne reste dans le viewBox, qui s'arrête à 672. Maximum
+    // observé sur les 40 molécules x 3 doses x 3 temps : six, à droite, sur la mirtazapine.
+    const pas = liste.length > 6 ? 11 : 13;
+    return g + liste.slice(0, 7).map((n, i) => {
       const fz = Math.max(8, Math.min(10, 158 / (n.length * 0.52)));
-      return `<text x="${x}" y="${602 + i * 14}" font-size="${fz.toFixed(1)}" fill="${col}">${esc(n)}</text>`;
+      return `<text x="${x}" y="${600 + i * pas}" font-size="${fz.toFixed(1)}" fill="${col}">${esc(n)}</text>`;
     }).join('');
   };
   t += `<text x="${X0}" y="596" font-size="9.5" fill="#12c99a" font-weight="700">\u2190 moins anxieux</text>

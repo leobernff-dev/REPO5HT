@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 40 molécules, 70 références.
+Compagnon lisible de `data/medicaments.json`. 40 molécules, 71 références.
 
 ## Comment lire le tableau
 
@@ -158,10 +158,12 @@ ISRS le plus puissant sur le SERT, mais aussi le moins « sélectif » : affinit
 |---|---|---|---|
 | SERT | inhibiteur | +++ | Affinité la plus élevée de la classe. |
 | NET | inhibiteur | ++ | Affinité NET modérément élevée, contrairement à l'idée reçue d'une sélectivité pure pour le SERT. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
-| M1 | ant | ++ | Effet anticholinergique : sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué. |
+| M1 | ant | ++ | Effet anticholinergique le plus marqué de la classe, coté ++ : au-dessus de la maprotiline et de la cyamémazine, en dessous des tricycliques qui sont à +++. Sécheresse buccale, constipation, prise de poids, syndrome d'arrêt marqué, et c'est à lui qu'on rapporte sa sédation. |
 
 **Effets cliniques.**
 
+- ↑ **sommeil** — Plutôt sédative, à la différence des autres ISRS, ce qui justifie la prise du soir. Elle reste soumise à l'insomnie de classe des premiers jours : les deux coexistent. *(mécanisme solide mais preuve clinique encore indirecte — à présenter comme une hypothèse de travail)*
+- ↓ **anxiete** — Effet anxiolytique à moyen terme, qui s'installe en quelques semaines comme pour toute la classe. Ce qui lui est propre est l'étendue de ses indications : TOC, trouble panique, TAG, état de stress post-traumatique et phobie sociale, soit plus que tout autre antidépresseur. Son efficacité dans la dépression reste en revanche comparable à celle des autres ISRS. *(démontré chez l'humain)*
 - ↑ **appetit** — Prise de poids la plus marquée de la classe. *(démontré chez l'humain)*
 - ↓ **sexualite** — Dysfonction sexuelle la plus fréquente de la classe. *(démontré chez l'humain)*
 
@@ -1410,6 +1412,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*
 - `mukaddam1997` Mukaddam-Daher S, Lambert C, Gutkowska J. Clonidine and ST-91 may activate imidazoline binding sites in the heart to release atrial natriuretic peptide. Hypertension. 1997;30(1 Pt 1):83-7. [DOI](https://doi.org/10.1161/01.hyp.30.1.83) *(résumé)*
 - `owens1997` Owens MJ, Morgan WN, Plott SJ, Nemeroff CB. Neurotransmitter receptor and transporter binding profile of antidepressants and their metabolites. J Pharmacol Exp Ther. 1997;283(3):1305-22. [PubMed](https://pubmed.ncbi.nlm.nih.gov/9400006/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
+- `pae2007` Pae CU, Patkar AA. Paroxetine: current status in psychiatry. Expert Rev Neurother. 2007;7(2):107-20. [DOI](https://doi.org/10.1586/14737175.7.2.107) *(résumé seulement (non lu en entier) ; revue portant un erratum publié (Expert Rev Neurother 2007;7(3):313-4))*
 - `palvimaki1998` Pälvimäki EP, Majasuo H, Kuoppamäki M, Männistö PT, Syvälahti E, Hietala J. Deramciclane, a putative anxiolytic drug, is a serotonin 5-HT2C receptor inverse agonist but fails to induce 5-HT2C receptor down-regulation. Psychopharmacology (Berl). 1998;136(2):99-104. [DOI](https://doi.org/10.1007/s002130050544) *(résumé seulement (non lu en entier) ; citée pour le concept d'agonisme inverse au 5-HT2C)*
 - `poyurovsky2006` Poyurovsky M, Pashinian A, Weizman R, Fuchs C, Weizman A. Low-dose mirtazapine: a new option in the treatment of antipsychotic-induced akathisia. A randomized, double-blind, placebo- and propranolol-controlled trial. Biol Psychiatry. 2006;59(11):1071-7. [DOI](https://doi.org/10.1016/j.biopsych.2005.12.007) *(résumé seulement (non lu en entier))*
 - `prieto2010` Prieto E, Micó JA, Meana JJ, Majadas S. Neurobiological bases of quetiapine antidepressant effect in the bipolar disorder. Actas Esp Psiquiatr. 2010;38(1):22-32. [PubMed](https://pubmed.ncbi.nlm.nih.gov/20931407/) *(résumé seulement (non lu en entier) ; sans DOI, identifié par son PMID)*
