@@ -20,7 +20,7 @@ Les Ki ne sont pas affichés : l'échelle est qualitative et relative.
 |---|---|---|---|---|---|---|---|---|
 | **ISRS (effet de classe)** | ind +++ | ind ++ | ind ++ | ind ++ | ind ++ | ind ++ | ind + | SERT |
 | **Escitalopram** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT |
-| **Fluoxétine** | (ind +++) | (ind ++) | (ind ++) | ant + | ant + | (ind ++) | (ind +) | SERT |
+| **Fluoxétine** | (ind +++) | (ind ++) | (ind ++) | ant + | ant ++ | (ind ++) | (ind +) | SERT |
 | **Paroxétine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET, M1 |
 | **Sertraline** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, DAT |
 | **Venlafaxine** | (ind +++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind ++) | (ind +) | SERT, NET |
@@ -119,7 +119,7 @@ L'ISRS le plus sélectif du SERT : son profil est presque exactement l'effet de 
 ### Fluoxétine
 *ISRS*
 
-ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent invoqué pour expliquer son profil plus activant et la neutralité pondérale.
+ISRS dont l'antagonisme 5-HT2C est assez fort pour l'emporter sur la stimulation indirecte : c'est ce qui explique son profil activant et sa neutralité pondérale relative.
 
 **France.** Commercialisée.
 
@@ -127,7 +127,7 @@ ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent
 
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
-| 2C | ant | + | Antagonisme direct faible qui se retranche de la stimulation indirecte sans l'annuler : l'effet NET reste une stimulation, moitié moindre que sous un autre ISRS. C'est pour cela que la fluoxétine est la seule du groupe dont la dopamine corticale est déjà à son niveau de base au premier jour, quand elle est en baisse sous les autres. En aigu, l'anxiété qu'elle induit chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce est bien une stimulation ; et la concentration atteinte dans le cortex suffit en même temps à en bloquer une part, ce qui monte noradrénaline et dopamine. |
+| 2C | ant | ++ | Antagonisme direct qui l'emporte sur la stimulation indirecte : le récepteur est net BLOQUÉ, et c'est ce qui sépare la fluoxétine des autres ISRS. Des cinq ISRS comparés dans la même expérience, elle est la seule à monter en aigu la noradrénaline et la dopamine du cortex préfrontal, sans toucher au NET ; la concentration qu'elle atteint dans le cortex, 242 nM, suffit à bloquer le 5-HT2C. Le R-énantiomère est un antagoniste 5-HT2A et 5-HT2C confirmé. Réserve à garder en tête : en aigu, l'anxiété qu'elle induit chez le rongeur est levée par un antagoniste 5-HT2C sélectif, ce qui plaide pour une stimulation résiduelle de certaines populations du récepteur. |
 | 2A | ant | + | Affinité 5-HT2A mesurable mais faible aux doses cliniques. |
 
 **Cibles hors modèle.**
@@ -138,11 +138,11 @@ ISRS avec une affinité directe pour le 5-HT2A et un antagonisme 5-HT2C, souvent
 
 **Effets cliniques.**
 
-- ↑ **humeur** — Effet antidépresseur retardé de deux à quatre semaines comme pour toute la classe, mais une activation d'emblée qui lui est propre : c'est le SEUL des cinq ISRS comparés dans la même expérience à faire monter, en aigu et de façon soutenue, la noradrénaline ET la dopamine du cortex préfrontal, alors que les cinq montent la sérotonine de deux à quatre fois. Ce n'est pas le NET, qu'elle ne bloque pas à cette dose ; la concentration atteinte dans le cortex, 242 nM, suffit en revanche à bloquer une partie des 5-HT2C. Le R-énantiomère est un antagoniste 5-HT2A et 5-HT2C confirmé, et c'est lui qui monte le plus les catécholamines, dans le cortex et l'hypothalamus mais PAS dans le noyau accumbens ni le striatum : la hausse est corticale, pas limbique. Chez un patient bipolaire, risque de virage maniaque, mais à ne PAS rapporter à la fluoxétine en particulier : les virages sont rapportés avec toutes les grandes classes, chez environ un quart à un tiers des patients bipolaires, et les facteurs de risque tiennent au patient — virage antérieur sous antidépresseur, antécédents familiaux, antidépresseurs successifs. L'association olanzapine + fluoxétine est elle validée dans la dépression bipolaire, et chez le rat elle monte la dopamine à 361 % et la noradrénaline à 272 % du niveau de base, bien plus que chaque produit seul. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
-- ↓ **appetit** — Plutôt neutre ou amaigrissante, à la différence de la paroxétine. Attention au sens : ce qui coupe la faim est le 5-HT2C STIMULÉ par l'excès de sérotonine, comme le fait la lorcasérine. Son propre antagonisme 5-HT2C pousserait dans l'autre sens, vers la prise de poids des bloqueurs du 2C, et il est trop faible pour y parvenir. *(démontré chez l'humain)*
-- ↑ **anxiete** — Profil activant, avec une anxiété initiale fréquente, le plus activant des ISRS. Les deux faits coexistent et ne se contredisent pas : le 5-HT2C reste NET STIMULÉ par l'excès de sérotonine, ce qui porte l'anxiété, et le blocage partiel du même récepteur lève une part du frein sur les catécholamines corticales, ce qui porte l'activation. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **humeur** — Effet antidépresseur retardé de deux à quatre semaines comme toute la classe, mais activation d'emblée qui lui est propre : seul ISRS à monter en aigu la noradrénaline et la dopamine corticales, par blocage du 5-HT2C et non du NET, et dans le cortex seulement, pas dans l'accumbens. Chez un bipolaire, risque de virage, mais c'est un effet de classe et les facteurs de risque tiennent au patient. L'association olanzapine + fluoxétine est validée dans la dépression bipolaire. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↓ **appetit** — Plutôt neutre ou amaigrissante, à la différence de la paroxétine. Son blocage du 5-HT2C pousserait pourtant vers la prise de poids, comme chez l'olanzapine : l'effet observé est clinique et son récepteur n'est pas tranché. *(démontré chez l'humain)*
+- ↑ **anxiete** — Profil activant, avec une anxiété initiale fréquente : c'est le plus activant des ISRS, et l'activation et l'anxiété ont ici deux sources distinctes. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
-> **À retenir.** Le plus activant des ISRS, et le seul atypique sur les catécholamines : son antagonisme 5-HT2C ne renverse pas la stimulation du récepteur, il la rabote, et c'est assez pour lever une part du frein sur la dopamine et la noradrénaline corticales dès le premier jour. Les quatre autres ISRS ne le font pas.
+> **À retenir.** Le seul ISRS atypique sur les catécholamines : son antagonisme 5-HT2C l'emporte sur la stimulation indirecte, ce qui lève le frein sur la dopamine et la noradrénaline corticales dès le premier jour. Les quatre autres ISRS ne le font pas.
 
 ### Paroxétine
 *ISRS*

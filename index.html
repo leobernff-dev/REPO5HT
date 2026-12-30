@@ -795,8 +795,16 @@ function anxiete(brut) {
   // Cortex : le frein tonique sur DA et NA préfrontales, donc moins de contrôle descendant sur
   // l'amygdale par la courbe en U d'Arnsten. Poids 1, c'est une inférence, pas une démonstration.
   // Total inchangé à 3 : le dédoublement nomme les voies, il ne change aucun verdict.
-  const st2c = act('2c', 'stimulation');
-  add(2 * st2c, '5-HT2C stimulé (CRF)', pousse);
+  // Le 5-HT2C du BNST ne voit PAS la molécule, il voit la sérotonine. Quand l'antagonisme propre
+  // d'une molécule fait basculer le 5-HT2C en bloqué alors qu'elle inonde la fente — c'est le cas
+  // de la seule fluoxétine — le récepteur cortical est bien bloqué, mais celui du BNST continue de
+  // recevoir l'excès de 5-HT. C'est ce qui réconcilie les deux faits : ses catécholamines
+  // corticales montent en aigu par blocage du 2C (Bymaster 2002), ET l'anxiété aiguë qu'elle
+  // induit chez le rongeur est levée par un antagoniste 5-HT2C sélectif. Sans cela elle sortait
+  // « peu modifiée » au premier jour, en contradiction avec sa propre ligne clinique.
+  const st2c = act('2c', 'stimulation'), bl2c = act('2c', 'blocage');
+  const crf = st2c > 0 ? st2c : (bl2c > 0 ? cible(/SERT/, 'inhibiteur') * kDesens : 0);
+  add(2 * crf, '5-HT2C stimulé (CRF)', pousse);
   add(st2c, '5-HT2C stimulé (cortex)', pousse);
   add(2 * act('2a', 'stimulation'), '5-HT2A stimulé', pousse);
   add(1.5 * act('3', 'stimulation'), '5-HT3 stimulé', pousse);
@@ -826,7 +834,15 @@ function anxiete(brut) {
   // un agoniste partiel compte à demi : c'est le cas de la buspirone et de l'aripiprazole
   add(3.5 * (act('1a-post', 'stimulation', false) + 0.5 * act('1a-post', 'modulation', false)) * kChron,
     '5-HT1A postsynaptique stimulé', retient);
-  add(3 * act('2c', 'blocage'), '5-HT2C bloqué', retient);
+  // Un 5-HT2C bloqué CHEZ UNE MOLÉCULE QUI INONDE LA FENTE DE SÉROTONINE ne vaut pas un 5-HT2C
+  // bloqué chez la mirtazapine : le blocage est compétitif, le récepteur reste partiellement
+  // occupé par l'excès de 5-HT, et profil() ne garde que l'antagoniste sans rien retrancher dès
+  // qu'il égale la stimulation indirecte. Sans ce facteur, la fluoxétine sortait « peu modifiée »
+  // au premier jour alors que sa propre ligne clinique dit « anxiété initiale fréquente » : une
+  // ligne et une bande ne doivent jamais se contredire. Apparu le 30/12 en passant son 2C en
+  // bloqué net, à la demande de Leo.
+  const inondeHT = cible(/SERT/, 'inhibiteur') > 0;
+  add(3 * act('2c', 'blocage') * (inondeHT ? 0.5 : 1), '5-HT2C bloqué', retient);
   add(1.5 * act('2a', 'blocage'), '5-HT2A bloqué', retient);
   add(1.5 * act('3', 'blocage'), '5-HT3 bloqué', retient);
   add(1.5 * cible(/H1/, 'antagoniste'), 'H1 bloqué', retient);
