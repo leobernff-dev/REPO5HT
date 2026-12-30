@@ -381,6 +381,18 @@
       ],
       "effets_cliniques": [
         {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur retardé de deux à quatre semaines, le temps que l'autorécepteur 1A se désensibilise, comme pour toute la classe. Elle y ajoute, seule parmi les ISRS, une inhibition du NET à ++ qui monte aussi la dopamine préfrontale.",
+          "preuve": "prouve",
+          "refs": [
+            "celada2013",
+            "owens1997"
+          ],
+          "phase": "chronique",
+          "via": "SERT → 5-HT1A postsynaptique, et NET, qui recapte aussi la dopamine dans le cortex préfrontal"
+        },
+        {
           "domaine": "sommeil",
           "sens": "hausse",
           "texte": "Plutôt sédative, à la différence des autres ISRS, ce qui justifie la prise du soir. Elle reste soumise à l'insomnie de classe des premiers jours : les deux coexistent.",
@@ -526,7 +538,7 @@
           "refs": [
             "owens1997"
           ],
-          "via": "SERT puis NET → 5-HT1A postsynaptique"
+          "via": "SERT puis NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         }
       ],
       "a_retenir": "« Double action » seulement à dose suffisante : en deçà, c'est un ISRS."
@@ -610,7 +622,7 @@
             "cipriani2018"
           ],
           "phase": "chronique",
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -749,7 +761,7 @@
             "cipriani2018"
           ],
           "phase": "chronique",
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -946,7 +958,7 @@
             "celada2013",
             "wayment2001"
           ],
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -1955,7 +1967,7 @@
             "cross2016",
             "prieto2010"
           ],
-          "via": "NET de la norquétiapine, 5-HT1A stimulé, 5-HT2C et 5-HT7 bloqués"
+          "via": "NET de la norquétiapine, 5-HT1A stimulé, 5-HT2C et 5-HT7 bloqués ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -3583,7 +3595,7 @@
             "celada2013"
           ],
           "phase": "chronique",
-          "via": "SERT → 5-HT1A postsynaptique"
+          "via": "SERT → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -3754,7 +3766,7 @@
             "owens1997"
           ],
           "phase": "chronique",
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "digestif",
@@ -3947,13 +3959,14 @@
         {
           "domaine": "humeur",
           "sens": "hausse",
-          "texte": "Efficacité antidépressive réelle, et c'est l'exception qui met à l'épreuve la règle monoaminergique : en comparaison directe avec l'imipramine sur quatre semaines, les deux ont amélioré la dépression aussi vite, alors que la trimipramine n'inhibe pas la recapture et n'écrase pas le sommeil paradoxal. Elle baissait en revanche le cortisol nocturne, d'où l'hypothèse d'une action sur l'axe corticotrope, non démontrée. Preuve ancienne et de petit effectif : elle est absente du réseau de Cipriani, l'effet de classe des tricycliques vaut RR 1,24 contre placebo, NNT médian 9.",
+          "texte": "Efficacité antidépressive réelle. En comparaison directe avec l'imipramine sur quatre semaines, les deux ont amélioré la dépression aussi vite, alors que la trimipramine n'inhibe pas la recapture et n'écrase pas le sommeil paradoxal. La piste la plus économique est sa seule particularité réceptorielle : elle est le seul tricyclique à bloquer à la fois le 5-HT2A et le D2, et c'est cette association qui majore la dopamine préfrontale, un antagoniste 5-HT2A seul n'y faisant rien. Elle baissait aussi le cortisol nocturne, d'où l'hypothèse corticotrope, non démontrée. Preuve ancienne et de petit effectif : absente du réseau de Cipriani, l'effet de classe des tricycliques vaut RR 1,24 contre placebo, NNT médian 9.",
           "preuve": "quasi_prouve",
           "refs": [
             "sonntag1996",
-            "arroll2009"
+            "arroll2009",
+            "li2005"
           ],
-          "via": "mécanisme non élucidé : ni SERT ni NET"
+          "via": "5-HT2A et D2 bloqués ensemble → ↑ dopamine préfrontale ; l'association est démontrée chez le rat, son transfert à l'effet thymique de cette molécule est une inférence"
         },
         {
           "domaine": "anxiete",
@@ -4113,7 +4126,7 @@
           "refs": [
             "arroll2009"
           ],
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -4221,7 +4234,7 @@
           "refs": [
             "owens1997"
           ],
-          "via": "NET → 5-HT1A postsynaptique, voie noradrénergique seule"
+          "via": "NET → 5-HT1A postsynaptique, voie noradrénergique seule ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "sommeil",
@@ -4399,7 +4412,7 @@
           "refs": [
             "arroll2009"
           ],
-          "via": "SERT et NET → 5-HT1A postsynaptique"
+          "via": "SERT et NET → 5-HT1A postsynaptique ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "anxiete",
@@ -4904,7 +4917,7 @@
           "refs": [
             "stahl2004"
           ],
-          "via": "DAT et NET bloqués"
+          "via": "DAT et NET bloqués ; le NET recapte aussi la dopamine dans le cortex préfrontal, qui est pauvre en DAT, donc une part de la hausse de l'humeur passe par cette dopamine"
         },
         {
           "domaine": "sexualite",
@@ -5647,6 +5660,20 @@
       "pmid": "17286545",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier) ; revue portant un erratum publié (Expert Rev Neurother 2007;7(3):313-4)"
+    },
+    "li2005": {
+      "citation": "Li Z, Ichikawa J, Huang M, Prus AJ, Dai J, Meltzer HY. ACP-103, a 5-HT2A/2C inverse agonist, potentiates haloperidol-induced dopamine release in rat medial prefrontal cortex and nucleus accumbens. Psychopharmacology (Berl). 2005;183(2):144-53.",
+      "doi": "10.1007/s00213-005-0170-9",
+      "pmid": "16220333",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "arnsten2007": {
+      "citation": "Arnsten AFT. Catecholamine and second messenger influences on prefrontal cortical networks of « representational knowledge »: a rational bridge between genetics and the symptoms of mental illness. Cereb Cortex. 2007;17 Suppl 1:i6-15.",
+      "doi": "10.1093/cercor/bhm033",
+      "pmid": "17434905",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
     }
   }
 }

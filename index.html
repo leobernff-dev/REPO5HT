@@ -914,9 +914,12 @@ function renderDynamique() {
     cMonte.txt += ', mais le frein 5-HT2C l\u2019emporte au total';
   }
   // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
+  // Libellés fixés par Leo le 30/12 : « il faut aussi écrire 5HT2A + D2 bloqué pour trimipramine.
+  // et quand il est bloqué seul tu mets juste pas d'effet sur NA/DA et améliore le sommeil profond,
+  // c'est tout ». Le cartel seul était trop chargé et noyait le seul fait qu'il doit porter.
   if (b2a) cartels.push({
-    txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
-      : '5-HT2A bloqué seul \u2192 pas d\u2019action sur les taux de DA et de NA, mais sommeil lent profond et moins d\u2019akathisie sous anti-D2. Stimulé, il monte la dopamine.',
+    txt: d2 ? '5-HT2A + D2 bloqué \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
+      : '5-HT2A bloqué seul \u2192 pas d\u2019effet sur NA/DA, améliore le sommeil profond',
     c: '#4ad7ff', f: '#7fe3ff' });
   // Demandé par Leo (30/12) : « tu mets un cartel M1 bloqué = anticholinergique pour ceux qui ont
   // ça ». Il manquait, alors que c'est ce qui explique qu'on donne la paroxétine le soir, et que
