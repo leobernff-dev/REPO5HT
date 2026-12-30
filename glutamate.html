@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glutamate et anticonvulsivants : cibles et conséquences cliniques</title>
+<meta name="claude:search" content="Modèle graphique interactif du versant glutamatergique et des anticonvulsivants utilisés en psychiatrie, pour cliniciens et internes. On clique sur une cible d'une synapse glutamatergique schématique, ou on choisit une molécule (lamotrigine, valproate, lithium, kétamine), et la conséquence clinique s'affiche à côté du schéma, avec cinq jauges qui séparent le glutamate libéré du signal reçu par le NMDA et par l'AMPA. Curseur de dose avec posologie, curseur de temps des heures à l'équilibre. Autres noms : carte des cibles du glutamate, thymorégulateurs, canaux sodiques, SV2A, GSK-3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070a12; --panel:#0e1322; --panel2:#141a2c; --line:#242c42;
+  --ink:#eef1f9; --dim:#a3abc2; --faint:#6e7691;
+  --glu:#ff6b4a; --gaba:#4ad7ff; --nmda:#b79cf5; --ampa:#ffb400; --dech:#4ade80;
+  --stim:#ff3b30; --bloc:#4ad7ff; --mod:#b79cf5; --enz:#f0a0ff;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#2a1206 0%,#121a2c 55%,#0d1b22 100%);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:28px 24px}
+h1{font-size:clamp(27px,3.8vw,44px);letter-spacing:-.02em}
+.lead{color:var(--dim);max-width:70ch;margin-top:11px;font-size:16.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#ffffff0f;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.xlink{display:inline-block;margin-top:16px;font-size:13.5px;color:#9fd0ff;text-decoration:none;border-bottom:1px solid #9fd0ff55;padding-bottom:1px}
+section{padding-block:30px}
+h2{font-size:clamp(21px,2.5vw,29px);margin-bottom:6px}
+.sub{color:var(--faint);font-size:14px;margin-bottom:18px;max-width:80ch}
+.scene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1020px){.scene{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+svg.synapse{width:100%;height:auto;display:block;touch-action:manipulation}
+.node{cursor:pointer}
+.node circle,.node rect.hit{transition:opacity .18s}
+.note{color:var(--faint);font-size:12.5px;margin:10px 2px 0;line-height:1.6}
+.ctl{margin-bottom:16px}
+.ctl>label{display:block;font-size:13px;color:var(--faint);margin-bottom:8px}
+.seg{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:5px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--dim);font:600 14.5px Figtree,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ffffff14;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff1f}
+select{width:100%;min-height:44px;font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+input[type=range]{width:100%;height:40px;accent-color:#ff6b4a}
+.rangeval{font-size:13px;color:var(--faint);margin-top:-4px;line-height:1.5}
+b.v{color:var(--ink);font-weight:600}
+.gauges{display:grid;gap:12px;margin-top:4px}
+.gauge{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.gauge .nm{font-weight:600;font-size:13.5px;width:8.8em;line-height:1.25}
+.gauge .nm em{display:block;font-style:normal;font-size:10.5px;color:var(--faint);letter-spacing:.03em}
+.track{position:relative;height:14px;border-radius:8px;background:#ffffff12;overflow:hidden}
+.track i{position:absolute;inset-block:0;display:block;border-radius:8px;transition:left .3s,width .3s}
+.track .over{position:absolute;right:3px;top:-2px;font-size:14px;line-height:1;font-weight:900}
+.base{position:absolute;inset-block:-4px;left:50%;width:2px;background:#ffffff3d}
+.gauge .vl{font-size:13px;color:var(--dim);width:7.4em;text-align:right;line-height:1.25}
+.brk{margin:5px 0 0 calc(8.8em + 10px);font-size:11.5px;color:var(--dim);line-height:1.6}
+.brk .pc{display:inline-block;margin-right:14px;white-space:nowrap}
+.brk i{font-style:normal;color:var(--faint)}
+.cartels{display:grid;gap:8px;margin-bottom:14px}
+.cartel{border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.45;border:1px solid}
+.cartel b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.ph{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-bottom:8px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--dim);background:#ffffff0a}
+.role{color:var(--dim);font-size:15px;margin:0 0 14px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:12px;background:#0c1120}
+.blk h3{font-size:16.5px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.blk h3 em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.mecan{color:var(--dim);font-size:14px;margin:9px 0 12px}
+.pastilles{display:grid;gap:8px}
+.p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;border-radius:11px;padding:9px 12px;border:1px solid;transition:opacity .25s}
+.p.off{opacity:.55}
+.arrow{font-weight:800;font-size:17px;line-height:1.2}
+.p .t{display:block;font-size:14.5px}
+.p .d{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.85;margin-bottom:2px}
+.p .via{display:block;margin-top:4px;font-size:11.5px;color:var(--dim);font-style:italic}
+.p .pr{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+.meds{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--dim)}
+.meds li{padding:3px 0 3px 14px;position:relative}
+.meds li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:2px;background:var(--faint)}
+.retro{margin-top:4px;border-left:3px solid #ffb400;background:#ffb4000f;border-radius:0 12px 12px 0;padding:13px 15px}
+.retro b{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#ffb400;margin-bottom:6px}
+.retro p{margin:0;font-size:14.5px;color:#e6e9f3}
+.circ{margin-top:10px;border-left:3px solid var(--mod);background:#b79cf50f;border-radius:0 12px 12px 0;padding:13px 15px}
+.circ b{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mod);margin-bottom:6px}
+.circ p{margin:0;font-size:14.5px;color:#e6e9f3}
+.usage{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--faint);margin:2px 0 14px}
+.usage i{display:flex;gap:3px}
+.usage i span{width:16px;height:6px;border-radius:2px;background:#ffffff1f}
+.usage i span.on{background:var(--dech)}
+.prof{display:grid;gap:10px}
+.pr-row{display:grid;grid-template-columns:8.6em 11em auto minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(max-width:820px){.pr-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.pr-row.nul{opacity:.5}
+.pr-r{font-weight:700;font-size:14.5px}
+.pr-r small{display:block;font-weight:400;color:var(--faint);font-size:11.5px}
+.act{display:inline-flex;align-items:center;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:600;border:1px solid;white-space:nowrap}
+.bars{display:inline-flex;gap:3px;padding-top:4px}
+.bars span{width:12px;height:7px;border-radius:2px}
+.pr-n{font-size:13.5px;color:var(--dim)}
+.hm{display:flex;flex-wrap:wrap;gap:8px}
+.hm span{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 11px;font-size:13.5px;color:var(--dim);max-width:50ch}
+.hm b{color:var(--ink);font-weight:600}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ct{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}
+.ct h3{font-size:16.5px;margin-bottom:9px}
+.ct p{font-size:14px;color:var(--dim);margin:0 0 11px}
+.ct .lec{border-left:3px solid var(--glu);background:#ff6b4a0f;border-radius:0 10px 10px 0;padding:10px 13px;font-size:13.5px;color:#e6e9f3}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--dim);font-weight:600;font-size:12.5px}
+td.c{text-align:center;font-weight:700}
+.scrollx{overflow-x:auto}
+.small{font-size:13px;color:var(--faint);margin-top:14px;line-height:1.65}
+.small b{color:var(--dim);font-weight:600}
+details.fold{margin:10px 0 0}
+details.fold>summary{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--faint);padding:5px 2px;list-style:none;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"\25B8";font-size:11px;transition:transform .15s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+ol.refs{font-size:13px;color:var(--dim);line-height:1.7;padding-left:20px}
+ol.refs a{color:#9fd0ff}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--faint);font-size:13px}
+.warn{background:#ff6b4a14;border:1px solid #ff6b4a40;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#ffd9cf;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Glutamate et anticonvulsivants</h1>
+  <p class="lead">Les cibles du versant glutamatergique ne sont presque jamais des récepteurs : ce sont des canaux voltage-dépendants, une protéine vésiculaire, une sous-unité auxiliaire, des enzymes. Agoniste et antagoniste n'y veulent rien dire. Ce qui les remplace, c'est la <b>dépendance d'usage</b> : un bloqueur freine d'autant plus un neurone qu'il décharge vite et longtemps, et c'est pour cela qu'il éteint la décharge pathologique sans éteindre la transmission normale.</p>
+  <div class="legend" id="legend"></div>
+  <a class="xlink" href="index.html">← Modèle des récepteurs 5-HT</a>
+</div></header>
+
+<section><div class="wrap">
+  <div class="scene">
+    <div class="card">
+      <svg class="synapse" viewBox="0 0 560 440" role="img" aria-label="Synapse glutamatergique schématique">
+        <defs>
+          <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8a93ad"/></marker>
+          <marker id="arInh" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#4ad7ff"/></marker>
+        </defs>
+        <!-- compartiments -->
+        <rect x="18" y="46" width="282" height="150" rx="16" fill="#131a2b" stroke="#2b3450"/>
+        <text x="30" y="66" font-size="11" fill="#6e7691" letter-spacing=".06em">TERMINAISON PRÉSYNAPTIQUE</text>
+        <rect x="330" y="46" width="212" height="150" rx="16" fill="#131a2b" stroke="#2b3450"/>
+        <text x="342" y="66" font-size="11" fill="#6e7691" letter-spacing=".06em">ÉLÉMENT POSTSYNAPTIQUE</text>
+        <rect x="118" y="214" width="194" height="92" rx="14" fill="#101827" stroke="#2b3450"/>
+        <text x="130" y="233" font-size="11" fill="#6e7691" letter-spacing=".06em">INTERNEURONE GABA</text>
+        <rect x="18" y="214" width="86" height="92" rx="14" fill="#101827" stroke="#2b3450"/>
+        <text x="29" y="233" font-size="10.5" fill="#6e7691" letter-spacing=".04em">THALAMUS</text>
+        <rect x="18" y="330" width="524" height="92" rx="14" fill="#0f1420" stroke="#2b3450" stroke-dasharray="5 4"/>
+        <text x="30" y="349" font-size="11" fill="#6e7691" letter-spacing=".06em">CIBLES INTRACELLULAIRES — HORS DE L'AXE GLUTAMATE / GABA</text>
+        <!-- axone et bouton -->
+        <path d="M18 100 H248" stroke="#44507a" stroke-width="13" stroke-linecap="round"/>
+        <path d="M248 72 h40 a14 14 0 0 1 14 14 v28 a14 14 0 0 1 -14 14 h-40 z" fill="#44507a"/>
+        <g id="spikes"></g>
+        <!-- vésicules -->
+        <circle cx="200" cy="112" r="11" fill="#1d2740" stroke="#58628c"/>
+        <circle cx="228" cy="128" r="8" fill="#1d2740" stroke="#58628c"/>
+        <!-- fente et billes de glutamate -->
+        <rect x="304" y="60" width="22" height="130" rx="6" fill="#0a0f1c" stroke="#232c45"/>
+        <text x="315" y="206" font-size="10" fill="#6e7691" text-anchor="middle">fente</text>
+        <g id="beads"></g>
+        <!-- épine postsynaptique -->
+        <path d="M330 78 h34 v84 h-34 z" fill="#3b2a4e" opacity=".5"/>
+        <!-- flèche inhibitrice de l'interneurone -->
+        <path id="inhArrow" d="M215 214 V150" stroke="#4ad7ff" stroke-width="2.5" marker-end="url(#arInh)" opacity=".75"/>
+        <text id="inhLbl" x="222" y="186" font-size="10.5" fill="#4ad7ff">frein GABA</text>
+        <!-- flèche thalamique -->
+        <path d="M104 262 H118" stroke="#8a93ad" stroke-width="2" marker-end="url(#ar)" opacity=".6"/>
+        <g id="nodes"></g>
+      </svg>
+      <p class="note" id="schemaNote"></p>
+    </div>
+
+    <div>
+      <div class="ctl">
+        <label>Ce que l'on regarde</label>
+        <div class="seg" id="mode">
+          <button data-m="cible" aria-pressed="true">Une cible</button>
+          <button data-m="mol" aria-pressed="false">Une molécule</button>
+        </div>
+      </div>
+      <div class="ctl" id="molWrap" hidden>
+        <label for="mol">Molécule</label>
+        <select id="mol"></select>
+      </div>
+      <div class="ctl" id="doseWrap" hidden>
+        <label for="dose">Dose</label>
+        <input type="range" id="dose" min="0" max="2" step="1" value="1">
+        <div class="rangeval" id="doseVal"></div>
+      </div>
+      <div class="ctl">
+        <label for="temps">Temps depuis l'instauration</label>
+        <input type="range" id="temps" min="0" max="3" step="1" value="1">
+        <div class="rangeval" id="tempsVal"></div>
+      </div>
+      <div class="cartels" id="cartels"></div>
+      <div class="card">
+        <div class="gauges" id="gauges"></div>
+        <p class="note" id="gaugeNote"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div id="fiche"></div></div></section>
+
+<section><div class="wrap">
+  <h2>Quatre contrastes que ce modèle rend visibles</h2>
+  <p class="sub">Ce sont eux qui justifient l'outil : dans chaque cas, l'empreinte sur la cible ne suffit pas à prédire la clinique.</p>
+  <div class="cts" id="contrastes"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Matrice cible × molécule</h2>
+  <p class="sub">Intensité qualitative à dose moyenne. Un tiret signifie une absence documentée, une case vide une cible qu'aucune molécule du pilote ne touche.</p>
+  <div class="scrollx"><table id="matrice"></table></div>
+  <div class="warn">Outil pédagogique destiné aux cliniciens et aux internes. Il simplifie les mécanismes et l'assume : ce qu'il montre est relatif et schématique. Il ne remplace ni le résumé des caractéristiques du produit ni le jugement clinique.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Références</h2>
+  <p class="sub">Chaque affirmation de la base est rattachée à l'une de ces références, identifiée par son DOI ou, à défaut, par son PMID.</p>
+  <ol class="refs" id="refs"></ol>
+</div></section>
+
+<footer><div class="wrap">Modèle glutamate, version pilote. Les données sont dans <code>data/glutamate.json</code>, relisibles et corrigibles indépendamment de la page.</div></footer>
+
+<script>
+const PLEIN = 52;
+const PHASES = ['heures','jours','semaines','equilibre'];
+const PHASE_NOM = {heures:'Premières heures',jours:'Premiers jours',semaines:'Quelques semaines',equilibre:'À l\u2019équilibre',tous:'À tout moment'};
+const CANAUX = [
+  {k:'glu', nom:'Glutamate libéré', sous:'dans la fente', col:'--glu'},
+  {k:'nmda', nom:'Signal NMDA', sous:'au récepteur', col:'--nmda'},
+  {k:'ampa', nom:'Signal AMPA', sous:'au récepteur', col:'--ampa'},
+  {k:'gaba', nom:'Tonus GABA', sous:'inhibition dispo.', col:'--gaba'},
+  {k:'dech', nom:'Décharge soutenue', sous:'fréquence max.', col:'--dech'}
+];
+const ACT_NOM = {
+  blocage_usage_dependant:['Blocage dépendant de l\u2019usage','--bloc'],
+  liaison_sous_unite:['Liaison à la sous-unité','--mod'],
+  liaison_vesiculaire:['Liaison vésiculaire','--mod'],
+  antagoniste:['Antagoniste','--bloc'],
+  agoniste:['Agoniste','--stim'],
+  agoniste_partiel:['Agoniste partiel','--mod'],
+  agoniste_inverse:['Agoniste inverse','--bloc'],
+  modulation_allosterique_positive:['Modulation allostérique +','--mod'],
+  modulation_allosterique_negative:['Modulation allostérique −','--mod'],
+  inhibition_enzymatique:['Inhibition enzymatique','--enz'],
+  indirect:['Effet indirect','--ampa'],
+  aucune:['Aucune action','--faint']
+};
+const PREUVE_NOM = {prouve:'établi',quasi_prouve:'quasi établi',mecanistique:'mécanistique'};
+const DOM_ORDRE = ['humeur','anxiete','crises','perception','cognition','sommeil','moteur','digestif','metabolique','cutane','teratogene','surveillance'];
+
+let DATA, CIBLES = {}, MOLS = {}, DOM = {};
+const state = {mode:'cible', cible:'nav', mol:'lamotrigine', dose:1, t:1};
+
+const eff = i => i ? Math.max(0, Math.min(3, i + state.dose - 1)) : 0;
+const effN = i => i ? Math.max(0, i + state.dose - 1) : 0;
+const css = v => v.startsWith('--') ? getComputedStyle(document.documentElement).getPropertyValue(v).trim() : v;
+
+fetch('data/glutamate.json').then(r => r.json()).then(d => {
+  DATA = d;
+  d.cibles.forEach(c => CIBLES[c.id] = c);
+  d.molecules.forEach(m => MOLS[m.id] = m);
+  DOM = d.domaines;
+  boot();
+});
+
+function boot(){
+  document.getElementById('legend').innerHTML = DOM_ORDRE.filter(k => DOM[k])
+    .map(k => `<span class="chip"><i class="dot" style="background:${DOM[k].couleur}"></i>${DOM[k].nom}</span>`).join('');
+  document.getElementById('mol').innerHTML = DATA.molecules
+    .map(m => `<option value="${m.id}">${m.nom}</option>`).join('');
+  document.querySelectorAll('#mode button').forEach(b => b.onclick = () => {
+    state.mode = b.dataset.m;
+    document.querySelectorAll('#mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  document.getElementById('mol').onchange = e => { state.mol = e.target.value; render(); };
+  document.getElementById('dose').oninput = e => { state.dose = +e.target.value; render(); };
+  document.getElementById('temps').oninput = e => { state.t = +e.target.value; render(); };
+  drawNodes();
+  contrastes();
+  matrice();
+  references();
+  render();
+}
+
+/* ---------- schéma ---------- */
+function drawNodes(){
+  const g = document.getElementById('nodes');
+  g.innerHTML = DATA.cibles.map(c => {
+    const w = Math.max(38, c.sigle.length * 8.5 + 16);
+    return `<g class="node" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.nom}">
+      <rect class="hit" x="${c.pos.x - w/2}" y="${c.pos.y - 13}" width="${w}" height="26" rx="13"
+            fill="#1b2338" stroke="#3a456b" stroke-width="1.5"/>
+      <text x="${c.pos.x}" y="${c.pos.y + 4.5}" font-size="12" font-weight="600"
+            fill="#c9d1e6" text-anchor="middle">${c.sigle}</text>
+    </g>`;
+  }).join('');
+  g.querySelectorAll('.node').forEach(n => {
+    const pick = () => { state.mode = 'cible'; state.cible = n.dataset.id;
+      document.querySelectorAll('#mode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === 'cible'));
+      render(); document.getElementById('fiche').scrollIntoView({behavior:'smooth', block:'start'}); };
+    n.onclick = pick;
+    n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+  });
+}
+
+function paintSchema(d, touched){
+  DATA.cibles.forEach(c => {
+    const n = document.querySelector(`.node[data-id="${c.id}"] .hit`);
+    const t = touched[c.id] || 0;
+    const sel = state.mode === 'cible' && state.cible === c.id;
+    n.setAttribute('fill', t ? '#2a1a1f' : '#1b2338');
+    n.setAttribute('stroke', sel ? '#ffb400' : t ? css('--glu') : '#3a456b');
+    n.setAttribute('stroke-width', sel || t ? 2.4 : 1.5);
+    n.parentNode.setAttribute('opacity', c.hors_pilote && state.mode === 'mol' ? .45 : 1);
+  });
+  // billes de glutamate dans la fente
+  const n = Math.max(0, Math.min(10, Math.round(5 * (1 + d.glu / PLEIN))));
+  document.getElementById('beads').innerHTML = Array.from({length:10}, (_, i) => {
+    const y = 72 + i * 12.6;
+    return `<circle cx="315" cy="${y}" r="4" fill="${i < n ? css('--glu') : 'none'}"
+            stroke="${i < n ? css('--glu') : '#333d5c'}" stroke-width="1.3"/>`;
+  }).join('') + `<path d="M304 ${72 + 5 * 12.6 - 6} h22" stroke="#ffffff55" stroke-width="1.5"/>`;
+  // train de potentiels d'action
+  const k = Math.max(1, Math.round(6 * (1 + d.dech / PLEIN) / 2));
+  document.getElementById('spikes').innerHTML = Array.from({length:6}, (_, i) => {
+    const x = 34 + i * 24, on = i < k;
+    return `<path d="M${x} 100 l4 -17 l4 34 l4 -17" fill="none" stroke="${on ? css('--dech') : '#2f3752'}"
+            stroke-width="${on ? 2.2 : 1.4}" stroke-linejoin="round" opacity="${on ? 1 : .6}"/>`;
+  }).join('');
+  // frein GABA
+  const gf = 1 + d.gaba / PLEIN;
+  const ia = document.getElementById('inhArrow');
+  ia.setAttribute('stroke-width', Math.max(1, 2.5 * gf).toFixed(1));
+  ia.setAttribute('opacity', Math.max(.2, Math.min(1, .75 * gf)).toFixed(2));
+  document.getElementById('inhLbl').textContent = gf > 1.2 ? 'frein GABA renforcé' : gf < .8 ? 'frein GABA levé' : 'frein GABA';
+}
+
+/* ---------- calcul ---------- */
+function entreesMol(m){
+  return m.cibles.map(x => Object.assign({}, x, {e: eff(x.intensite), n: effN(x.intensite)}));
+}
+
+function flux(){
+  const d = {glu:0, nmda:0, ampa:0, gaba:0, dech:0}, parts = [], touched = {};
+  const add = (cid, action, n) => {
+    const c = CIBLES[cid], a = c && c.actions[action];
+    if (!a || !n) return;
+    const s = Math.min(1, n / 3), part = {nom:c.sigle, lib:c.nom};
+    CANAUX.forEach(({k}) => {
+      const v = (a.flux[k] || [0,0,0,0])[state.t] * s;
+      d[k] += v; part[k] = v;
+    });
+    if (CANAUX.some(({k}) => Math.abs(part[k]) > .5)) parts.push(part);
+  };
+  if (state.mode === 'cible') {
+    const c = CIBLES[state.cible];
+    Object.keys(c.actions).forEach(a => { if (a !== 'aucune') add(c.id, a, 3); });
+    touched[c.id] = 1;
+  } else {
+    entreesMol(MOLS[state.mol]).forEach(x => {
+      if (x.e > 0 && x.action !== 'aucune') { add(x.cible, x.action, x.n); touched[x.cible] = 1; }
+    });
+  }
+  return {d, parts, touched};
+}
+
+const facteur = v => Math.max(0, 1 + v / PLEIN);
+function mot(v){
+  const f = facteur(v);
+  if (f >= 1.6) return 'forte hausse';
+  if (f >= 1.2) return 'hausse nette';
+  if (f >= 1.06) return 'légère hausse';
+  if (f <= .4) return 'forte baisse';
+  if (f <= .8) return 'baisse nette';
+  if (f <= .94) return 'légère baisse';
+  return 'inchangé';
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  const isMol = state.mode === 'mol';
+  document.getElementById('molWrap').hidden = !isMol;
+  document.getElementById('doseWrap').hidden = !isMol;
+  const m = MOLS[state.mol];
+  if (isMol) {
+    document.getElementById('mol').value = state.mol;
+    const k = ['faible','moyenne','haute'][state.dose];
+    document.getElementById('doseVal').innerHTML =
+      `<b class="v">${['Dose faible','Dose moyenne','Dose haute'][state.dose]}</b> — ${m.doses[k]}`;
+  }
+  document.getElementById('tempsVal').innerHTML =
+    `<b class="v">${PHASE_NOM[PHASES[state.t]]}</b>`;
+
+  const {d, parts, touched} = flux();
+  paintSchema(d, touched);
+  gauges(d, parts);
+  cartels(d, isMol ? m : null);
+  document.getElementById('fiche').innerHTML = isMol ? ficheMol(m) : ficheCible(CIBLES[state.cible]);
+  document.getElementById('schemaNote').textContent = isMol
+    ? 'Les cibles encadrées en orange sont celles que la molécule touche à cette dose. Les cibles grisées n\u2019ont pas de molécule dans ce pilote. Les billes de la fente donnent le glutamate libéré, le train de gauche la décharge soutenue.'
+    : 'Cliquez une cible du schéma pour ouvrir sa fiche. Les quatre cibles du bas sont intracellulaires : elles ne déplacent aucune jauge synaptique, et c\u2019est volontaire.';
+}
+
+function gauges(d, parts){
+  document.getElementById('gauges').innerHTML = CANAUX.map(({k, nom, sous, col}) => {
+    const v = Math.max(-PLEIN, Math.min(PLEIN, d[k])), w = Math.abs(v), left = v >= 0 ? 50 : 50 - w / PLEIN * 50;
+    const c = css(col), debord = d[k] > PLEIN;
+    const liste = parts.filter(p => Math.abs(p[k]) > .5).sort((a, b) => Math.abs(b[k]) - Math.abs(a[k]))
+      .map(p => `<span class="pc"><b style="color:${c}">${p[k] > 0 ? '↑' : '↓'}</b> <i>${p.nom}</i></span>`).join('');
+    return `<div class="gauge">
+      <span class="nm">${nom}<em>${sous}</em></span>
+      <span class="track"><i style="left:${left}%;width:${w / PLEIN * 50}%;background:${c}"></i>
+        <span class="base"></span>${debord ? `<span class="over" style="color:${c}">▸▸</span>` : ''}</span>
+      <span class="vl">${mot(d[k])}</span>
+    </div>${liste ? `<div class="brk">${liste}</div>` : ''}`;
+  }).join('');
+  const plat = CANAUX.every(({k}) => Math.abs(d[k]) < 2);
+  document.getElementById('gaugeNote').innerHTML = plat
+    ? 'Les cinq jauges sont plates, et ce n\u2019est pas une lacune : elles mesurent le trafic synaptique, alors que les cibles retenues ici sont des enzymes du cytoplasme ou du noyau. Le mécanisme est ailleurs.'
+    : 'Les jauges donnent des niveaux relatifs de trafic synaptique, jamais une force clinique : on ne peut pas classer deux molécules sur leur efficacité en comparant les barres. Le détail sous chaque jauge nomme les cibles qui y contribuent, de la plus pesante à la plus faible ; cet ordre est celui du modèle, pas une mesure.';
+}
+
+function cartels(d, m){
+  const out = [];
+  const push = (col, titre, txt) => out.push(`<div class="cartel" style="border-color:${css(col)}55;background:${css(col)}14;color:#e9ecf5"><b style="color:${css(col)}">${titre}</b>${txt}</div>`);
+  if (d.glu > 4 && d.nmda < -4)
+    push('--glu', 'Désinhibition', 'Le NMDA bloqué sur l\u2019interneurone GABA lève son frein : le glutamate libéré MONTE pendant que le signal NMDA baisse. Le signal passe alors par l\u2019AMPA. C\u2019est l\u2019inverse de ce que le mot antagoniste laisse attendre.');
+  if (d.dech < -8)
+    push('--dech', 'Plafond de décharge', 'Le canal sodique inactivé est bloqué d\u2019autant plus que le neurone décharge vite : la fréquence maximale soutenue est plafonnée, sans que la transmission de base soit éteinte.');
+  if (d.gaba > 6)
+    push('--gaba', 'Frein GABA renforcé', 'L\u2019inhibition disponible augmente là où elle existe déjà. Un renforcement du renouvellement du GABA ne crée pas d\u2019inhibition, il amplifie celle des interneurones actifs.');
+  if (m && m.id === 'ketamine' && state.dose === 2)
+    push('--ampa', 'Fenêtre de dose', 'La relation dose-effet n\u2019est pas monotone : chez le rat, 10 à 30 mg/kg font monter le glutamate préfrontal, 50 mg/kg ne le changent pas, et une dose anesthésique le fait baisser. Au-delà de l\u2019intervalle subanesthésique, on anesthésie au lieu de désinhiber.');
+  if (m && CANAUX.every(({k}) => Math.abs(d[k]) < 2))
+    push('--enz', 'Hors axe synaptique', `Les cibles de ${m.nom.toLowerCase()} retenues à cette dose sont intracellulaires. Les jauges plates disent où il faut aller chercher le mécanisme, pas qu\u2019il n\u2019y en a pas.`);
+  document.getElementById('cartels').innerHTML = out.join('');
+}
+
+/* ---------- fiches ---------- */
+function usageBar(p){
+  return `<div class="usage">Dépendance d\u2019usage <i>${[0,1,2].map(i => `<span class="${i < p ? 'on' : ''}"></span>`).join('')}</i>
+    ${['aucune','faible','marquée','forte'][p]}</div>`;
+}
+
+function pastille(e){
+  const dm = DOM[e.dom || e.domaine] || {nom:'—', couleur:'#888'};
+  const ph = e.phase || 'tous';
+  const off = ph !== 'tous' && ph !== PHASES[state.t];
+  const dir = (e.dir === 'up' || e.sens === 'hausse') ? '↑' : (e.sens === 'neutre' ? '–' : '↓');
+  const txt = e.txt || e.texte;
+  const pr = PREUVE_NOM[e.preuve] || e.preuve;
+  return `<div class="p ${off ? 'off' : ''}" style="border-color:${dm.couleur}55;background:${dm.couleur}12">
+    <span class="arrow" style="color:${dm.couleur}">${dir}</span>
+    <span><span class="d" style="color:${dm.couleur}">${dm.nom}${ph !== 'tous' ? ' · ' + PHASE_NOM[ph].toLowerCase() : ''}${e.dose ? ' · à dose ' + e.dose : ''}</span>
+      <span class="t">${txt}</span>
+      ${e.via ? `<span class="via">par ${e.via}</span>` : ''}
+      <span class="pr">Niveau de preuve : ${pr}${e.refs ? ' · ' + e.refs.map(r => `<a href="#r-${r}" style="color:inherit">${r}</a>`).join(', ') : ''}</span>
+    </span></div>`;
+}
+
+function triEffets(l){
+  const w = {humeur:0, anxiete:1};
+  return l.slice().sort((a, b) => {
+    const da = a.dom || a.domaine, db = b.dom || b.domaine;
+    const pa = (a.phase || 'tous') === PHASES[state.t] || (a.phase || 'tous') === 'tous' ? 0 : 1;
+    const pb = (b.phase || 'tous') === PHASES[state.t] || (b.phase || 'tous') === 'tous' ? 0 : 1;
+    return pa - pb || (w[da] ?? 9) - (w[db] ?? 9) || DOM_ORDRE.indexOf(da) - DOM_ORDRE.indexOf(db);
+  });
+}
+
+function ficheCible(c){
+  const TY = {canal:'Canal voltage-dépendant', recepteur_canal:'Récepteur-canal', enzyme:'Enzyme',
+    proteine_vesiculaire:'Protéine vésiculaire', sous_unite:'Sous-unité auxiliaire'};
+  const blocs = Object.entries(c.actions).map(([a, v]) => {
+    const [nom, col] = ACT_NOM[a] || [a, '--dim'];
+    return `<div class="blk">
+      <h3><span style="color:${css(col)}">${nom}</span><em>${c.sigle}</em></h3>
+      <p class="mecan">${v.mecanisme}</p>
+      <div class="pastilles">${triEffets(v.effets).map(pastille).join('') || '<p class="mecan" style="margin:0">Aucun effet clinique dans le pilote : cette cible attend ses molécules.</p>'}</div>
+      ${v.meds.length ? `<ul class="meds">${v.meds.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  }).join('');
+  return `<div class="ph"><h2>${c.nom}</h2>
+      <span class="tag">${TY[c.type] || c.type}</span>
+      ${c.hors_pilote ? '<span class="tag" style="border-color:#ffb40055;color:#ffb400">hors pilote</span>' : ''}</div>
+    <p class="role">${c.role}</p>
+    ${usageBar(c.usage_poids)}
+    <p class="mecan" style="margin-top:-6px"><b style="color:var(--dim)">Localisation.</b> ${c.localisation}</p>
+    <p class="mecan" style="margin-top:-4px"><b style="color:var(--dim)">Dépendance d\u2019usage.</b> ${c.dependance_usage}</p>
+    ${blocs}
+    <div class="retro"><b>Ce qui tient lieu de rétrocontrôle</b><p>${c.retrocontrole}</p></div>
+    ${c.circuits ? `<div class="circ"><b>Deux circuits, deux effets</b><p>${c.circuits}</p></div>` : ''}
+    <p class="small"><b>Sources.</b> ${c.references.map(r => `<a href="#r-${r}" style="color:#9fd0ff">${DATA.references[r] ? DATA.references[r].citation.split('.')[0] : r}</a>`).join(' · ')}</p>`;
+}
+
+function ficheMol(m){
+  const lignes = entreesMol(m).map(x => {
+    const c = CIBLES[x.cible], [nom, col] = ACT_NOM[x.action] || [x.action, '--dim'];
+    const nul = x.e === 0;
+    return `<div class="pr-row ${nul ? 'nul' : ''}">
+      <span class="pr-r">${c.sigle}<small>${c.nom}</small></span>
+      <span><span class="act" style="color:${css(col)};border-color:${css(col)}66;background:${css(col)}14">${nom}</span></span>
+      <span class="bars">${[0,1,2].map(i => `<span style="background:${i < x.e ? css(col) : '#ffffff1a'}"></span>`).join('')}</span>
+      <span class="pr-n">${x.note}</span>
+    </div>`;
+  }).join('');
+  const hm = (m.hors_modele || []).map(h => `<span><b>${h.cible}</b> — ${h.note}</span>`).join('');
+  return `<div class="ph"><h2>${m.nom}</h2><span class="tag">${m.classe}</span>
+      <span class="tag">${['dose faible','dose moyenne','dose haute'][state.dose]}</span></div>
+    <p class="role">${m.resume}</p>
+    <h3 style="font-size:16px;margin:22px 0 10px">Empreinte sur les cibles</h3>
+    <div class="prof">${lignes}</div>
+    <h3 style="font-size:16px;margin:24px 0 10px">Au-delà des cibles du modèle</h3>
+    <div class="hm">${hm}</div>
+    <h3 style="font-size:16px;margin:24px 0 10px">Effets cliniques attendus</h3>
+    <div class="pastilles">${triEffets(m.effets_cliniques).map(pastille).join('')}</div>
+    <p class="small">Ces effets viennent du profil sur les cibles et des essais cités, pas des jauges. Un effet estompé est hors de sa fenêtre de temps ou de dose.</p>
+    <div class="retro"><b>À retenir</b><p>${m.a_retenir}</p></div>
+    <p class="small"><b>Dose.</b> ${m.dose_dependance}<br><b>Source des posologies.</b> ${m.doses_source}<br><b>Disponibilité en France.</b> ${m.disponibilite_fr}</p>`;
+}
+
+function contrastes(){
+  document.getElementById('contrastes').innerHTML = DATA.contrastes.map(c => `<div class="ct">
+    <h3>${c.titre}</h3><p>${c.texte}</p>
+    <div class="lec">${c.lecon}</div></div>`).join('');
+}
+
+function matrice(){
+  const mols = DATA.molecules;
+  const rows = DATA.cibles.map(c => {
+    const tds = mols.map(m => {
+      const x = m.cibles.find(y => y.cible === c.id);
+      if (!x) return '<td class="c" style="color:#39415f">·</td>';
+      if (x.intensite === 0) return '<td class="c" style="color:var(--faint)" title="absence documentée">–</td>';
+      const [, col] = ACT_NOM[x.action] || ['', '--dim'];
+      return `<td class="c" style="color:${css(col)}">${'+'.repeat(x.intensite)}</td>`;
+    }).join('');
+    return `<tr><th style="text-align:left">${c.sigle}<br><span style="font-weight:400;color:var(--faint)">${c.nom}</span></th>${tds}</tr>`;
+  }).join('');
+  document.getElementById('matrice').innerHTML =
+    `<thead><tr><th>Cible</th>${mols.map(m => `<th>${m.nom}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+function references(){
+  document.getElementById('refs').innerHTML = Object.entries(DATA.references).map(([k, r]) => {
+    const lien = r.doi ? `<a href="https://doi.org/${r.doi}" target="_blank" rel="noopener">doi:${r.doi}</a>`
+      : r.pmid ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/" target="_blank" rel="noopener">PMID ${r.pmid}</a>` : '';
+    return `<li id="r-${k}">${r.citation} ${lien}${r.niveau ? ` <span style="color:var(--faint)">— ${r.niveau}</span>` : ''}</li>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

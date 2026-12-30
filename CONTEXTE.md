@@ -74,3 +74,55 @@ Humeur, anxiété, sommeil, appétit et poids, cognition, perception et psychose
 - Le modèle est un **outil pédagogique** pour les cliniciens. Il ne remplace ni le RCP ni le jugement clinique. Depuis le 29 décembre 2026, chaque molécule porte une posologie indicative à trois crans (champ `doses`), reprise de la rubrique 4.2 du RCP français ou de la notice FDA pour les molécules non commercialisées en France, uniquement pour situer le curseur de dose.
 - Il simplifie les mécanismes et l'assume : ce qu'il montre est relatif et schématique.
 - Leo valide le contenu scientifique avant chaque mise en ligne.
+
+---
+
+# Second modèle : glutamate et anticonvulsivants
+
+Demandé par Leo le 30 décembre 2026 : « maintenant il me faudrait la même chose
+avec les glutamate type anticonvulsivant ». Page distincte, `glutamate.html`,
+données dans `data/glutamate.json`. Un troisième outil est prévu ensuite, qui
+montrera les interactions entre plusieurs molécules sur les neurotransmetteurs :
+il n'est pas construit, mais les structures de données sont posées pour lui.
+
+## Pourquoi la transposition n'est pas directe
+
+Côté sérotonine, une molécule agit sur un récepteur couplé à une protéine G, et
+le quadruplet agoniste / agoniste partiel / antagoniste / agoniste inverse suffit
+à tout dire. Côté glutamate, la majorité des cibles sont des canaux
+voltage-dépendants, une protéine vésiculaire, une sous-unité auxiliaire ou des
+enzymes. Trois écarts en découlent.
+
+1. **Le vocabulaire des actions est élargi** : blocage dépendant de l'usage et du
+   voltage, modulation allostérique positive ou négative, inhibition
+   enzymatique, liaison vésiculaire, liaison à une sous-unité. Le quadruplet
+   d'origine ne vaut que sur NMDA, AMPA, kainate, GABA-A et mGluR.
+2. **La dépendance d'usage remplace la distinction autorécepteur /
+   postsynaptique** comme axe central : un bloqueur Nav freine d'autant plus le
+   neurone qu'il décharge vite et longtemps, ce qui éteint la décharge
+   pathologique sans éteindre la transmission normale.
+3. **Cinq jauges au lieu de trois**, parce que la kétamine fait monter le
+   glutamate libéré et baisser le signal NMDA en même temps : glutamate libéré,
+   signal NMDA, signal AMPA, tonus GABA, capacité de décharge soutenue. Et
+   quatre crans de temps au lieu de trois : heures, jours, semaines, équilibre.
+
+## Périmètre du pilote (tranché par Leo le 30/12)
+
+Quatre molécules — lamotrigine, valproate, lithium, kétamine et eskétamine — et
+treize cibles, dont huit touchées par le pilote. Les cinq autres (α2δ, SV2A,
+kainate, GABA-A, anhydrase carbonique) sont déclarées et marquées `hors_pilote` :
+elles attendent les molécules de l'extension (carbamazépine, oxcarbazépine,
+topiramate, lévétiracétam, prégabaline, gabapentine, clonazépam, mémantine,
+perampanel).
+
+## Ce que le modèle doit faire voir
+
+- **Mémantine contre kétamine** : même site PCP du même récepteur, et pas d'effet
+  antidépresseur. Ce qui les sépare est la cinétique du blocage, pas la cible.
+- **Lamotrigine contre carbamazépine** : même canal sodique, polarités thymiques
+  opposées. Le modèle écrit cette limite au lieu de la combler.
+- **Lithium et valproate** : convergence sur la transcription dépendante de Wnt
+  par deux voies distinctes, GSK-3β pour l'un, histone désacétylase pour l'autre.
+- **Les jauges plates du lithium** : ses cibles sont intracellulaires, donc elles
+  ne déplacent aucune jauge synaptique. C'est une information, pas une lacune, et
+  un cartel le dit à l'écran.

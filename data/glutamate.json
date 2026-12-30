@@ -1,8 +1,8 @@
 {
   "meta": {
     "titre": "Modèle glutamate et anticonvulsivants",
-    "version": "0.1-squelette",
-    "etat": "SQUELETTE. Les champs effets[], nt[] et references{} sont vides à dessein : ils ne seront remplis qu'après validation du périmètre par Leo, chaque ligne sur son article primaire. Ne rien y ajouter de mémoire.",
+    "version": "0.2-pilote",
+    "etat": "Pilote sur quatre molécules (lamotrigine, valproate, lithium, kétamine), demandé par Leo le 30/12/2026 pour juger le rendu avant extension. Les cibles marquées hors_pilote sont déclarées mais vides : elles attendent les molécules de l'extension.",
     "avertissement": "Outil pédagogique. Ne remplace ni le RCP ni le jugement clinique."
   },
   "_lecture": {
@@ -18,137 +18,1954 @@
       "inhibition_enzymatique": "Anhydrase carbonique, GSK-3β, IMPase, GABA-transaminase, HDAC.",
       "liaison_vesiculaire": "SV2A : ni canal, ni récepteur, ni enzyme.",
       "liaison_sous_unite": "α2δ : sous-unité auxiliaire d'un canal calcique, pas le pore lui-même.",
+      "indirect": "Conséquence en aval d'une autre action de la même molécule, et non une liaison propre à la cible.",
       "aucune": "Absence documentée, à afficher comme telle."
     },
-    "intensite": "Entier 0 à 3, échelle qualitative (+/++/+++). 0 = affinité mesurée et négligeable, que le curseur de dose ne doit jamais faire apparaître. Mêmes règles que le modèle 5-HT.",
-    "preuve": ["prouve", "quasi_prouve", "mecanistique"],
-    "temps": "Quatre crans, contre trois dans le modèle 5-HT, parce que les échelles sont hétérogènes : heures, J1 à J7, semaines, équilibre.",
-    "jauges": "glutamate, gaba, rapport E/I, et decharge (fréquence maximale de décharge soutenue). Ne pas réutiliser les jauges 5-HT / DA / NA.",
+    "intensite": "Entier 0 à 3, échelle qualitative (+/++/+++). 0 = affinité mesurée et négligeable, que le curseur de dose ne doit jamais faire apparaître. Pour qu'une cible s'éteigne à dose faible, elle doit être cotée 1 : une intensité de 2 ne s'éteint à aucune dose. Mêmes règles que le modèle 5-HT.",
+    "preuve": [
+      "prouve",
+      "quasi_prouve",
+      "mecanistique"
+    ],
+    "temps": [
+      "heures",
+      "jours",
+      "semaines",
+      "equilibre"
+    ],
+    "jauges": {
+      "glu": "Glutamate libéré dans la fente",
+      "nmda": "Signal reçu par le NMDA",
+      "ampa": "Signal reçu par l'AMPA",
+      "gaba": "Tonus GABA",
+      "dech": "Capacité de décharge soutenue"
+    },
+    "pourquoi_cinq_jauges": "Parce que la kétamine sépare ce que le modèle 5-HT séparait déjà pour la dopamine : la quantité libérée et le signal reçu. Elle fait MONTER le glutamate libéré et BAISSER le signal NMDA en même temps. Une jauge unique de glutamate rendrait ce fait illisible.",
     "compatibilite_troisieme_outil": "La clé racine est cibles[] et non recepteurs[], et chaque molécule porte une empreinte au même format que dans medicaments.json, pour que l'outil d'interactions puisse additionner une empreinte 5-HT et une empreinte glutamate sans conversion."
   },
-  "domaines": {},
+  "domaines": {
+    "crises": {
+      "nom": "Contrôle des crises",
+      "couleur": "#4ade80"
+    },
+    "humeur": {
+      "nom": "Humeur",
+      "couleur": "#ffb400"
+    },
+    "anxiete": {
+      "nom": "Anxiété",
+      "couleur": "#a855f7"
+    },
+    "sommeil": {
+      "nom": "Sommeil",
+      "couleur": "#4a8bff"
+    },
+    "cognition": {
+      "nom": "Cognition",
+      "couleur": "#22d3ee"
+    },
+    "perception": {
+      "nom": "Perception",
+      "couleur": "#ff4fa3"
+    },
+    "moteur": {
+      "nom": "Moteur",
+      "couleur": "#2dd4bf"
+    },
+    "digestif": {
+      "nom": "Digestif",
+      "couleur": "#fb923c"
+    },
+    "metabolique": {
+      "nom": "Métabolique",
+      "couleur": "#eab308"
+    },
+    "cutane": {
+      "nom": "Cutané",
+      "couleur": "#fb7185"
+    },
+    "teratogene": {
+      "nom": "Tératogénicité",
+      "couleur": "#e11d48"
+    },
+    "surveillance": {
+      "nom": "Surveillance",
+      "couleur": "#94a3b8"
+    }
+  },
   "cibles": [
     {
       "id": "nav",
       "sigle": "Nav",
       "nom": "Canaux sodiques voltage-dépendants",
       "type": "canal",
+      "compartiment": "presynaptique",
+      "pos": {
+        "x": 90,
+        "y": 100
+      },
       "localisation": "Segment initial de l'axone et membrane axonale des neurones glutamatergiques",
       "role": "Portent le potentiel d'action. Les bloquer n'éteint pas la transmission : cela plafonne la fréquence de décharge soutenue, donc la décharge répétitive pathologique et la libération de glutamate qui en dépend.",
-      "dependance_usage": "Forte. Les molécules se lient à l'état inactivé du canal, d'autant plus que le neurone décharge vite et longtemps, et le quittent lentement. C'est pour cela qu'un bloqueur Nav épargne la transmission normale.",
-      "actions_possibles": ["blocage_usage_dependant", "aucune"],
-      "effets": [],
-      "references": []
+      "dependance_usage": "Forte. Ces molécules se lient à l'état inactivé du canal et non à l'état de repos, d'autant plus que le neurone décharge vite et longtemps, et le quittent lentement. C'est pour cela qu'un bloqueur Nav épargne la transmission normale.",
+      "usage_poids": 3,
+      "retrocontrole": "Aucune boucle de rétrocontrôle comparable à celle des autorécepteurs 5-HT. Ce qui joue le rôle du rétrocontrôle, ici, c'est l'état du canal lui-même : plus le réseau est excité, plus la cible devient accessible au médicament.",
+      "circuits": "Le blocage est plus net là où la décharge est la plus rapide, donc sur le foyer épileptique et non sur le fond de la transmission. C'est le seul mécanisme de ce modèle qui se règle lui-même sur l'activité du tissu.",
+      "actions": {
+        "blocage_usage_dependant": {
+          "mecanisme": "Stabilise l'état inactivé lent du canal et retarde sa récupération. L'affinité pour le canal inactivé est environ quarante fois supérieure à celle pour le canal au repos : 12 µM contre 500 µM pour la lamotrigine sur le canal de type IIA recombinant.",
+          "meds": [
+            "Lamotrigine",
+            "Carbamazépine",
+            "Oxcarbazépine",
+            "Phénytoïne",
+            "Valproate (faiblement)"
+          ],
+          "flux": {
+            "glu": [
+              -20,
+              -20,
+              -20,
+              -20
+            ],
+            "nmda": [
+              -10,
+              -10,
+              -10,
+              -10
+            ],
+            "ampa": [
+              -10,
+              -10,
+              -10,
+              -10
+            ],
+            "gaba": [
+              -8,
+              -8,
+              -8,
+              -8
+            ],
+            "dech": [
+              -35,
+              -35,
+              -35,
+              -35
+            ]
+          },
+          "effets": [
+            {
+              "dom": "crises",
+              "dir": "up",
+              "txt": "Contrôle des crises partielles et généralisées",
+              "force": 3,
+              "phase": "jours",
+              "preuve": "prouve"
+            },
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Prévention des rechutes dépressives du trouble bipolaire, pour la lamotrigine",
+              "force": 2,
+              "phase": "semaines",
+              "preuve": "prouve"
+            },
+            {
+              "dom": "cognition",
+              "dir": "down",
+              "txt": "Ralentissement et gêne attentionnelle aux doses hautes, par plafonnement de la décharge",
+              "force": 1,
+              "phase": "jours",
+              "preuve": "quasi_prouve"
+            }
+          ]
+        }
+      },
+      "references": [
+        "xie1995",
+        "kuo1998",
+        "leach1986",
+        "white1999"
+      ]
     },
     {
       "id": "cav-hva",
-      "sigle": "Cav N / P / Q",
+      "sigle": "α2δ",
       "nom": "Canaux calciques à haut seuil, via la sous-unité α2δ",
-      "type": "canal",
+      "type": "sous_unite",
+      "compartiment": "presynaptique",
+      "pos": {
+        "x": 275,
+        "y": 158
+      },
+      "hors_pilote": true,
       "localisation": "Terminaison présynaptique glutamatergique",
       "role": "Couplent le potentiel d'action à l'exocytose. La sous-unité α2δ règle l'adressage du canal à la membrane et la formation des synapses excitatrices ; s'y lier réduit la libération évoquée de plusieurs neurotransmetteurs sans bloquer le pore.",
-      "dependance_usage": "Indirecte : l'effet se voit surtout sur la libération évoquée par une décharge intense, peu sur la libération basale.",
-      "actions_possibles": ["liaison_sous_unite", "aucune"],
-      "effets": [],
-      "references": []
+      "dependance_usage": "Indirecte : l'effet porte sur la libération évoquée par une décharge intense, peu sur la libération basale.",
+      "usage_poids": 2,
+      "retrocontrole": "Aucun rétrocontrôle propre. L'effet s'installe en jours, le temps que l'adressage des canaux se modifie, ce qui distingue cette cible d'un blocage de canal immédiat.",
+      "actions": {
+        "liaison_sous_unite": {
+          "mecanisme": "Liaison de haute affinité à la protéine auxiliaire α2δ-1. La pharmacologie de la prégabaline exige cette liaison : elle disparaît chez les souris porteuses d'un α2δ de type 1 muté.",
+          "meds": [
+            "Prégabaline",
+            "Gabapentine"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": []
+        }
+      },
+      "references": [
+        "taylor2007"
+      ]
     },
     {
       "id": "cav-t",
       "sigle": "Cav T",
       "nom": "Canaux calciques de type T",
       "type": "canal",
-      "localisation": "Neurones thalamiques et réticulaires thalamiques",
+      "compartiment": "thalamus",
+      "pos": {
+        "x": 70,
+        "y": 262
+      },
+      "localisation": "Neurones thalamiques et du noyau réticulaire thalamique",
       "role": "Portent l'oscillation thalamo-corticale des absences. Cible établie de l'éthosuximide ; son rôle dans l'action du valproate reste discuté.",
-      "dependance_usage": "Dépendance au voltage marquée : ces canaux s'ouvrent à partir d'un potentiel hyperpolarisé.",
-      "actions_possibles": ["blocage_usage_dependant", "aucune"],
-      "effets": [],
-      "references": []
+      "dependance_usage": "Dépendance au voltage marquée : ces canaux s'ouvrent à partir d'un potentiel hyperpolarisé, donc après une phase d'inhibition.",
+      "usage_poids": 1,
+      "retrocontrole": "L'oscillation thalamo-corticale est elle-même une boucle : inhibition réticulaire, rebond calcique, décharge. Le médicament n'agit pas sur un rétrocontrôle, il casse une boucle.",
+      "actions": {
+        "blocage_usage_dependant": {
+          "mecanisme": "Réduction du courant calcique de bas seuil qui porte le rebond post-inhibiteur des neurones thalamiques.",
+          "meds": [
+            "Éthosuximide",
+            "Valproate (rôle discuté)",
+            "Zonisamide"
+          ],
+          "flux": {
+            "glu": [
+              -4,
+              -4,
+              -4,
+              -4
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              -8,
+              -8,
+              -8,
+              -8
+            ]
+          },
+          "effets": [
+            {
+              "dom": "crises",
+              "dir": "up",
+              "txt": "Contrôle des absences",
+              "force": 2,
+              "phase": "jours",
+              "preuve": "quasi_prouve"
+            }
+          ]
+        }
+      },
+      "references": [
+        "loscher2002",
+        "white1999"
+      ]
     },
     {
       "id": "sv2a",
       "sigle": "SV2A",
       "nom": "Protéine vésiculaire synaptique 2A",
       "type": "proteine_vesiculaire",
+      "compartiment": "presynaptique",
+      "pos": {
+        "x": 200,
+        "y": 112
+      },
+      "hors_pilote": true,
       "localisation": "Membrane des vésicules synaptiques, dans tout le cerveau",
-      "role": "Module l'exocytose en aval du calcium. Ni canal, ni récepteur, ni enzyme : c'est la seule cible de ce type en neuropsychopharmacologie courante, et elle n'a pas d'équivalent dans le modèle 5-HT.",
-      "dependance_usage": "À préciser sur les sources : l'effet se majore avec la stimulation répétée.",
-      "actions_possibles": ["liaison_vesiculaire", "aucune"],
-      "effets": [],
-      "references": []
+      "role": "Module l'exocytose en aval de l'entrée de calcium. Ni canal, ni récepteur, ni enzyme : c'est la seule cible de ce type en neuropsychopharmacologie courante, et elle n'a pas d'équivalent dans le modèle 5-HT.",
+      "dependance_usage": "À préciser sur les sources au moment de l'extension.",
+      "usage_poids": 1,
+      "retrocontrole": "Aucun connu.",
+      "actions": {
+        "liaison_vesiculaire": {
+          "mecanisme": "SV2A est le site de liaison cérébral du lévétiracétam : la liaison disparaît chez la souris dépourvue de SV2A, et l'affinité d'une série de dérivés pour SV2A est corrélée à leur effet anticonvulsivant.",
+          "meds": [
+            "Lévétiracétam",
+            "Brivaracétam"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": []
+        }
+      },
+      "references": [
+        "lynch2004"
+      ]
     },
     {
       "id": "nmda",
       "sigle": "NMDA",
       "nom": "Récepteur NMDA, site PCP du canal",
       "type": "recepteur_canal",
-      "localisation": "Densité postsynaptique, et interneurones GABA à parvalbumine",
-      "role": "Coïncidence détecteur du glutamate et de la dépolarisation, porte d'entrée du calcium et de la plasticité. Le bloquer sur les interneurones GABA lève leur frein et provoque une bouffée de glutamate corticale, ce qui est l'inverse de ce que le nom d'antagoniste laisse attendre.",
-      "dependance_usage": "Le site PCP n'est accessible que canal ouvert, donc le blocage dépend de l'activité. La cinétique de sortie (piégeage dans le canal) sépare des molécules de même cible.",
-      "actions_possibles": ["antagoniste", "agoniste", "agoniste_partiel", "modulation_allosterique_positive", "aucune"],
-      "effets": [],
-      "references": []
+      "compartiment": "postsynaptique",
+      "pos": {
+        "x": 362,
+        "y": 96
+      },
+      "localisation": "Densité postsynaptique des neurones principaux, et interneurones GABA à parvalbumine",
+      "role": "Détecteur de coïncidence entre le glutamate et la dépolarisation, porte d'entrée du calcium et de la plasticité. Le bloquer sur les interneurones GABA lève leur frein et provoque une bouffée de glutamate corticale : c'est l'inverse de ce que le mot antagoniste laisse attendre.",
+      "dependance_usage": "Forte et double. Le site PCP n'est accessible que canal ouvert, donc le blocage dépend de l'activité. Et la cinétique de sortie du canal sépare deux molécules de même cible : c'est là que se joue la différence entre la kétamine et la mémantine, pas sur l'affinité.",
+      "usage_poids": 3,
+      "retrocontrole": "C'est le seul vrai rétrocontrôle du modèle, et il est anatomique : le récepteur bloqué sur l'interneurone désinhibe le neurone principal qu'il devait freiner. Bloquer un récepteur excitateur augmente donc l'excitation du réseau.",
+      "circuits": "Deux populations, deux effets opposés. Sur le neurone principal, le blocage réduit le signal reçu. Sur l'interneurone GABA à parvalbumine, il lève l'inhibition et fait monter le glutamate libéré, qui va stimuler l'AMPA. La dose décide de laquelle l'emporte : chez le rat, 10 à 30 mg/kg font monter le glutamate préfrontal, 50 mg/kg ne changent rien, et une dose anesthésique de 200 mg/kg le fait baisser.",
+      "actions": {
+        "antagoniste": {
+          "mecanisme": "Blocage non compétitif du canal ouvert, au site PCP. À dose subanesthésique, l'effet net sur le réseau est une désinhibition : la hausse de dopamine préfrontale et la gêne cognitive qui l'accompagnent sont abolies par un antagoniste AMPA/kainate, donc elles passent par le glutamate libéré et non par le NMDA lui-même.",
+          "meds": [
+            "Kétamine",
+            "Eskétamine",
+            "Mémantine",
+            "Amantadine",
+            "Valproate (effet faible sur l'excitation NMDA-dépendante)"
+          ],
+          "flux": {
+            "glu": [
+              30,
+              10,
+              6,
+              4
+            ],
+            "nmda": [
+              -40,
+              -14,
+              -8,
+              -6
+            ],
+            "ampa": [
+              26,
+              16,
+              10,
+              8
+            ],
+            "gaba": [
+              -15,
+              -5,
+              -3,
+              -2
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": [
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Effet antidépresseur en quelques heures, y compris dans la dépression résistante",
+              "force": 3,
+              "phase": "heures",
+              "preuve": "prouve"
+            },
+            {
+              "dom": "perception",
+              "dir": "down",
+              "txt": "Dissociation, qui apparaît peu après l'administration et cède en une heure et demie",
+              "force": 2,
+              "phase": "heures",
+              "preuve": "prouve"
+            },
+            {
+              "dom": "cognition",
+              "dir": "down",
+              "txt": "Gêne des tâches frontales, abolie par un antagoniste AMPA/kainate chez l'animal",
+              "force": 2,
+              "phase": "heures",
+              "preuve": "quasi_prouve"
+            },
+            {
+              "dom": "crises",
+              "dir": "up",
+              "txt": "Effet anticonvulsivant, pour les molécules qui réduisent l'excitation NMDA-dépendante",
+              "force": 1,
+              "phase": "jours",
+              "preuve": "mecanistique"
+            }
+          ]
+        }
+      },
+      "references": [
+        "moghaddam1997",
+        "zanos2018",
+        "zarate2006",
+        "berman2000",
+        "loscher2002"
+      ]
     },
     {
       "id": "ampa",
       "sigle": "AMPA",
       "nom": "Récepteur AMPA",
       "type": "recepteur_canal",
+      "compartiment": "postsynaptique",
+      "pos": {
+        "x": 432,
+        "y": 96
+      },
       "localisation": "Densité postsynaptique",
-      "role": "Porte la transmission excitatrice rapide. Son blocage est anticonvulsivant ; à l'inverse, l'augmentation du débit AMPA est l'étape invoquée en aval du blocage NMDA pour expliquer l'effet antidépresseur rapide.",
+      "role": "Porte la transmission excitatrice rapide. Son blocage est anticonvulsivant ; à l'inverse, l'augmentation du débit qui le traverse est l'étape invoquée en aval du blocage NMDA pour expliquer l'effet antidépresseur rapide.",
       "dependance_usage": "Faible pour un antagoniste non compétitif.",
-      "actions_possibles": ["antagoniste", "modulation_allosterique_positive", "aucune"],
-      "effets": [],
-      "references": []
+      "usage_poids": 1,
+      "retrocontrole": "La hausse du débit AMPA déclenche la voie mTOR, qui fabrique de nouvelles épines dendritiques : l'effet se prolonge au-delà de la présence du médicament, ce qu'aucune autre cible du modèle ne fait.",
+      "actions": {
+        "antagoniste": {
+          "mecanisme": "Blocage non compétitif du récepteur, anticonvulsivant.",
+          "meds": [
+            "Perampanel",
+            "Topiramate"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              -30,
+              -30,
+              -30,
+              -30
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              -15,
+              -15,
+              -15,
+              -15
+            ]
+          },
+          "effets": [
+            {
+              "dom": "crises",
+              "dir": "up",
+              "txt": "Contrôle des crises partielles et des crises généralisées tonico-cloniques",
+              "force": 2,
+              "phase": "jours",
+              "preuve": "prouve"
+            }
+          ]
+        },
+        "indirect": {
+          "mecanisme": "Pas de liaison propre : le débit AMPA augmente parce que le blocage du NMDA sur les interneurones a fait monter le glutamate libéré. Chez le rat, le blocage de mTOR abolit la synaptogenèse et l'effet comportemental de la kétamine.",
+          "meds": [
+            "Kétamine",
+            "Eskétamine"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": [
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Renforcement durable des synapses excitatrices préfrontales, invoqué pour l'effet qui persiste après l'élimination du produit",
+              "force": 2,
+              "phase": "jours",
+              "preuve": "mecanistique"
+            }
+          ]
+        }
+      },
+      "references": [
+        "li2010",
+        "zanos2018",
+        "moghaddam1997",
+        "white1997"
+      ]
     },
     {
       "id": "kainate",
       "sigle": "GluK",
       "nom": "Récepteurs kainate",
       "type": "recepteur_canal",
-      "localisation": "Pré- et postsynaptique, hippocampe surtout",
+      "compartiment": "postsynaptique",
+      "pos": {
+        "x": 498,
+        "y": 96
+      },
+      "hors_pilote": true,
+      "localisation": "Pré- et postsynaptique, surtout dans l'hippocampe",
       "role": "Modulent la libération de glutamate et de GABA. Cible secondaire du topiramate.",
       "dependance_usage": "Non documentée dans ce modèle.",
-      "actions_possibles": ["antagoniste", "aucune"],
-      "effets": [],
-      "references": []
+      "usage_poids": 0,
+      "retrocontrole": "Aucun codé ici.",
+      "actions": {
+        "antagoniste": {
+          "mecanisme": "Le topiramate agit sur le sous-type kainate/AMPA du récepteur du glutamate, et sur un site du GABA-A distinct de celui des benzodiazépines.",
+          "meds": [
+            "Topiramate"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": []
+        }
+      },
+      "references": [
+        "white1997",
+        "white1999"
+      ]
     },
     {
       "id": "gaba-a",
       "sigle": "GABA-A",
       "nom": "Récepteur GABA-A",
       "type": "recepteur_canal",
-      "localisation": "Synaptique (phasique) et extrasynaptique, sous-unité δ (tonique)",
-      "role": "Le versant inhibiteur du modèle, sans lequel le rapport E/I n'a pas de sens. Plusieurs sites allostériques distincts : benzodiazépines, neurostéroïdes, barbituriques, et pour le topiramate un site encore autre.",
-      "dependance_usage": "Une modulation allostérique positive dépend de la présence du GABA endogène, donc de l'activité des interneurones.",
-      "actions_possibles": ["modulation_allosterique_positive", "agoniste", "antagoniste", "aucune"],
-      "effets": [],
-      "references": []
+      "compartiment": "interneurone",
+      "pos": {
+        "x": 178,
+        "y": 262
+      },
+      "hors_pilote": true,
+      "localisation": "Synaptique pour l'inhibition phasique, extrasynaptique et porteur de la sous-unité δ pour l'inhibition tonique",
+      "role": "Le versant inhibiteur du modèle, sans lequel le rapport excitation sur inhibition n'a pas de sens. Plusieurs sites allostériques distincts : benzodiazépines, neurostéroïdes, barbituriques, et pour le topiramate un site encore autre.",
+      "dependance_usage": "Une modulation allostérique positive dépend de la présence du GABA endogène, donc de l'activité des interneurones : elle ne crée pas d'inhibition, elle amplifie celle qui existe.",
+      "usage_poids": 2,
+      "retrocontrole": "Aucun rétrocontrôle rapide, mais une tolérance d'installation rapide sur le versant benzodiazépinique, qui n'a pas d'équivalent sur les autres cibles de ce modèle.",
+      "actions": {
+        "modulation_allosterique_positive": {
+          "mecanisme": "Augmente la fréquence d'ouverture (benzodiazépines) ou la durée d'ouverture (barbituriques) du canal chlore en présence de GABA.",
+          "meds": [
+            "Clonazépam",
+            "Diazépam",
+            "Topiramate (site distinct)",
+            "Zuranolone (site neurostéroïde)"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": []
+        }
+      },
+      "references": [
+        "white1997",
+        "white1999"
+      ]
+    },
+    {
+      "id": "gaba-turnover",
+      "sigle": "GABA",
+      "nom": "Renouvellement du GABA (GABA-transaminase et synthèse)",
+      "type": "enzyme",
+      "compartiment": "interneurone",
+      "pos": {
+        "x": 272,
+        "y": 262
+      },
+      "localisation": "Terminaisons GABAergiques de régions précises, et non du cerveau entier",
+      "role": "Augmenter le renouvellement du GABA renforce l'inhibition là où elle existe déjà, sans toucher au récepteur. C'est l'action la mieux établie du valproate sur le versant inhibiteur.",
+      "dependance_usage": "Aucune : l'effet ne dépend pas de la fréquence de décharge, ce qui le distingue de toutes les cibles canalaires de ce modèle.",
+      "usage_poids": 0,
+      "retrocontrole": "La synthèse et la dégradation du GABA forment une boucle métabolique : l'effet met des heures à des jours à s'établir, contrairement à un blocage de canal.",
+      "actions": {
+        "inhibition_enzymatique": {
+          "mecanisme": "Le valproate augmente le renouvellement du GABA et potentialise la fonction GABAergique dans certaines régions impliquées dans la genèse et la propagation des crises. Le vigabatrine, lui, inhibe franchement la GABA-transaminase.",
+          "meds": [
+            "Valproate",
+            "Vigabatrine"
+          ],
+          "flux": {
+            "glu": [
+              -5,
+              -5,
+              -5,
+              -5
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              10,
+              18,
+              18,
+              18
+            ],
+            "dech": [
+              -10,
+              -10,
+              -10,
+              -10
+            ]
+          },
+          "effets": [
+            {
+              "dom": "crises",
+              "dir": "up",
+              "txt": "Contrôle des crises généralisées et partielles",
+              "force": 3,
+              "phase": "jours",
+              "preuve": "prouve"
+            },
+            {
+              "dom": "sommeil",
+              "dir": "up",
+              "txt": "Sédation et somnolence du début de traitement",
+              "force": 1,
+              "phase": "jours",
+              "preuve": "quasi_prouve"
+            }
+          ]
+        }
+      },
+      "references": [
+        "loscher2002",
+        "white1999"
+      ]
+    },
+    {
+      "id": "hdac",
+      "sigle": "HDAC",
+      "nom": "Histone désacétylase",
+      "type": "enzyme",
+      "compartiment": "noyau",
+      "pos": {
+        "x": 322,
+        "y": 378
+      },
+      "localisation": "Noyau cellulaire",
+      "role": "Cible chromatinienne du valproate. Elle ne déplace aucune jauge synaptique, et c'est précisément ce qu'il faut montrer : une partie de l'action des thymorégulateurs ne se lit pas sur l'axe glutamate / GABA.",
+      "dependance_usage": "Aucune.",
+      "usage_poids": 0,
+      "retrocontrole": "L'effet passe par l'expression de nombreux gènes, donc il s'installe en jours à semaines et persiste après l'arrêt le temps que la transcription revienne à son état antérieur.",
+      "actions": {
+        "inhibition_enzymatique": {
+          "mecanisme": "Inhibition directe de l'histone désacétylase, avec une concentration inhibitrice médiane de 0,4 mM sur HDAC1, dans l'intervalle des concentrations thérapeutiques. Aux doses thérapeutiques, le valproate reproduit l'effet de la trichostatine A et hyperacétyle les histones.",
+          "meds": [
+            "Valproate"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": [
+            {
+              "dom": "teratogene",
+              "dir": "down",
+              "txt": "Malformations et troubles du neurodéveloppement de l'enfant exposé in utero : les analogues non tératogènes du valproate n'inhibent pas l'histone désacétylase",
+              "force": 3,
+              "phase": "equilibre",
+              "preuve": "quasi_prouve"
+            },
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Piste avancée pour l'effet thymorégulateur, par activation de la transcription dépendante de Wnt",
+              "force": 1,
+              "phase": "semaines",
+              "preuve": "mecanistique"
+            }
+          ]
+        }
+      },
+      "references": [
+        "phiel2001",
+        "rosenberg2007"
+      ]
+    },
+    {
+      "id": "gsk3",
+      "sigle": "GSK-3β",
+      "nom": "Glycogène synthase kinase 3 bêta",
+      "type": "enzyme",
+      "compartiment": "noyau",
+      "pos": {
+        "x": 122,
+        "y": 378
+      },
+      "localisation": "Cytoplasme neuronal",
+      "role": "Première des deux hypothèses concurrentes sur le lithium. Le lithium inhibe GSK-3β de façon non compétitive, avec un Ki de 2 mM, sans inhiber les autres protéines kinases testées.",
+      "dependance_usage": "Aucune.",
+      "usage_poids": 0,
+      "retrocontrole": "L'inhibition de GSK-3β régule la plasticité neuronale, le remodelage axonal et le niveau des protéines synaptiques : l'effet est lent et structurel, pas synaptique immédiat.",
+      "circuits": "Le valproate active lui aussi la transcription dépendante de Wnt, comme le lithium, mais par une voie DISTINCTE, l'inhibition de l'histone désacétylase. Deux molécules, un même aboutissement, deux mécanismes : à ne pas confondre avec une cible partagée.",
+      "actions": {
+        "inhibition_enzymatique": {
+          "mecanisme": "Inhibition non compétitive directe. L'argument fort est que l'inhibition complète de l'IMPase ne reproduit pas l'effet du lithium sur la morphogenèse du Xénope, alors que le lithium reproduit la perte de fonction de GSK-3β.",
+          "meds": [
+            "Lithium"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": [
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Piste principale de l'effet thymorégulateur, par la plasticité synaptique",
+              "force": 2,
+              "phase": "semaines",
+              "preuve": "mecanistique"
+            }
+          ]
+        }
+      },
+      "references": [
+        "klein1996",
+        "salinas1999",
+        "phiel2001"
+      ]
+    },
+    {
+      "id": "impase",
+      "sigle": "IMPase",
+      "nom": "Inositol monophosphatase",
+      "type": "enzyme",
+      "compartiment": "noyau",
+      "pos": {
+        "x": 222,
+        "y": 378
+      },
+      "localisation": "Cytoplasme neuronal",
+      "role": "Seconde hypothèse sur le lithium, et la plus ancienne : la déplétion en inositol. Le chlorure de lithium inhibe de moitié l'hydrolyse du myo-inositol-1-phosphate à 0,8 mM, c'est-à-dire dans l'intervalle thérapeutique.",
+      "dependance_usage": "Aucune.",
+      "usage_poids": 0,
+      "retrocontrole": "L'inositol et ses dérivés interviennent dans de nombreux processus cellulaires : le dépléter perturbe un large ensemble de fonctions, dont seules certaines sont liées au trouble bipolaire.",
+      "circuits": "Les deux hypothèses du lithium ne s'excluent pas, et le modèle ne tranche pas. Ce qui est tranché, c'est que l'inhibition de l'IMPase seule ne suffit pas à reproduire tous les effets du lithium.",
+      "actions": {
+        "inhibition_enzymatique": {
+          "mecanisme": "Inhibition non compétitive de la liaison du magnésium et inhibition incompétitive de la liaison du substrat. L'administration de lithium fait monter le myo-inositol-1-phosphate et baisser le myo-inositol dans le cerveau du rat.",
+          "meds": [
+            "Lithium"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": [
+            {
+              "dom": "humeur",
+              "dir": "up",
+              "txt": "Hypothèse historique de l'effet thymorégulateur, par la signalisation des phosphoinositides",
+              "force": 1,
+              "phase": "semaines",
+              "preuve": "mecanistique"
+            }
+          ]
+        }
+      },
+      "references": [
+        "hallcher1980",
+        "deranieh2009",
+        "klein1996"
+      ]
     },
     {
       "id": "anhydrase-carbonique",
       "sigle": "AC",
       "nom": "Anhydrase carbonique",
       "type": "enzyme",
-      "localisation": "Neurones, glie, rein, et épithélium cornéen et ciliaire",
+      "compartiment": "noyau",
+      "pos": {
+        "x": 422,
+        "y": 378
+      },
+      "hors_pilote": true,
+      "localisation": "Neurones, glie, rein, épithélium cornéen et ciliaire",
       "role": "Cible qui n'a rien de glutamatergique mais qui porte une bonne part du profil d'effets indésirables du topiramate et du zonisamide. Elle est dans le modèle pour empêcher d'attribuer au versant glutamate ce qui lui revient.",
-      "dependance_usage": "Sans objet pour une enzyme.",
-      "actions_possibles": ["inhibition_enzymatique", "aucune"],
-      "effets": [],
-      "references": []
-    },
-    {
-      "id": "gsk3-impase",
-      "sigle": "GSK-3β / IMPase",
-      "nom": "Cibles intracellulaires du lithium",
-      "type": "enzyme",
-      "localisation": "Cytoplasme neuronal",
-      "role": "Deux hypothèses concurrentes, et le modèle doit les présenter comme telles : l'inhibition non compétitive de GSK-3β, et la déplétion en inositol par inhibition de l'inositol monophosphatase. Aucune des deux n'est tranchée, et c'est ce qui explique qu'on ne puisse pas situer le lithium sur l'axe glutamate / GABA comme les autres molécules.",
-      "dependance_usage": "Sans objet pour une enzyme.",
-      "actions_possibles": ["inhibition_enzymatique", "aucune"],
-      "effets": [],
-      "references": []
+      "dependance_usage": "Aucune.",
+      "usage_poids": 0,
+      "retrocontrole": "Aucun.",
+      "actions": {
+        "inhibition_enzymatique": {
+          "mecanisme": "Inhibition de l'anhydrase carbonique, à l'origine des paresthésies, des lithiases et d'une part de la perte de poids.",
+          "meds": [
+            "Topiramate",
+            "Zonisamide",
+            "Acétazolamide"
+          ],
+          "flux": {
+            "glu": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "nmda": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ampa": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "gaba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "dech": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "effets": []
+        }
+      },
+      "references": [
+        "white1999"
+      ]
     }
   ],
-  "molecules": [],
-  "references": {}
+  "molecules": [
+    {
+      "id": "lamotrigine",
+      "nom": "Lamotrigine",
+      "classe": "Anticonvulsivant, thymorégulateur du pôle dépressif",
+      "resume": "Bloqueur du canal sodique dépendant de l'usage, qui réduit surtout la libération de glutamate. C'est la molécule la plus propre du pilote : une cible principale, un mécanisme bien décrit, et un effet thymique dont la polarité ne s'explique PAS par cette cible.",
+      "dose_dependance": "La titration de cinq à six semaines n'est pas pharmacodynamique : elle est imposée par le risque d'éruption cutanée. Les concentrations efficaces sur le canal inactivé sont atteintes bien avant la dose cible.",
+      "doses": {
+        "faible": "25 à 50 mg/j (semaines 1 à 4 de la titration)",
+        "moyenne": "100 à 200 mg/j (dose cible habituelle)",
+        "haute": "200 à 400 mg/j (jusqu'à 400 mg/j dans les essais du trouble bipolaire)"
+      },
+      "doses_source": "RCP LAMICTAL, rubrique 4.2, troubles bipolaires, adultes de 18 ans et plus (code CIS 68080063). En association AVEC le valproate, le schéma est divisé par deux : 12,5 puis 25 puis 50 puis 100 mg/j.",
+      "disponibilite_fr": "AMM en France, épilepsie et prévention des épisodes dépressifs du trouble bipolaire de type I. Pas d'indication dans le traitement aigu d'un épisode.",
+      "cibles": [
+        {
+          "cible": "nav",
+          "action": "blocage_usage_dependant",
+          "intensite": 3,
+          "note": "Affinité environ quarante fois supérieure pour le canal inactivé que pour le canal au repos (12 µM contre 500 µM sur le canal IIA recombinant), avec un décalage de 10 mV de la courbe d'inactivation lente et une récupération fortement retardée. L'inhibition s'ajoute pendant une stimulation répétitive rapide, et n'est franche que dans les bouffées épileptiformes qui inactivent cumulativement les potentiels sodiques.",
+          "preuve": "prouve",
+          "refs": [
+            "xie1995",
+            "kuo1998"
+          ]
+        },
+        {
+          "cible": "nmda",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune action directe sur le récepteur NMDA. La baisse du signal NMDA vient entièrement de la baisse du glutamate libéré.",
+          "preuve": "prouve",
+          "refs": [
+            "leach1986"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "Libération de glutamate et d'aspartate",
+          "action": "inhibiteur",
+          "intensite": 3,
+          "note": "Inhibe la libération de glutamate et d'aspartate évoquée par la vératrine, avec une DE50 de 21 µM pour les deux, et seulement 44 µM pour le GABA : l'effet est donc préférentiellement excitateur. Aucun effet sur la libération évoquée par le potassium jusqu'à 300 µM, ce qui prouve que l'action passe par le canal sodique et non par l'exocytose elle-même.",
+          "refs": [
+            "leach1986"
+          ],
+          "cible_id": "nav"
+        },
+        {
+          "cible": "Glucuronoconjugaison",
+          "action": "substrat",
+          "intensite": 3,
+          "note": "Le valproate inhibe la glucuronoconjugaison de la lamotrigine et double environ sa concentration : le schéma de titration doit être divisé par deux. Les inducteurs font l'inverse. C'est l'interaction la plus importante du pilote, et elle est pharmacocinétique, pas pharmacodynamique.",
+          "refs": [
+            "lamictal_rcp"
+          ],
+          "surveillance": false
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Prévention des rechutes dépressives du trouble bipolaire de type I : à un an, 57 % des patients sous lamotrigine sans intervention pour un épisode dépressif, contre 46 % sous lithium et 45 % sous placebo. En épisode dépressif aigu, l'effet est modeste et dépend de la sévérité initiale : risque relatif de réponse de 1,27 globalement, 1,47 chez les patients dont le score de Hamilton dépasse 24, et aucun effet en dessous.",
+          "preuve": "prouve",
+          "refs": [
+            "calabrese2003",
+            "geddes2009"
+          ],
+          "phase": "semaines",
+          "via": "Le mécanisme n'est PAS élucidé : le blocage du canal sodique n'explique pas la polarité dépressive, puisque la carbamazépine bloque le même canal et agit surtout sur le pôle maniaque."
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "neutre",
+          "texte": "Aucun effet anxiolytique établi dans les troubles anxieux.",
+          "preuve": "prouve",
+          "refs": [
+            "calabrese2003"
+          ],
+          "via": "Aucune action sur le GABA-A ni sur l'α2δ, les deux cibles anxiolytiques connues de ce modèle."
+        },
+        {
+          "domaine": "crises",
+          "sens": "hausse",
+          "texte": "Contrôle des crises partielles et généralisées en monothérapie comme en association, dès 100 à 200 mg/j.",
+          "preuve": "prouve",
+          "refs": [
+            "white1999",
+            "xie1995"
+          ],
+          "phase": "jours",
+          "via": "Nav inactivé, blocage dépendant de l'usage"
+        },
+        {
+          "domaine": "cutane",
+          "sens": "baisse",
+          "texte": "Éruption cutanée chez 5,7 % des patients et arrêt du traitement chez 3,9 % dans une série de 988 patients. Le facteur de risque le plus fort est un antécédent d'éruption sous un autre antiépileptique (13,9 % contre 4,6 %), puis l'âge inférieur à 13 ans. Les formes sévères sont rares avec le schéma de titration actuellement recommandé.",
+          "preuve": "prouve",
+          "refs": [
+            "hirsch2006"
+          ],
+          "phase": "semaines",
+          "via": "Mécanisme immuno-allergique, sans rapport avec le canal sodique. C'est lui, et non la pharmacodynamie, qui impose la titration lente."
+        },
+        {
+          "domaine": "cognition",
+          "sens": "hausse",
+          "texte": "Quotient intellectuel moyen de 101 chez les enfants exposés in utero à la lamotrigine, contre 92 pour le valproate, soit 9 points d'écart. C'est l'argument de première intention chez la femme en âge de procréer.",
+          "preuve": "prouve",
+          "refs": [
+            "meador2009"
+          ],
+          "phase": "equilibre",
+          "via": "Comparaison directe avec le valproate dans une cohorte prospective, sans mécanisme attribué"
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "neutre",
+          "texte": "Pas d'effet sédatif propre, contrairement au valproate et aux molécules GABAergiques.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "calabrese2003"
+          ],
+          "via": "Aucune action sur le GABA-A ni sur l'histamine H1"
+        }
+      ],
+      "a_retenir": "Une seule cible, bien décrite, et un effet clinique qu'elle n'explique pas : la lamotrigine protège du pôle dépressif, la carbamazépine du pôle maniaque, et elles bloquent le même canal. Le modèle doit montrer cet écart, pas le combler."
+    },
+    {
+      "id": "valproate",
+      "nom": "Valproate (et divalproate)",
+      "classe": "Anticonvulsivant à large spectre, thymorégulateur du pôle maniaque",
+      "resume": "L'exact opposé de la lamotrigine : cinq mécanismes documentés et aucun qui suffise à lui seul. Après plus de quarante ans d'usage, il n'existe pas de mécanisme unique capable de rendre compte de ses effets, et c'est cette multiplicité que l'on invoque pour expliquer son large spectre.",
+      "dose_dependance": "La dose se règle sur la réponse clinique et non sur une occupation de cible. Au-delà de 45 mg/kg/j, une surveillance attentive est demandée.",
+      "doses": {
+        "faible": "750 mg/j (dose initiale recommandée dans l'épisode maniaque)",
+        "moyenne": "1 000 à 1 500 mg/j",
+        "haute": "2 000 mg/j, et au-delà de 45 mg/kg/j avec surveillance attentive"
+      },
+      "doses_source": "RCP DEPAKOTE 250 mg, rubrique 4.2, épisodes maniaques du trouble bipolaire chez l'adulte (code CIS 66508736). Une dose initiale de 20 mg/kg a également montré un profil de tolérance satisfaisant dans les essais.",
+      "disponibilite_fr": "AMM en France. Interdit chez la femme en âge de procréer sauf inefficacité ou intolérance aux autres traitements, et alors dans le cadre du programme de prévention de la grossesse.",
+      "cibles": [
+        {
+          "cible": "gaba-turnover",
+          "action": "inhibition_enzymatique",
+          "intensite": 2,
+          "note": "C'est l'action la mieux établie sur le versant inhibiteur : le valproate augmente le renouvellement du GABA et potentialise la fonction GABAergique dans des régions précises impliquées dans la genèse et la propagation des crises, et non dans le cerveau entier.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "loscher2002"
+          ]
+        },
+        {
+          "cible": "hdac",
+          "action": "inhibition_enzymatique",
+          "intensite": 2,
+          "note": "Inhibition directe, concentration inhibitrice médiane de 0,4 mM sur HDAC1, dans l'intervalle thérapeutique. Les analogues non tératogènes du valproate n'inhibent pas l'enzyme et n'activent pas la transcription, ce qui relie cette cible aux malformations.",
+          "preuve": "prouve",
+          "refs": [
+            "phiel2001"
+          ]
+        },
+        {
+          "cible": "nav",
+          "action": "blocage_usage_dependant",
+          "intensite": 1,
+          "note": "Coté 1 à dessein, donc éteint à dose faible : le blocage des courants sodiques voltage-dépendants est souvent présenté comme un mécanisme important, mais son rôle exact aux concentrations thérapeutiques dans le cerveau de mammifère n'est pas clairement élucidé.",
+          "preuve": "mecanistique",
+          "refs": [
+            "loscher2002"
+          ]
+        },
+        {
+          "cible": "nmda",
+          "action": "antagoniste",
+          "intensite": 1,
+          "note": "Effet sur l'excitation neuronale médiée par le NMDA, avancé comme participant à l'effet anticonvulsivant. Sans rapport d'intensité avec le blocage de canal de la kétamine.",
+          "preuve": "mecanistique",
+          "refs": [
+            "loscher2002"
+          ]
+        },
+        {
+          "cible": "cav-t",
+          "action": "blocage_usage_dependant",
+          "intensite": 1,
+          "note": "Rôle discuté. La réduction de la libération de gamma-hydroxybutyrate est une autre piste avancée pour l'effet sur les absences, que ni la potentialisation GABAergique ni l'inhibition du NMDA n'expliquent.",
+          "preuve": "mecanistique",
+          "refs": [
+            "loscher2002"
+          ]
+        },
+        {
+          "cible": "gsk3",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Le valproate active la transcription dépendante de Wnt comme le lithium, MAIS par une voie distincte, l'inhibition de l'histone désacétylase, et non par inhibition directe de GSK-3β. À ne pas présenter comme une cible partagée avec le lithium.",
+          "preuve": "prouve",
+          "refs": [
+            "phiel2001",
+            "rosenberg2007"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "Métabolisme de l'inositol et de l'arachidonate",
+          "action": "inhibiteur",
+          "intensite": 2,
+          "note": "Le valproate interfère avec le métabolisme de l'inositol et de l'arachidonate, et agit sur les voies Wnt/bêta-caténine et ERK. La pertinence clinique de ces effets n'est pas toujours claire.",
+          "refs": [
+            "rosenberg2007"
+          ]
+        },
+        {
+          "cible": "Expression génique",
+          "action": "modulateur",
+          "intensite": 2,
+          "note": "Altération marquée de l'expression de nombreux gènes de la régulation transcriptionnelle, de la survie cellulaire, de l'homéostasie ionique et du cytosquelette, par renforcement de la liaison de la protéine activatrice 1 à l'ADN et par inhibition des histones désacétylases.",
+          "refs": [
+            "rosenberg2007"
+          ]
+        },
+        {
+          "cible": "Surveillance hépatique et hématologique",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Hépatotoxicité et thrombopénie à surveiller.",
+          "refs": [
+            "loscher2002"
+          ],
+          "surveillance": true
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Efficace dans l'épisode maniaque aigu : 48 % de patients améliorés d'au moins 50 % sous divalproate et 49 % sous lithium, contre 25 % sous placebo, et une efficacité indépendante de la réponse antérieure au lithium. En prévention des rechutes sur deux ans, en revanche, il fait MOINS BIEN que le lithium (rapport de risque 0,71 en faveur du lithium) et moins bien que l'association des deux.",
+          "preuve": "prouve",
+          "refs": [
+            "bowden1994",
+            "balance2010"
+          ],
+          "phase": "jours",
+          "via": "Mécanisme non élucidé : aucune des cinq cibles documentées ne suffit à rendre compte de l'effet thymique, et les influences biochimiques immédiates comme génomiques y participent probablement."
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "neutre",
+          "texte": "Aucun effet anxiolytique établi.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "loscher2002"
+          ],
+          "via": "Le renforcement du GABA passe par le renouvellement du neurotransmetteur, pas par le récepteur GABA-A des benzodiazépines."
+        },
+        {
+          "domaine": "crises",
+          "sens": "hausse",
+          "texte": "Large spectre, crises généralisées comme partielles, adultes comme enfants : c'est l'antiépileptique le plus largement utilisé.",
+          "preuve": "prouve",
+          "refs": [
+            "loscher2002"
+          ],
+          "phase": "jours",
+          "via": "Plusieurs mécanismes combinés, qui agissent sur l'équilibre entre inhibition et excitation à des étapes différentes de l'organisation de la crise"
+        },
+        {
+          "domaine": "teratogene",
+          "sens": "baisse",
+          "texte": "Quotient intellectuel moyen de 92 chez les enfants exposés in utero, contre 101 sous lamotrigine, avec une relation dose-effet, et risque absolu de trouble du spectre autistique de 4,42 % contre 1,53 % dans la population générale (rapport de risque ajusté 2,9), qui reste significatif après ajustement sur l'épilepsie maternelle.",
+          "preuve": "prouve",
+          "refs": [
+            "meador2009",
+            "christensen2013"
+          ],
+          "phase": "equilibre",
+          "via": "Rattaché à l'inhibition de l'histone désacétylase : les analogues non tératogènes du valproate ne l'inhibent pas, et la trichostatine A, inhibiteur de référence, produit chez l'embryon de vertébré des effets tératogènes remarquablement semblables."
+        },
+        {
+          "domaine": "sommeil",
+          "sens": "hausse",
+          "texte": "Sédation et somnolence du début de traitement.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "loscher2002"
+          ],
+          "phase": "jours",
+          "via": "Renouvellement du GABA augmenté"
+        },
+        {
+          "domaine": "metabolique",
+          "sens": "baisse",
+          "texte": "Prise de poids, à l'opposé du topiramate qui en fait perdre, alors que les deux sont des anticonvulsivants à cibles multiples.",
+          "preuve": "prouve",
+          "refs": [
+            "rosenberg2007"
+          ],
+          "phase": "semaines",
+          "via": "Attribution non établie"
+        },
+        {
+          "domaine": "surveillance",
+          "sens": "baisse",
+          "texte": "Programme de prévention de la grossesse obligatoire chez la femme en âge de procréer, et instauration par un médecin expérimenté dans la prise en charge du trouble bipolaire.",
+          "preuve": "prouve",
+          "refs": [
+            "depakote_rcp"
+          ],
+          "via": "Contrainte réglementaire issue du risque tératogène"
+        }
+      ],
+      "a_retenir": "Cinq cibles documentées, aucune suffisante. C'est la molécule qui montre le mieux pourquoi un modèle mécanistique doit savoir dire « non élucidé » : l'inhibition de l'histone désacétylase explique mieux sa tératogénicité que son effet thymique."
+    },
+    {
+      "id": "lithium",
+      "nom": "Lithium",
+      "classe": "Thymorégulateur de référence",
+      "resume": "Le témoin du modèle, et son angle mort. Ses deux cibles établies sont des enzymes intracellulaires : aucune ne déplace le glutamate ni le GABA à l'échelle de la synapse. Les jauges restent plates, et c'est l'information.",
+      "dose_dependance": "La dose ne se règle pas sur une cible mais sur la lithiémie. L'intervalle thérapeutique est étroit, et c'est le seul médicament du pilote dont le curseur de dose est en réalité un curseur de concentration plasmatique.",
+      "doses": {
+        "faible": "500 à 750 mg/j, soit 2 à 3 comprimés de 250 mg (posologie initiale, 10 à 20 mEq de lithium par jour)",
+        "moyenne": "750 à 1 000 mg/j, pour une lithiémie résiduelle de 0,5 à 0,8 mEq/l",
+        "haute": "1 000 mg/j et plus, lithiémie au plafond de l'intervalle, à stabiliser au plus faible taux efficace"
+      },
+      "doses_source": "RCP TERALITHE 250 mg, rubrique 4.2 (code CIS 62124478) et TERALITHE LP 400 mg (code CIS 67292476). Lithiémie minimale efficace recommandée de 0,5 à 0,8 mEq/l quelle que soit la forme ; avec la forme à libération prolongée, 0,8 à 1,2 mEq/l à la douzième heure.",
+      "disponibilite_fr": "AMM en France, formes à libération immédiate et prolongée.",
+      "cibles": [
+        {
+          "cible": "gsk3",
+          "action": "inhibition_enzymatique",
+          "intensite": 2,
+          "note": "Inhibition directe et non compétitive, Ki de 2 mM, sans inhibition des autres protéines kinases testées. Le lithium reproduit chez le Xénope et chez Dictyostelium la perte de fonction de GSK-3β.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "klein1996",
+            "salinas1999"
+          ]
+        },
+        {
+          "cible": "impase",
+          "action": "inhibition_enzymatique",
+          "intensite": 2,
+          "note": "Inhibition de moitié de l'hydrolyse du myo-inositol-1-phosphate à 0,8 mM de chlorure de lithium, soit l'ordre de grandeur de la lithiémie thérapeutique. Hypothèse historique, affaiblie par le fait que l'inhibition complète de l'IMPase ne reproduit pas l'effet du lithium sur la morphogenèse.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "hallcher1980",
+            "klein1996",
+            "deranieh2009"
+          ]
+        },
+        {
+          "cible": "nav",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune action sur les canaux sodiques voltage-dépendants, contrairement à tous les anticonvulsivants de ce modèle. Le lithium n'est pas un anticonvulsivant.",
+          "preuve": "prouve",
+          "refs": [
+            "salinas1999"
+          ]
+        },
+        {
+          "cible": "gaba-turnover",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucun renforcement documenté du renouvellement du GABA.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "salinas1999"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "Plasticité synaptique",
+          "action": "modulateur",
+          "intensite": 2,
+          "note": "L'inhibition de GSK-3β régule la plasticité neuronale en induisant un remodelage axonal et en augmentant le niveau des protéines synaptiques. C'est l'aboutissement structurel des deux cibles enzymatiques.",
+          "refs": [
+            "salinas1999"
+          ]
+        },
+        {
+          "cible": "Surveillance rénale et thyroïdienne",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Lithiémie, fonction rénale et fonction thyroïdienne à surveiller, et intervalle thérapeutique étroit.",
+          "refs": [
+            "teralithe_rcp"
+          ],
+          "surveillance": true
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Prévention des rechutes du trouble bipolaire de type I, supérieure au valproate sur deux ans (rapport de risque 0,71), et efficace dans l'épisode maniaque aigu (49 % d'amélioration d'au moins 50 % contre 25 % sous placebo). En prévention, il protège surtout du pôle maniaque : 86 % des patients sans intervention pour un épisode maniaque à un an, contre 77 % sous lamotrigine et 72 % sous placebo.",
+          "preuve": "prouve",
+          "refs": [
+            "balance2010",
+            "bowden1994",
+            "calabrese2003"
+          ],
+          "phase": "semaines",
+          "via": "Mécanisme non élucidé, deux hypothèses concurrentes : inhibition de GSK-3β et déplétion en inositol. Aucune n'est démontrée chez l'humain."
+        },
+        {
+          "domaine": "humeur",
+          "sens": "baisse",
+          "texte": "Réduction du risque de suicide : rapport de cotes de 0,13 contre placebo pour les suicides aboutis et de 0,38 pour la mortalité toutes causes, sur 48 essais et 6 674 participants. C'est l'effet le mieux établi du lithium, et il n'a d'équivalent sous aucune autre molécule du pilote.",
+          "preuve": "prouve",
+          "refs": [
+            "cipriani2013"
+          ],
+          "phase": "equilibre",
+          "via": "Attribution non établie : l'effet passe peut-être par la prévention des rechutes, mais les auteurs avancent aussi une action propre sur l'agressivité et l'impulsivité."
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "neutre",
+          "texte": "Aucun effet anxiolytique établi.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "cipriani2013"
+          ],
+          "via": "Aucune action sur le GABA-A ni sur aucune cible synaptique de ce modèle."
+        },
+        {
+          "domaine": "crises",
+          "sens": "neutre",
+          "texte": "Aucun effet anticonvulsivant. C'est la seule molécule du pilote dans ce cas, et le rappel que thymorégulateur et anticonvulsivant ne sont pas synonymes.",
+          "preuve": "prouve",
+          "refs": [
+            "salinas1999"
+          ],
+          "via": "Aucune action sur les canaux ioniques de ce modèle"
+        },
+        {
+          "domaine": "moteur",
+          "sens": "baisse",
+          "texte": "Tremblement d'attitude, dose-dépendant, premier signe de concentration trop haute.",
+          "preuve": "prouve",
+          "refs": [
+            "teralithe_rcp"
+          ],
+          "phase": "jours",
+          "dose": "haute",
+          "via": "Attribution non établie"
+        },
+        {
+          "domaine": "surveillance",
+          "sens": "baisse",
+          "texte": "Intervalle thérapeutique étroit : la lithiémie doit être stabilisée au plus faible taux efficace, avec des contrôles deux fois par semaine au début, puis à J7, J14 et si nécessaire J21 pour la forme à libération prolongée.",
+          "preuve": "prouve",
+          "refs": [
+            "teralithe_rcp"
+          ],
+          "via": "Contrainte pharmacocinétique, sans rapport avec les cibles"
+        }
+      ],
+      "a_retenir": "Le lithium ne se situe pas sur l'axe glutamate / GABA : ses cibles sont des enzymes du cytoplasme. Les jauges plates ne sont pas une lacune du modèle, elles disent où il faut aller chercher son mécanisme."
+    },
+    {
+      "id": "ketamine",
+      "nom": "Kétamine et eskétamine",
+      "classe": "Antagoniste non compétitif du NMDA, antidépresseur d'action rapide",
+      "resume": "La molécule qui renverse l'intuition du mot antagoniste. Elle bloque un récepteur excitateur et fait MONTER le glutamate, parce que le récepteur qu'elle bloque le plus utilement est celui des interneurones inhibiteurs. Le signal passe alors par l'AMPA, pas par le NMDA.",
+      "dose_dependance": "Fenêtre de dose étroite et NON monotone. Chez le rat, 10 à 30 mg/kg font monter le glutamate préfrontal, 50 mg/kg ne le changent pas, et une dose anesthésique de 200 mg/kg le fait baisser. La dose antidépressive humaine est subanesthésique : au-delà, on anesthésie au lieu de désinhiber.",
+      "doses": {
+        "faible": "Eskétamine 56 mg en pulvérisation nasale, ou kétamine 0,5 mg/kg en perfusion intraveineuse de 40 minutes",
+        "moyenne": "Eskétamine 56 ou 84 mg deux fois par semaine, semaines 1 à 4 (phase d'induction)",
+        "haute": "Eskétamine 84 mg deux fois par semaine ; au-delà on entre dans l'intervalle anesthésique, où l'effet sur le glutamate s'inverse"
+      },
+      "doses_source": "Notice FDA de SPRAVATO (eskétamine, pulvérisation nasale) : phase d'induction 56 ou 84 mg deux fois par semaine pendant 4 semaines, puis une fois par semaine de S5 à S8, puis toutes les une à deux semaines ; 84 mg deux fois par semaine pendant 4 semaines pour les symptômes dépressifs avec idées suicidaires aiguës. La kétamine intraveineuse à 0,5 mg/kg vient des essais, hors AMM.",
+      "disponibilite_fr": "Eskétamine nasale disponible en France (SPRAVATO 28 mg, code CIS 67355371), administration sous supervision médicale avec surveillance tensionnelle et respiratoire. Kétamine intraveineuse à visée antidépressive : hors AMM.",
+      "cibles": [
+        {
+          "cible": "nmda",
+          "action": "antagoniste",
+          "intensite": 3,
+          "note": "Blocage non compétitif du canal ouvert, au site PCP. L'effet net sur le réseau, à dose subanesthésique, est une DÉSINHIBITION : le blocage porte préférentiellement sur les interneurones GABA à parvalbumine, dont le frein se lève.",
+          "preuve": "prouve",
+          "refs": [
+            "moghaddam1997",
+            "zanos2018"
+          ]
+        },
+        {
+          "cible": "ampa",
+          "action": "indirect",
+          "intensite": 3,
+          "note": "Pas de liaison propre. Le débit AMPA monte parce que le glutamate libéré a monté. Chez le rat, un antagoniste AMPA/kainate abolit la hausse de dopamine préfrontale et la gêne cognitive provoquées par la kétamine, et le blocage de mTOR abolit la synaptogenèse et l'effet comportemental.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "moghaddam1997",
+            "li2010"
+          ]
+        },
+        {
+          "cible": "gaba-a",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune action sur le récepteur GABA-A. La baisse du tonus GABA vient du blocage du NMDA sur l'interneurone, pas d'une action sur le récepteur inhibiteur.",
+          "preuve": "prouve",
+          "refs": [
+            "zanos2018"
+          ]
+        },
+        {
+          "cible": "nav",
+          "action": "aucune",
+          "intensite": 0,
+          "note": "Aucune action sur les canaux sodiques voltage-dépendants aux doses antidépressives.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "zanos2018"
+          ]
+        }
+      ],
+      "hors_modele": [
+        {
+          "cible": "mTOR et synaptogenèse",
+          "action": "activateur",
+          "intensite": 3,
+          "note": "Activation rapide de la voie mTOR, augmentation des protéines de signalisation synaptique et du nombre d'épines dendritiques fonctionnelles du cortex préfrontal chez le rat. Le blocage de mTOR abolit complètement l'un et l'autre. C'est la seule cible du modèle dont l'effet survit à l'élimination du produit.",
+          "refs": [
+            "li2010"
+          ]
+        },
+        {
+          "cible": "Métabolites, dont la (2R,6R)-hydroxynorkétamine",
+          "action": "actif",
+          "intensite": 2,
+          "note": "Des mécanismes qui ne passent PAS par l'inhibition directe du NMDA sont proposés : rôle propre de l'énantiomère (R) et des métabolites hydroxynorkétamine. Les hypothèses ne s'excluent pas et peuvent agir de façon complémentaire.",
+          "refs": [
+            "zanos2018"
+          ]
+        },
+        {
+          "cible": "Habénula latérale",
+          "action": "inhibiteur",
+          "intensite": 1,
+          "note": "Inhibition de la décharge en bouffées, dépendante du NMDA, des neurones de l'habénula latérale : une des hypothèses en lice, distincte de la désinhibition corticale.",
+          "refs": [
+            "zanos2018"
+          ]
+        },
+        {
+          "cible": "Surveillance tensionnelle et respiratoire",
+          "action": "surveillance",
+          "intensite": 0,
+          "note": "Pression artérielle avant la dose et vers la quarantième minute, qui correspond au pic de concentration, et surveillance respiratoire pendant au moins deux heures à chaque séance.",
+          "refs": [
+            "spravato_fda"
+          ],
+          "surveillance": true
+        }
+      ],
+      "effets_cliniques": [
+        {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Amélioration significative dès la 110e minute après une perfusion unique de 0,5 mg/kg, taille d'effet de 1,46 à 24 heures, 71 % de répondeurs le lendemain, et 35 % seulement qui maintiennent la réponse à une semaine. Avec l'eskétamine nasale associée à un antidépresseur neuf, la différence sur l'échelle de Montgomery et Åsberg à 28 jours est de 4,0 points.",
+          "preuve": "prouve",
+          "refs": [
+            "zarate2006",
+            "berman2000",
+            "popova2019"
+          ],
+          "phase": "heures",
+          "via": "NMDA bloqué sur l'interneurone GABA → glutamate libéré en hausse → signal AMPA → mTOR et synaptogenèse. Le dernier maillon est préclinique."
+        },
+        {
+          "domaine": "humeur",
+          "sens": "baisse",
+          "texte": "L'effet s'épuise : une dose unique ne tient qu'une semaine chez un tiers des patients, ce qui impose le protocole répété. C'est la limite propre de cette classe, à l'inverse des thymorégulateurs du pilote.",
+          "preuve": "prouve",
+          "refs": [
+            "zarate2006",
+            "popova2019"
+          ],
+          "phase": "semaines",
+          "via": "Retour du signal NMDA à sa valeur de base une fois le produit éliminé"
+        },
+        {
+          "domaine": "perception",
+          "sens": "baisse",
+          "texte": "Dissociation, nausées, vertiges, dysgueusie et étourdissements sont les cinq effets les plus fréquents sous eskétamine ; ils apparaissent peu après l'administration et cèdent dans l'heure et demie. 7 % d'arrêts pour effet indésirable contre 0,9 % sous placebo.",
+          "preuve": "prouve",
+          "refs": [
+            "popova2019"
+          ],
+          "phase": "heures",
+          "via": "Blocage du NMDA au site PCP, le même que celui de l'effet recherché : les deux sont inséparables."
+        },
+        {
+          "domaine": "anxiete",
+          "sens": "neutre",
+          "texte": "Aucun effet anxiolytique établi dans les troubles anxieux : les essais portent sur la dépression résistante et sur les idées suicidaires, pas sur l'anxiété.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "zarate2006",
+            "popova2019"
+          ],
+          "via": "Aucune action sur le GABA-A"
+        },
+        {
+          "domaine": "cognition",
+          "sens": "baisse",
+          "texte": "Gêne des tâches frontales, dose-dépendante, au moment de l'administration. Chez le rat, elle est améliorée par un prétraitement par antagoniste AMPA/kainate, donc elle passe par le glutamate libéré.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "moghaddam1997"
+          ],
+          "phase": "heures",
+          "via": "Glutamate libéré en excès sur les récepteurs non-NMDA du cortex préfrontal"
+        },
+        {
+          "domaine": "crises",
+          "sens": "neutre",
+          "texte": "Pas d'usage anticonvulsivant en psychiatrie.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "zanos2018"
+          ],
+          "via": "Aucune action canalaire voltage-dépendante aux doses utilisées"
+        }
+      ],
+      "a_retenir": "La mémantine bloque le MÊME site du MÊME récepteur et n'a montré aucun effet antidépresseur dans un essai contrôlé de huit semaines à 5 à 20 mg/j. La cible ne suffit donc pas à prédire la clinique : ce qui sépare les deux molécules est la cinétique du blocage, pas l'identité de la cible."
+    }
+  ],
+  "contrastes": [
+    {
+      "id": "ketamine-memantine",
+      "titre": "Mémantine contre kétamine : même cible, clinique opposée",
+      "texte": "Les deux bloquent le site PCP du canal NMDA. La kétamine améliore la dépression résistante en moins de deux heures, avec une taille d'effet de 1,46 à 24 heures. La mémantine, à 5 à 20 mg/j pendant huit semaines, n'a montré aucun effet sur l'échelle de Montgomery et Åsberg dans un essai contrôlé de 32 patients. Ce qui les sépare est la cinétique du blocage, c'est-à-dire la façon dont la molécule entre dans le canal et en ressort, et non l'identité de la cible.",
+      "lecon": "Une empreinte réceptorielle ne suffit jamais : il faut y ajouter la dépendance d'usage et la cinétique.",
+      "refs": [
+        "zarate2006",
+        "zarate2006b",
+        "zanos2018"
+      ]
+    },
+    {
+      "id": "lamotrigine-carbamazepine",
+      "titre": "Lamotrigine contre carbamazépine : même canal, polarités opposées",
+      "texte": "Les deux se lient au même récepteur anticonvulsivant du canal sodique, situé sur la face extracellulaire, et avec la même préférence pour l'état inactivé : l'occupation de l'une empêche l'occupation de l'autre. La lamotrigine prévient pourtant le pôle dépressif du trouble bipolaire, et la carbamazépine agit surtout sur le pôle maniaque.",
+      "lecon": "Le blocage du canal sodique n'explique pas la polarité thymique. Le modèle doit écrire cette limite au lieu de la combler.",
+      "refs": [
+        "kuo1998",
+        "calabrese2003",
+        "geddes2009"
+      ]
+    },
+    {
+      "id": "lithium-valproate-wnt",
+      "titre": "Lithium et valproate : même aboutissement, deux voies",
+      "texte": "Les deux activent la transcription dépendante de Wnt. Le lithium le fait en inhibant directement GSK-3β, le valproate en inhibant l'histone désacétylase, c'est-à-dire par une voie distincte. Leur efficacité clinique diffère d'ailleurs : sur deux ans de prévention des rechutes, le lithium fait mieux que le valproate.",
+      "lecon": "Deux molécules peuvent converger sans partager de cible. Ne pas lire une convergence d'effet comme une identité de mécanisme.",
+      "refs": [
+        "klein1996",
+        "phiel2001",
+        "balance2010"
+      ]
+    },
+    {
+      "id": "jauges-plates",
+      "titre": "Pourquoi les jauges du lithium restent plates",
+      "texte": "Les cinq jauges mesurent le trafic synaptique : glutamate libéré, signal NMDA, signal AMPA, tonus GABA et capacité de décharge. Les deux cibles établies du lithium, GSK-3β et l'IMPase, sont des enzymes du cytoplasme, et l'inhibition de l'histone désacétylase par le valproate est nucléaire. Aucune ne déplace ces jauges.",
+      "lecon": "Une jauge plate ne veut pas dire une molécule inactive. Elle dit que le mécanisme est ailleurs, et c'est exactement ce que la pédagogie doit faire voir.",
+      "refs": [
+        "klein1996",
+        "hallcher1980",
+        "phiel2001"
+      ]
+    }
+  ],
+  "references": {
+    "xie1995": {
+      "citation": "Xie X, Lancaster B, Peakman T, Garthwaite J. Interaction of the antiepileptic drug lamotrigine with recombinant rat brain type IIA Na+ channels and with native Na+ channels in rat hippocampal neurones. Pflugers Arch. 1995;430(3):437-46.",
+      "doi": "10.1007/BF00373920",
+      "pmid": "7491269",
+      "niveau": "Électrophysiologie, cellules CHO et neurones de rat"
+    },
+    "kuo1998": {
+      "citation": "Kuo CC. A common anticonvulsant binding site for phenytoin, carbamazepine, and lamotrigine in neuronal Na+ channels. Mol Pharmacol. 1998;54(4):712-21.",
+      "pmid": "9765515",
+      "niveau": "Électrophysiologie, neurones de rat. Sans DOI, identifiée par son PMID."
+    },
+    "leach1986": {
+      "citation": "Leach MJ, Marden CM, Miller AA. Pharmacological studies on lamotrigine, a novel potential antiepileptic drug: II. Neurochemical studies on the mechanism of action. Epilepsia. 1986;27(5):490-7.",
+      "doi": "10.1111/j.1528-1157.1986.tb03573.x",
+      "pmid": "3757936",
+      "niveau": "Libération d'acides aminés sur tranches de cortex de rat"
+    },
+    "geddes2009": {
+      "citation": "Geddes JR, Calabrese JR, Goodwin GM. Lamotrigine for treatment of bipolar depression: independent meta-analysis and meta-regression of individual patient data from five randomised trials. Br J Psychiatry. 2009;194(1):4-9.",
+      "doi": "10.1192/bjp.bp.107.048504",
+      "pmid": "19118318",
+      "niveau": "Méta-analyse sur données individuelles, 1 072 participants"
+    },
+    "calabrese2003": {
+      "citation": "Calabrese JR, Bowden CL, Sachs G, et al. A placebo-controlled 18-month trial of lamotrigine and lithium maintenance treatment in recently depressed patients with bipolar I disorder. J Clin Psychiatry. 2003;64(9):1013-24.",
+      "doi": "10.4088/jcp.v64n0906",
+      "pmid": "14628976",
+      "niveau": "Essai randomisé contrôlé, 463 patients randomisés, 18 mois"
+    },
+    "hirsch2006": {
+      "citation": "Hirsch LJ, Weintraub DB, Buchsbaum R, et al. Predictors of lamotrigine-associated rash. Epilepsia. 2006;47(2):318-22.",
+      "doi": "10.1111/j.1528-1167.2006.00423.x",
+      "pmid": "16499755",
+      "niveau": "Étude rétrospective, 988 patients"
+    },
+    "loscher2002": {
+      "citation": "Löscher W. Basic pharmacology of valproate: a review after 35 years of clinical use for the treatment of epilepsy. CNS Drugs. 2002;16(10):669-94.",
+      "doi": "10.2165/00023210-200216100-00003",
+      "pmid": "12269861",
+      "niveau": "Revue de pharmacologie fondamentale"
+    },
+    "phiel2001": {
+      "citation": "Phiel CJ, Zhang F, Huang EY, Guenther MG, Lazar MA, Klein PS. Histone deacetylase is a direct target of valproic acid, a potent anticonvulsant, mood stabilizer, and teratogen. J Biol Chem. 2001;276(39):36734-41.",
+      "doi": "10.1074/jbc.M101287200",
+      "pmid": "11473107",
+      "niveau": "Biochimie et embryologie du vertébré"
+    },
+    "rosenberg2007": {
+      "citation": "Rosenberg G. The mechanisms of action of valproate in neuropsychiatric disorders: can we see the forest for the trees? Cell Mol Life Sci. 2007;64(16):2090-103.",
+      "doi": "10.1007/s00018-007-7079-x",
+      "pmid": "17514356",
+      "niveau": "Revue"
+    },
+    "bowden1994": {
+      "citation": "Bowden CL, Brugger AM, Swann AC, et al. Efficacy of divalproex vs lithium and placebo in the treatment of mania. JAMA. 1994;271(12):918-24.",
+      "pmid": "8120960",
+      "niveau": "Essai randomisé contrôlé, 179 patients hospitalisés. Sans DOI, identifiée par son PMID. Un erratum a été publié (JAMA 1994;271(23):1830), non consulté."
+    },
+    "balance2010": {
+      "citation": "BALANCE investigators and collaborators. Lithium plus valproate combination therapy versus monotherapy for relapse prevention in bipolar I disorder (BALANCE): a randomised open-label trial. Lancet. 2010;375(9712):385-95.",
+      "doi": "10.1016/S0140-6736(09)61828-6",
+      "pmid": "20092882",
+      "niveau": "Essai randomisé ouvert, 330 patients, 24 mois"
+    },
+    "meador2009": {
+      "citation": "Meador KJ, Baker GA, Browning N, et al. Cognitive function at 3 years of age after fetal exposure to antiepileptic drugs. N Engl J Med. 2009;360(16):1597-605.",
+      "doi": "10.1056/NEJMoa0803531",
+      "pmid": "19369666",
+      "niveau": "Cohorte prospective multicentrique, 309 enfants"
+    },
+    "christensen2013": {
+      "citation": "Christensen J, Grønborg TK, Sørensen MJ, et al. Prenatal valproate exposure and risk of autism spectrum disorders and childhood autism. JAMA. 2013;309(16):1696-703.",
+      "doi": "10.1001/jama.2013.2270",
+      "pmid": "23613074",
+      "niveau": "Étude de registre, 655 615 enfants"
+    },
+    "klein1996": {
+      "citation": "Klein PS, Melton DA. A molecular mechanism for the effect of lithium on development. Proc Natl Acad Sci U S A. 1996;93(16):8455-9.",
+      "doi": "10.1073/pnas.93.16.8455",
+      "pmid": "8710892",
+      "niveau": "Biochimie, Xénope et Dictyostelium"
+    },
+    "hallcher1980": {
+      "citation": "Hallcher LM, Sherman WR. The effects of lithium ion and other agents on the activity of myo-inositol-1-phosphatase from bovine brain. J Biol Chem. 1980;255(22):10896-901.",
+      "pmid": "6253491",
+      "niveau": "Enzymologie, cerveau de bovin. Sans DOI, identifiée par son PMID."
+    },
+    "salinas1999": {
+      "citation": "Salinas PC, Hall AC. Lithium and synaptic plasticity. Bipolar Disord. 1999;1(2):87-90.",
+      "doi": "10.1034/j.1399-5618.1999.010205.x",
+      "pmid": "11252664",
+      "niveau": "Revue"
+    },
+    "deranieh2009": {
+      "citation": "Deranieh RM, Greenberg ML. Cellular consequences of inositol depletion. Biochem Soc Trans. 2009;37(Pt 5):1099-103.",
+      "doi": "10.1042/BST0371099",
+      "pmid": "19754460",
+      "niveau": "Revue"
+    },
+    "cipriani2013": {
+      "citation": "Cipriani A, Hawton K, Stockton S, Geddes JR. Lithium in the prevention of suicide in mood disorders: updated systematic review and meta-analysis. BMJ. 2013;346:f3646.",
+      "doi": "10.1136/bmj.f3646",
+      "pmid": "23814104",
+      "niveau": "Méta-analyse, 48 essais, 6 674 participants"
+    },
+    "zarate2006": {
+      "citation": "Zarate CA, Singh JB, Carlson PJ, et al. A randomized trial of an N-methyl-D-aspartate antagonist in treatment-resistant major depression. Arch Gen Psychiatry. 2006;63(8):856-64.",
+      "doi": "10.1001/archpsyc.63.8.856",
+      "pmid": "16894061",
+      "niveau": "Essai randomisé contrôlé croisé, 18 patients"
+    },
+    "zarate2006b": {
+      "citation": "Zarate CA, Singh JB, Quiroz JA, et al. A double-blind, placebo-controlled study of memantine in the treatment of major depression. Am J Psychiatry. 2006;163(1):153-5.",
+      "doi": "10.1176/appi.ajp.163.1.153",
+      "pmid": "16390905",
+      "niveau": "Essai randomisé contrôlé, 32 patients, 8 semaines, résultat négatif"
+    },
+    "berman2000": {
+      "citation": "Berman RM, Cappiello A, Anand A, et al. Antidepressant effects of ketamine in depressed patients. Biol Psychiatry. 2000;47(4):351-4.",
+      "doi": "10.1016/s0006-3223(99)00230-9",
+      "pmid": "10686270",
+      "niveau": "Essai randomisé contrôlé, 7 patients"
+    },
+    "moghaddam1997": {
+      "citation": "Moghaddam B, Adams B, Verma A, Daly D. Activation of glutamatergic neurotransmission by ketamine: a novel step in the pathway from NMDA receptor blockade to dopaminergic and cognitive disruptions associated with the prefrontal cortex. J Neurosci. 1997;17(8):2921-7.",
+      "doi": "10.1523/JNEUROSCI.17-08-02921.1997",
+      "pmid": "9092613",
+      "niveau": "Microdialyse chez le rat conscient"
+    },
+    "li2010": {
+      "citation": "Li N, Lee B, Liu RJ, et al. mTOR-dependent synapse formation underlies the rapid antidepressant effects of NMDA antagonists. Science. 2010;329(5994):959-64.",
+      "doi": "10.1126/science.1190287",
+      "pmid": "20724638",
+      "niveau": "Préclinique, rat"
+    },
+    "zanos2018": {
+      "citation": "Zanos P, Gould TD. Mechanisms of ketamine action as an antidepressant. Mol Psychiatry. 2018;23(4):801-11.",
+      "doi": "10.1038/mp.2017.255",
+      "pmid": "29532791",
+      "niveau": "Revue des hypothèses mécanistiques"
+    },
+    "popova2019": {
+      "citation": "Popova V, Daly EJ, Trivedi M, et al. Efficacy and safety of flexibly dosed esketamine nasal spray combined with a newly initiated oral antidepressant in treatment-resistant depression: a randomized double-blind active-controlled study. Am J Psychiatry. 2019;176(6):428-38.",
+      "doi": "10.1176/appi.ajp.2019.19020172",
+      "pmid": "31109201",
+      "niveau": "Essai de phase 3, 227 patients randomisés. Un erratum a été publié (Am J Psychiatry. 2019;176(8):669), non consulté."
+    },
+    "lynch2004": {
+      "citation": "Lynch BA, Lambeng N, Nocka K, et al. The synaptic vesicle protein SV2A is the binding site for the antiepileptic drug levetiracetam. Proc Natl Acad Sci U S A. 2004;101(26):9861-6.",
+      "doi": "10.1073/pnas.0308208101",
+      "pmid": "15210974",
+      "niveau": "Liaison et souris knock-out"
+    },
+    "taylor2007": {
+      "citation": "Taylor CP, Angelotti T, Fauman E. Pharmacology and mechanism of action of pregabalin: the calcium channel alpha2-delta subunit as a target for antiepileptic drug discovery. Epilepsy Res. 2007;73(2):137-50.",
+      "doi": "10.1016/j.eplepsyres.2006.09.008",
+      "pmid": "17126531",
+      "niveau": "Revue de pharmacologie préclinique"
+    },
+    "white1999": {
+      "citation": "White HS. Comparative anticonvulsant and mechanistic profile of the established and newer antiepileptic drugs. Epilepsia. 1999;40 Suppl 5:S2-10.",
+      "doi": "10.1111/j.1528-1157.1999.tb00913.x",
+      "pmid": "10530688",
+      "niveau": "Revue comparative des mécanismes"
+    },
+    "white1997": {
+      "citation": "White HS. Clinical significance of animal seizure models and mechanism of action studies of potential antiepileptic drugs. Epilepsia. 1997;38 Suppl 1:S9-17.",
+      "doi": "10.1111/j.1528-1157.1997.tb04523.x",
+      "pmid": "9092952",
+      "niveau": "Revue"
+    },
+    "lamictal_rcp": {
+      "citation": "Résumé des caractéristiques du produit LAMICTAL, rubrique 4.2. Base de données publique des médicaments, code CIS 68080063.",
+      "niveau": "Document réglementaire"
+    },
+    "depakote_rcp": {
+      "citation": "Résumé des caractéristiques du produit DEPAKOTE 250 mg, rubrique 4.2. Base de données publique des médicaments, code CIS 66508736.",
+      "niveau": "Document réglementaire"
+    },
+    "teralithe_rcp": {
+      "citation": "Résumés des caractéristiques du produit TERALITHE 250 mg (code CIS 62124478) et TERALITHE LP 400 mg (code CIS 67292476), rubrique 4.2.",
+      "niveau": "Document réglementaire"
+    },
+    "spravato_fda": {
+      "citation": "SPRAVATO (esketamine) nasal spray, prescribing information, section 2. openFDA drug label.",
+      "niveau": "Document réglementaire"
+    }
+  }
 }
