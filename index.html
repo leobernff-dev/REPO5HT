@@ -852,15 +852,38 @@ function renderDynamique() {
   // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
   if (b2a) cartels.push({
     txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
-      : '5-HT2A bloqué seul \u2192 rien sur les niveaux : pas de tonus au repos. Le stimuler, lui, monte la dopamine.',
+      : '5-HT2A bloqué seul \u2192 pas d\u2019action sur les taux de DA et de NA, mais sommeil lent profond et moins d\u2019akathisie sous anti-D2. Stimulé, il monte la dopamine.',
     c: '#4ad7ff', f: '#7fe3ff' });
-  t += cartels.map((b, i) => {
-    const hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5), MAXW = 606;
-    // la taille suit la dose, mais un texte long se réduit plutôt que d'être coupé
-    const fs = Math.max(9.5, Math.min([12, 13.5, 15.5][state.dose], (MAXW - 30) / (b.txt.length * 0.52)));
-    const wb = Math.min(MAXW, b.txt.length * fs * 0.52 + 30), xb = 350 - wb / 2;
-    return `<g><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${hb / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${1.5 + state.dose * 0.6}"/>
-      <text x="350" y="${y + hb / 2 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${b.f}">${esc(b.txt)}</text></g>`;
+  // La taille suit la dose. Un texte trop long se réduit, puis passe sur deux lignes :
+  // il ne doit jamais déborder du cartel, ce qui arrivait dès qu'une phrase s'allongeait.
+  const MAXW = 606, FSMAX = [12, 13.5, 15.5][state.dose], UNL = [26, 30, 34][state.dose];
+  const larg = (txt, fs) => txt.length * fs * 0.52 + 30;
+  // coupe au mot le plus proche du milieu, pour deux lignes de longueur voisine
+  const couper = txt => {
+    const mots = txt.split(' ');
+    let i = 1, best = 1, ec = Infinity;
+    for (; i < mots.length; i++) {
+      const g = mots.slice(0, i).join(' ').length, d = mots.slice(i).join(' ').length;
+      if (Math.abs(g - d) < ec) { ec = Math.abs(g - d); best = i; }
+    }
+    return [mots.slice(0, best).join(' '), mots.slice(best).join(' ')];
+  };
+  let yb = 5;
+  t += cartels.map(b => {
+    let lignes = [b.txt];
+    let fs = Math.max(9.5, Math.min(FSMAX, (MAXW - 30) / (b.txt.length * 0.52)));
+    if (larg(b.txt, fs) > MAXW) {
+      lignes = couper(b.txt);
+      const plus = Math.max(lignes[0].length, lignes[1].length);
+      fs = Math.max(9.5, Math.min(FSMAX, (MAXW - 30) / (plus * 0.52)));
+    }
+    const hb = lignes.length > 1 ? UNL + fs * 1.25 : UNL;
+    const wb = Math.min(MAXW, Math.max(...lignes.map(l => larg(l, fs))));
+    const xb = 350 - wb / 2, y = yb;
+    yb += hb + 5;
+    const y0 = lignes.length > 1 ? y + hb / 2 - fs * 0.28 : y + hb / 2 + fs * 0.36;
+    return `<g><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${Math.min(hb, UNL) / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${1.5 + state.dose * 0.6}"/>
+      ${lignes.map((l, k) => `<text x="350" y="${y0 + k * fs * 1.25}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${b.f}">${esc(l)}</text>`).join('')}</g>`;
   }).join('');
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
   if (etatAlpha1()) t += chip(516, 511, 'alpha1 bloqué \u2212', true, 104);
