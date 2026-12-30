@@ -811,8 +811,15 @@ function anxiete(brut) {
   const surcharge = na * 4 * kT;
   if (!a1bloc) {
     add(surcharge, state.t === 0 ? 'poussée noradrénergique brutale' : 'poussée noradrénergique, amortie', pousse);
-    const OPT = 0.75;
-    add(Math.min(na, OPT) / OPT * 2.2 * [0, 0.6, 1][state.t], 'noradrénaline installée : alpha2A postsynaptique', retient);
+    // Relevé par Leo le 30/12 sur la fluoxétine : « tu mets à 6 semaines noradrénaline normalisée
+    // mais je vois pas où elle monte », la jauge étant à ×1,03. Le seuil d'affichage de add() est
+    // absolu, donc une libération de 3 % du plein suffisait à faire apparaître la ligne, pour un
+    // poids de 0,09 dans une balance dont la zone neutre vaut 1. L'alpha2A préfrontal n'est engagé
+    // que s'il y a une noradrénaline à recevoir : en deçà de NA_MIN le bras anxiolytique du U ne
+    // s'allume pas du tout. Une jauge et une ligne de bande ne doivent jamais se contredire.
+    const OPT = 0.75, NA_MIN = 0.12;
+    if (na > NA_MIN)
+      add(Math.min(na, OPT) / OPT * 2.2 * [0, 0.6, 1][state.t], 'noradrénaline installée : alpha2A postsynaptique', retient);
     add(Math.max(0, na - OPT) * 4 * [0, 0.6, 1][state.t], 'noradrénaline au-delà de l\u2019optimum : alpha1', pousse);
   }
 
@@ -902,6 +909,25 @@ function renderDynamique() {
     + billes(240, 501, nBilles(brut.da), '#ffb400')
     + ((a1 || c2) ? `<circle cx="214" cy="497" r="14" fill="#ffb40026" stroke="#ffb400" stroke-width="1.5"/>` : '')
     + billes(240, 522, nBilles(brut.na), '#ff6ec7');
+  // Demandé par Leo (30/12) : « il faudrait que les billes bleues aillent aussi vers 5HT2C pour
+  // qu'on comprenne que c'est la sérotonine qui active (chez tout le monde) ». Le 5-HT2C est à
+  // l'écart de la fente, sur l'interneurone, et rien ne disait d'où lui vient sa stimulation :
+  // on pouvait croire que la molécule le touche, alors qu'aucun ISRS ne s'y lie. La flèche part
+  // donc de la fente, dans le bleu des billes de sérotonine, et elle apparaît pour TOUTE molécule
+  // qui monte la sérotonine. Elle pâlit au dernier cran : la sérotonine arrive toujours, mais le
+  // récepteur ne répond plus, et la bande anxiété le dit par « 5-HT2C désensibilisé ».
+  const s2c = state.mode === 'molecule'
+    ? (profil(MOLS[state.mol]).find(x => x.recepteur === '2c' && x.action === 'indirect'
+        && x.sens_fonctionnel === 'stimulation' && x.effN) || {}).effN || 0
+    : 0;
+  if (s2c > 0) {
+    const o2 = state.t === 2 ? '0.35' : '0.9';
+    t += `<path d="M 498 342 C 462 350, 424 358, 394 364" fill="none" stroke="#4ad7ff" stroke-width="2.5"
+      stroke-dasharray="6 5" opacity="${o2}"/>
+      <path d="M 386 364 L 400 357.5 L 400 370.5 Z" fill="#4ad7ff" opacity="${o2}"/>
+      <text x="452" y="340" text-anchor="middle" font-size="10" font-weight="700" fill="#4ad7ff"
+        opacity="${o2}">la 5-HT de la fente</text>`;
+  }
   const cartels = [];
   if (voies.length) {
     // Une seule flèche ambre, celle du 5-HT1A postsynaptique : il est à l'autre bout du schéma

@@ -274,10 +274,12 @@
           "action": "antagoniste",
           "intensite": 1,
           "sens_fonctionnel": "blocage",
-          "note": "Antagonisme direct faible qui s'ajoute à la stimulation indirecte. Sa traduction clinique reste discutée : en aigu, l'anxiété induite par la fluoxétine chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce reste une stimulation 5-HT2C.",
+          "note": "Antagonisme direct faible qui se retranche de la stimulation indirecte sans l'annuler : l'effet NET reste une stimulation, moitié moindre que sous un autre ISRS. C'est pour cela que la fluoxétine est la seule du groupe dont la dopamine corticale est déjà à son niveau de base au premier jour, quand elle est en baisse sous les autres. En aigu, l'anxiété qu'elle induit chez le rongeur est bien levée par un antagoniste 5-HT2C sélectif, donc l'effet net précoce est bien une stimulation ; et la concentration atteinte dans le cortex suffit en même temps à en bloquer une part, ce qui monte noradrénaline et dopamine.",
           "preuve": "mecanistique",
           "refs": [
-            "bagdy2001"
+            "bagdy2001",
+            "bymaster2002",
+            "koch2002"
           ]
         },
         {
@@ -306,28 +308,43 @@
       ],
       "effets_cliniques": [
         {
+          "domaine": "humeur",
+          "sens": "hausse",
+          "texte": "Effet antidépresseur retardé de deux à quatre semaines comme pour toute la classe, mais une activation d'emblée qui lui est propre : c'est le SEUL des cinq ISRS comparés dans la même expérience à faire monter, en aigu et de façon soutenue, la noradrénaline ET la dopamine du cortex préfrontal, alors que les cinq montent la sérotonine de deux à quatre fois. Ce n'est pas le NET, qu'elle ne bloque pas à cette dose ; la concentration atteinte dans le cortex, 242 nM, suffit en revanche à bloquer une partie des 5-HT2C. Le R-énantiomère est un antagoniste 5-HT2A et 5-HT2C confirmé, et c'est lui qui monte le plus les catécholamines, dans le cortex et l'hypothalamus mais PAS dans le noyau accumbens ni le striatum : la hausse est corticale, pas limbique. Chez un patient bipolaire, risque de virage maniaque, mais à ne PAS rapporter à la fluoxétine en particulier : les virages sont rapportés avec toutes les grandes classes, chez environ un quart à un tiers des patients bipolaires, et les facteurs de risque tiennent au patient — virage antérieur sous antidépresseur, antécédents familiaux, antidépresseurs successifs. L'association olanzapine + fluoxétine est elle validée dans la dépression bipolaire, et chez le rat elle monte la dopamine à 361 % et la noradrénaline à 272 % du niveau de base, bien plus que chaque produit seul.",
+          "preuve": "quasi_prouve",
+          "refs": [
+            "celada2013",
+            "bymaster2002",
+            "koch2002",
+            "goldberg2003",
+            "zhang2000"
+          ],
+          "via": "SERT → 5-HT1A postsynaptique pour l'effet retardé ; blocage PARTIEL du 5-HT2C, qui lève une part du frein sur les catécholamines corticales, pour l'activation du début ; le virage est un effet de classe, non attribuable à un récepteur"
+        },
+        {
           "domaine": "appetit",
           "sens": "baisse",
-          "texte": "Plutôt neutre ou amaigrissant, à la différence de la paroxétine.",
+          "texte": "Plutôt neutre ou amaigrissante, à la différence de la paroxétine. Attention au sens : ce qui coupe la faim est le 5-HT2C STIMULÉ par l'excès de sérotonine, comme le fait la lorcasérine. Son propre antagonisme 5-HT2C pousserait dans l'autre sens, vers la prise de poids des bloqueurs du 2C, et il est trop faible pour y parvenir.",
           "preuve": "prouve",
           "refs": [
             "owens1997"
           ],
-          "via": "5-HT2C bloqué"
+          "via": "SERT → 5-HT2C stimulé, et non bloqué"
         },
         {
           "domaine": "anxiete",
           "sens": "hausse",
-          "texte": "Profil activant, avec une anxiété initiale fréquente.",
+          "texte": "Profil activant, avec une anxiété initiale fréquente, le plus activant des ISRS. Les deux faits coexistent et ne se contredisent pas : le 5-HT2C reste NET STIMULÉ par l'excès de sérotonine, ce qui porte l'anxiété, et le blocage partiel du même récepteur lève une part du frein sur les catécholamines corticales, ce qui porte l'activation.",
           "preuve": "quasi_prouve",
           "refs": [
-            "bagdy2001"
+            "bagdy2001",
+            "bymaster2002"
           ],
           "phase": "aigu",
-          "via": "SERT → 5-HT2C pour l'anxiété et 5-HT2A pour la nervosité"
+          "via": "SERT → 5-HT2C net stimulé pour l'anxiété et 5-HT2A pour la nervosité ; le blocage PARTIEL du 5-HT2C, lui, monte la noradrénaline et la dopamine corticales"
         }
       ],
-      "a_retenir": "Le plus « activant » des ISRS ; l'antagonisme 5-HT2C est un argument pharmacologique, pas une propriété dominante aux doses usuelles."
+      "a_retenir": "Le plus activant des ISRS, et le seul atypique sur les catécholamines : son antagonisme 5-HT2C ne renverse pas la stimulation du récepteur, il la rabote, et c'est assez pour lever une part du frein sur la dopamine et la noradrénaline corticales dès le premier jour. Les quatre autres ISRS ne le font pas."
     },
     {
       "id": "paroxetine",
@@ -5672,6 +5689,34 @@
       "citation": "Arnsten AFT. Catecholamine and second messenger influences on prefrontal cortical networks of « representational knowledge »: a rational bridge between genetics and the symptoms of mental illness. Cereb Cortex. 2007;17 Suppl 1:i6-15.",
       "doi": "10.1093/cercor/bhm033",
       "pmid": "17434905",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "bymaster2002": {
+      "citation": "Bymaster FP, Zhang W, Carter PA, Shaw J, Chernet E, Phebus L, Wong DT, Perry KW. Fluoxetine, but not other selective serotonin uptake inhibitors, increases norepinephrine and dopamine extracellular levels in prefrontal cortex. Psychopharmacology (Berl). 2002;160(4):353-61.",
+      "doi": "10.1007/s00213-001-0986-x",
+      "pmid": "11919662",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "koch2002": {
+      "citation": "Koch S, Perry KW, Nelson DL, Conway RG, Threlkeld PG, Bymaster FP. R-fluoxetine increases extracellular DA, NE, as well as 5-HT in rat prefrontal cortex and hypothalamus: an in vivo microdialysis and receptor binding study. Neuropsychopharmacology. 2002;27(6):949-59.",
+      "doi": "10.1016/S0893-133X(02)00377-9",
+      "pmid": "12464452",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "zhang2000": {
+      "citation": "Zhang W, Perry KW, Wong DT, Potts BD, Bao J, Tollefson GD, Bymaster FP. Synergistic effects of olanzapine and other antipsychotic agents in combination with fluoxetine on norepinephrine and dopamine release in rat prefrontal cortex. Neuropsychopharmacology. 2000;23(3):250-62.",
+      "doi": "10.1016/S0893-133X(00)00119-6",
+      "pmid": "10942849",
+      "doi_verifie": true,
+      "lecture": "résumé seulement (non lu en entier)"
+    },
+    "goldberg2003": {
+      "citation": "Goldberg JF, Truman CJ. Antidepressant-induced mania: an overview of current controversies. Bipolar Disord. 2003;5(6):407-20.",
+      "doi": "10.1046/j.1399-5618.2003.00067.x",
+      "pmid": "14636364",
       "doi_verifie": true,
       "lecture": "résumé seulement (non lu en entier)"
     }
