@@ -287,8 +287,15 @@ function profil(m) {
     }
     out.set(x.recepteur, x);
   });
-  return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean)
-    .map(x => Object.assign({}, x, { eff: effDose(x.intensite), effN: effNum(x.intensite) }));
+  return DATA.recepteurs.map(r => out.get(r.id)).filter(Boolean).map(x => {
+    const e = effDose(x.intensite), n = effNum(x.intensite);
+    if (!x._oppose) return Object.assign({}, x, { eff: e, effN: n });
+    // Quand les deux actions coexistent, ce qui est affiché est le NET : l'antagonisme propre
+    // retranche ce qu'il bloque de la stimulation indirecte. Sinon le schéma montrait « +++ »
+    // sur un récepteur que la molécule bloque aussi, et la question tombait aussitôt.
+    const eo = effDose(x._oppose.intensite), no = effNum(x._oppose.intensite);
+    return Object.assign({}, x, { eff: Math.max(0, e - eo), effN: Math.max(0, n - no), _brut: e, _oppEff: eo });
+  });
 }
 
 function horsModele(m) {
@@ -535,7 +542,7 @@ function detailMolecule() {
       <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
       <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
-      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>La molécule bloque aussi ce récepteur en direct (' + '+'.repeat(effDose(x._oppose.intensite) || x._oppose.intensite) + '), mais plus faiblement qu\u2019elle ne le stimule par la sérotonine : les deux s\u2019opposent et la stimulation l\u2019emporte. Monter la dose ne renverse pas le sens, elle augmente les deux ensemble.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>Deux actions opposées sur le même récepteur : la sérotonine accumulée le stimule (' + '+'.repeat(x._brut) + '), la molécule le bloque aussi en direct (' + (x._oppEff ? '+'.repeat(x._oppEff) : 'négligeable à cette dose') + '). Il reste ' + ('+'.repeat(x.eff) || 'rien') + ', et c\u2019est ce que porte le schéma. Monter la dose augmente les deux ensemble : elle ne renverse pas le sens.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
   }).join('');
 
   const hors = horsModele(m), refIds = new Set();
