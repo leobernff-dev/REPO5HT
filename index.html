@@ -831,11 +831,12 @@ function renderDynamique() {
     + billes(240, 522, nBilles(brut.na), '#ff6ec7');
   const cartels = [];
   if (voies.length) {
-    const op = Math.min(1, Math.max(a1, c2)).toFixed(2);
+    // Une seule flèche ambre, celle du 5-HT1A postsynaptique : il est à l'autre bout du schéma
+    // et rien d'autre ne dit où il agit. Celle du 5-HT2C a été retirée (Leo, 30/12) : elle
+    // partait du même endroit que les deux flèches DA et NA et disait la même chose qu'elles.
+    const op = Math.min(1, a1).toFixed(2);
     if (a1) t += `<path d="M 566 170 C 548 268, 562 358, 548 414 S 512 472, 486 490" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 500 478 L 480 494 L 500 498 Z" fill="#ffb400" opacity="${op}"/>`;
-    if (c2) t += `<path d="M 362 386 C 346 420, 332 452, 314 488" fill="none" stroke="#ffb400"
-      stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 326 476 L 310 492 L 330 496 Z" fill="#ffb400" opacity="${op}"/>`;
     // Le bandeau dit la voie, mais il ne doit jamais annoncer une hausse que le résultat net dément.
     const netDa = nt().da;
     const reserve = d2 ? ', mais D2 bloqué en aval'
