@@ -205,7 +205,7 @@ ISRS à faible dose ; l'effet noradrénergique n'apparaît qu'aux doses plus él
 | Cible | Action | Intensité | Portée clinique |
 |---|---|---|---|
 | SERT | inhibiteur | +++ | Forte affinité. |
-| NET | inhibiteur | ++ | Affinité NET faible in vitro : l'effet noradrénergique n'est atteint qu'aux doses hautes. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
+| NET | inhibiteur | + | Affinité NET trente fois plus faible que l'affinité SERT, d'où une intensité cotée + et non ++ : à 37,5 mg la pastille s'éteint, l'effet noradrénergique n'apparaissant qu'aux paliers supérieurs. C'est la différence avec la duloxétine, dont le rapport n'est que de 9. Dans le cortex préfrontal, pauvre en DAT, ce transporteur recapte aussi la dopamine : le bloquer y augmente donc la dopamine autant que la noradrénaline. |
 
 **Effets cliniques.**
 

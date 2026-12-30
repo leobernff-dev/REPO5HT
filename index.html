@@ -861,16 +861,33 @@ function renderDynamique() {
     if (a1) t += `<path d="M 566 170 C 548 268, 562 358, 548 414 S 512 472, 486 490" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 500 478 L 480 494 L 500 498 Z" fill="#ffb400" opacity="${op}"/>`;
     // Le bandeau dit la voie, mais il ne doit jamais annoncer une hausse que le résultat net dément.
-    const netDa = nt().da;
-    const reserve = d2 ? ', mais D2 bloqué en aval'
-      : netDa <= 1 ? ', mais le frein 5-HT2C l\u2019emporte au total' : '';
-    cartels.push({ txt: voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + reserve, c: '#ffb400', f: '#ffc94d' });
+    cartels.push({ txt: voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + (d2 ? ', mais D2 bloqué en aval' : ''),
+      c: '#ffb400', f: '#ffc94d', cle: 'monte' });
   }
   // Le frein, annoncé de la même façon : c'est ce que Leo doit lire sans chercher.
   if (cr.da < -1.5 || cr.na < -1.5) {
     const quoi = cr.da < -1.5 && cr.na < -1.5 ? 'dopamine et noradrénaline corticales'
       : cr.da < -1.5 ? 'dopamine corticale' : 'noradrénaline corticale';
-    cartels.push({ txt: 'frein 5-HT2C \u2192 \u2193 ' + quoi, c: '#ff6ec7', f: '#ff9edb' });
+    cartels.push({ txt: 'frein 5-HT2C \u2192 \u2193 ' + quoi, c: '#ff6ec7', f: '#ff9edb', cle: 'freine' });
+  }
+  // Demandé par Leo (30/12) : quand les deux voies tirent en sens contraire, ne plus écrire la
+  // réserve « mais X l'emporte » à l'intérieur d'un cartel, mais MONTRER laquelle l'emporte.
+  // On compare les deux apports sur l'échelle des jauges, celle-là même qui fait le chiffre affiché,
+  // pour qu'aucun cartel ne puisse dire l'inverse de la barre. Le gagnant garde sa taille pleine et
+  // porte « l'emporte » ; le perdant est nettement plus petit. Au fil du temps le rapport bouge tout
+  // seul, puisque les apports du 5-HT1A et du 5-HT2C n'évoluent pas à la même vitesse.
+  const cMonte = cartels.find(b => b.cle === 'monte'), cFreine = cartels.find(b => b.cle === 'freine');
+  if (cMonte && cFreine && !d2) {
+    const parts = []; nt(false, parts);
+    const poids = re => parts.filter(x => re.test(x.nom)).reduce((a, x) => a + Math.abs(x.da) + Math.abs(x.na), 0);
+    const pm = poids(/5-HT1A post stimulé|5-HT2A stimulé|5-HT2C bloqué/), pf = poids(/5-HT2C stimulé/);
+    const gagnant = pm >= pf ? cMonte : cFreine, perdant = pm >= pf ? cFreine : cMonte;
+    gagnant.txt += ' \u2014 l\u2019emporte';
+    perdant.petit = true;
+  } else if (cMonte && !cFreine && !d2 && nt().da <= 1) {
+    // Filet de sécurité : sans cartel rose en face, rien ne tempérerait l'annonce de hausse alors
+    // que la jauge ne monte pas. Un cartel ne doit JAMAIS annoncer une variation que la jauge dément.
+    cMonte.txt += ', mais le frein 5-HT2C l\u2019emporte au total';
   }
   // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
   if (b2a) cartels.push({
@@ -893,19 +910,21 @@ function renderDynamique() {
   };
   let yb = 5;
   t += cartels.map(b => {
+    // un cartel dominé est rendu plus petit : c'est la hiérarchie des voies, lue d'un coup d'œil
+    const FSB = b.petit ? FSMAX * 0.72 : FSMAX, UNB = b.petit ? UNL * 0.76 : UNL;
     let lignes = [b.txt];
-    let fs = Math.max(9.5, Math.min(FSMAX, (MAXW - 30) / (b.txt.length * 0.52)));
+    let fs = Math.max(b.petit ? 8.5 : 9.5, Math.min(FSB, (MAXW - 30) / (b.txt.length * 0.52)));
     if (larg(b.txt, fs) > MAXW) {
       lignes = couper(b.txt);
       const plus = Math.max(lignes[0].length, lignes[1].length);
-      fs = Math.max(9.5, Math.min(FSMAX, (MAXW - 30) / (plus * 0.52)));
+      fs = Math.max(b.petit ? 8.5 : 9.5, Math.min(FSB, (MAXW - 30) / (plus * 0.52)));
     }
-    const hb = lignes.length > 1 ? UNL + fs * 1.25 : UNL;
+    const hb = lignes.length > 1 ? UNB + fs * 1.25 : UNB;
     const wb = Math.min(MAXW, Math.max(...lignes.map(l => larg(l, fs))));
     const xb = 350 - wb / 2, y = yb;
     yb += hb + 5;
     const y0 = lignes.length > 1 ? y + hb / 2 - fs * 0.28 : y + hb / 2 + fs * 0.36;
-    return `<g><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${Math.min(hb, UNL) / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${1.5 + state.dose * 0.6}"/>
+    return `<g${b.petit ? ' opacity="0.78"' : ''}><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${Math.min(hb, UNB) / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${(1.5 + state.dose * 0.6) * (b.petit ? 0.7 : 1)}"/>
       ${lignes.map((l, k) => `<text x="350" y="${y0 + k * fs * 1.25}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${b.f}">${esc(l)}</text>`).join('')}</g>`;
   }).join('');
   if (d2) t += chip(516, 487, d2 + ' \u2212', true, 104);
