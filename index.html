@@ -314,6 +314,10 @@ function nt(brut, parts) {
     });
     const hc = horsCompte(m);
     hc.forEach(h => add(h.d, h.court));
+    // Le M100907 seul ne change pas la dopamine. Associé à un blocage D2, il majore la montée préfrontale.
+    const bloc2a = (profil(m).find(x => x.recepteur === '2a' && x.sens_fonctionnel === 'blocage') || {}).effN || 0;
+    const d2anta = hc.find(h => h.gate && h.gate.offset <= -20);
+    if (bloc2a && d2anta) add({ ht: 0, da: 20 * Math.min(bloc2a, d2anta.intensite / 3), na: 0 }, '5-HT2A bloqué avec le D2');
     // le blocage des récepteurs D2 décide du résultat dopaminergique, quelle que soit la libération
     if (!brut) hc.filter(h => h.gate).forEach(h => {
       const avant = sum.da;
@@ -336,14 +340,14 @@ function mot(v) {
 }
 
 // Ce qui pousse et ce qui freine, cible par cible : la réponse à « pourquoi ce chiffre ».
-// Chaque apport est donné dans l'unité de la jauge : il s'ajoute à ×1, et leur somme fait le résultat.
-const apport = v => (v > 0 ? '+' : '\u2212') + (Math.abs(v) / PLEIN).toFixed(2).replace('.', ',');
+// Les cibles sont listées de la plus pesante à la plus faible DANS LE MODÈLE. Pas de chiffre :
+// les poids sont un calibrage, pas une mesure, et les afficher leur donnerait une précision qu'ils n'ont pas.
 function detailJauge(parts, k, couleur) {
   const l = parts.filter(p => Math.abs(p[k]) >= 1).sort((a, b) => Math.abs(b[k]) - Math.abs(a[k]));
   if (!l.length) return '<i>' + (state.mode === 'molecule'
     ? 'aucune cible de la molécule n\u2019agit sur ce neurotransmetteur'
     : 'ce récepteur, pris seul, ne modifie pas ce neurotransmetteur') + '</i>';
-  return l.map(p => `<span class="pc"><b style="color:${p[k] > 0 ? couleur : '#8d97b4'}">${p[k] > 0 ? '\u2191' : '\u2193'}</b>${esc(p.nom)} <i>${apport(p[k])}</i></span>`).join('');
+  return l.map(p => `<span class="pc"><b style="color:${p[k] > 0 ? couleur : '#8d97b4'}">${p[k] > 0 ? '\u2191' : '\u2193'}</b>${esc(p.nom)}</span>`).join('');
 }
 
 function renderGauges() {
@@ -363,7 +367,7 @@ function renderGauges() {
     const hc = horsCompte(MOLS[state.mol]);
     n = 'Échelle commune à tous les médicaments : ×1 est l\u2019état sans traitement, le trait central ; ×2, le bout de la barre, est le double. La barre s\u2019arrête là, et un petit chevron appara\u00eet quand le résultat la dépasse : le chiffre, lui, continue, pour qu\u2019il garde du sens à forte dose. Résultat net de toutes les cibles de la molécule, récepteurs 5-HT compris.'
       + (hc.length ? ' En plus des récepteurs 5-HT, sont comptés ici : ' + hc.map(h => h.cible + ' (' + h.txt + ')').join(' ; ') + '.' : '')
-      + ' Sous chaque barre, le détail donne ce que chaque cible apporte, dans la même unité : on part de ×1 et on ajoute les apports, ce qui fait le résultat. C\u2019est ainsi qu\u2019une cible peut en surpasser une autre. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
+      + ' Sous chaque barre, le détail donne les cibles qui poussent et celles qui freinent, de la plus pesante à la plus faible. L\u2019ordre est celui du modèle, pas une mesure : il dit quelle cible l\u2019emporte, pas de combien. Pour la sérotonine, la barre donne la quantité disponible ; ce qu\u2019elle produit dépend des récepteurs qu\u2019elle atteint, qui sont le sujet de cette page.';
   } else {
     const pre = state.rec === '1a-auto' || state.rec === '1b';
     n = 'Échelle commune : ×1 est l\u2019état sans traitement, ×2 le double. ' + (pre
@@ -514,11 +518,11 @@ function croise() {
   const s = { da: 0, na: 0 };
   const prendre = (rid, sens, k) => { const o = ntFor(rid, sens, k); s.da += o.da; s.na += o.na; };
   if (state.mode === 'recepteur') {
-    if (state.rec === '2a' || state.rec === '2c') prendre(state.rec, state.act === 'antagoniste' ? 'blocage' : 'stimulation', 1);
+    if (state.rec === '2c') prendre('2c', state.act === 'antagoniste' ? 'blocage' : 'stimulation', 1);
   } else {
     profil(MOLS[state.mol]).forEach(x => {
-      if ((x.recepteur === '2a' || x.recepteur === '2c') && x.effN && x.sens_fonctionnel !== 'aucun')
-        prendre(x.recepteur, x.sens_fonctionnel, x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1));
+      if (x.recepteur === '2c' && x.effN && x.sens_fonctionnel !== 'aucun')
+        prendre('2c', x.sens_fonctionnel, x.effN * (x.sens_fonctionnel === 'modulation' ? 0.5 : 1));
     });
   }
   return s;
@@ -587,9 +591,7 @@ function renderDynamique() {
       <text x="196" y="297" text-anchor="middle" font-size="10.5" fill="#6e7691">autorécepteur 5-HT1A</text></g>`;
   }
   if (Math.abs(cr.da) > 1.5 || Math.abs(cr.na) > 1.5) {
-    h += `<text x="186" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffb400">2C</text>
-      <text x="222" y="316" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ff6ec7">2A</text>
-      <text x="242" y="316" font-size="10.5" fill="#8d97b4">frein via le GABA</text>`
+    h += `<text x="204" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#8d97b4">5-HT2C</text>`
       + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
   }
   $('#dyn').innerHTML = h;
@@ -624,7 +626,11 @@ function renderDynamique() {
     if (c2) t += `<path d="M 362 386 C 346 420, 332 452, 314 488" fill="none" stroke="#ffb400"
       stroke-width="3" stroke-dasharray="7 6" opacity="${op}"/><path d="M 326 476 L 310 492 L 330 496 Z" fill="#ffb400" opacity="${op}"/>`;
     // Le bandeau est l'annonce : en haut, et d'autant plus gros que la dose monte.
-    const txt = voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + (d2 ? ', mais D2 bloqué en aval' : '');
+    // Le bandeau dit la voie, mais il ne doit jamais annoncer une hausse que le résultat net dément.
+    const netDa = nt().da;
+    const reserve = d2 ? ', mais D2 bloqué en aval'
+      : netDa <= 1 ? ', mais le frein 5-HT2C l\u2019emporte au total' : '';
+    const txt = voies.join(' et ') + ' \u2192 \u2191 dopamine corticale' + reserve;
     const fs = [12, 14, 16.5][state.dose], hb = [28, 32, 37][state.dose];
     const wb = Math.min(640, txt.length * fs * 0.52 + 34), xb = 350 - wb / 2;
     t += `<g><rect x="${xb}" y="6" width="${wb}" height="${hb}" rx="${hb / 2}" fill="#ffb40026" stroke="#ffb400" stroke-width="${1.5 + state.dose * 0.6}"/>
@@ -683,7 +689,7 @@ function draw() {
   $('#svgnote').textContent = state.mode === 'molecule'
     ? 'Chaque pastille donne le sens et la force de l\u2019action du médicament : rouge avec un + pour une stimulation, bleu avec un \u2212 pour un blocage, violet avec un \u00b1 pour une modulation. Cliquez-en une pour ouvrir le récepteur.'
     : 'Schéma de principe. Les positions disent où chaque récepteur agit, pas sa densité réelle.';
-  $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Une pastille « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA montrent ce que le frein 5-HT2, relayé par le GABA, fait à la dopamine et à la noradrénaline. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.';
+  $('#svgnote').textContent += ' En bas, la bande donne la terminaison dopaminergique et noradrénergique : les pastilles SERT, NET et DAT s\u2019allument en bleu quand la molécule bloque ce transporteur, et les deux pistes de douze emplacements donnent la dopamine et la noradrénaline libérées : le trait vertical marque l\u2019état sans traitement, six billes, et le chiffre de droite dit combien la molécule en ajoute ou en retire. Une pastille « D2 bloqué » signale que la dopamine est bien là mais que son récepteur ne la reçoit plus. La barre rouge sur l\u2019axone est le frein de l\u2019autorécepteur 5-HT1A : elle s\u2019efface à mesure que le curseur du temps avance, parce que l\u2019autorécepteur se désensibilise. Les flèches sous le neurone DA / NA sont le frein 5-HT2C : chez le rat, un agoniste 5-HT2C effondre la dopamine et la noradrénaline du cortex frontal, un antagoniste les fait monter, et la sérotonine ne bouge pas. Le 5-HT2A, lui, n\u2019est pas un frein : le stimuler augmente la dopamine corticale. Les flèches ambre, elles, suivent la voie inverse : quand le 5-HT1A postsynaptique est stimulé ou le 5-HT2C bloqué, la dopamine du cortex préfrontal monte, et le bandeau du haut l\u2019annonce, d\u2019autant plus gros que la dose est élevée.';
   renderNodes(); renderPanel(); renderGauges(); renderDynamique();
 }
 

@@ -360,14 +360,14 @@
       "nom": "5-HT2A",
       "couplage": "Gq → phospholipase C → excitation",
       "localisation": "Neurones pyramidaux de la couche V du cortex, et voie nigrostriée (frein de la dopamine)",
-      "role": "Récepteur excitateur dont le blocage fait la différence entre antipsychotiques de première et de deuxième génération.",
+      "role": "Récepteur excitateur du cortex : sa stimulation augmente la dopamine préfrontale par la voie glutamatergique vers l'ATV. Son blocage ne change rien à la dopamine de base, mais il fait la différence entre antipsychotiques de première et de deuxième génération.",
       "retrocontrole": "Sous ISRS, l'excès de sérotonine stimule ce récepteur : c'est l'origine de l'insomnie, de l'agitation, de l'akathisie et d'une partie de la dysfonction sexuelle des premières semaines. Une désensibilisation partielle explique que ces effets s'atténuent souvent.",
       "pos": {
         "x": 566,
         "y": 226
       },
       "agoniste": {
-        "mecanisme": "Excite les pyramidales corticales et augmente la libération locale de glutamate.",
+        "mecanisme": "Excite les pyramidales corticales : le glutamate libéré par leurs projections vers l'aire tegmentale ventrale augmente la dopamine du cortex préfrontal. C'est une montée de dopamine, pas un frein. Ni le 5-HT2A ni son blocage ne modifient la noradrénaline de façon établie : le frein sur la noradrénaline, c'est le 5-HT2C.",
         "meds": [
           "Psilocybine et LSD (recherche clinique)",
           "Stimulation indirecte par tout ISRS"
@@ -375,13 +375,13 @@
         "nt": {
           "aigu": {
             "ht": 0,
-            "da": 7,
-            "na": 5
+            "da": 9,
+            "na": 0
           },
           "chronique": {
             "ht": 0,
-            "da": 4,
-            "na": 3
+            "da": 6,
+            "na": 0
           }
         },
         "effets": [
@@ -428,7 +428,7 @@
         ]
       },
       "antagoniste": {
-        "mecanisme": "Lève l'excitation corticale et le frein sérotoninergique sur la dopamine nigrostriée. Certaines molécules sont des agonistes inverses : elles éteignent en plus l'activité constitutive du récepteur.",
+        "mecanisme": "Seul, il ne modifie pas la dopamine de base : chez le rat, le M100907 n'a aucun effet sur l'efflux basal. Son intérêt est ailleurs. Associé à un blocage D2, il majore la montée de dopamine préfrontale et réduit celle du noyau accumbens : c'est le rapport 5-HT2A sur D2 qui sépare les antipsychotiques de deuxième génération des premiers, et qui explique leurs effets extrapyramidaux plus rares. Certaines molécules sont des agonistes inverses : elles éteignent en plus l'activité constitutive du récepteur.",
         "meds": [
           "Mirtazapine",
           "Trazodone",
@@ -438,13 +438,13 @@
         "nt": {
           "aigu": {
             "ht": 0,
-            "da": 11,
-            "na": 3
+            "da": 0,
+            "na": 0
           },
           "chronique": {
             "ht": 0,
-            "da": 12,
-            "na": 4
+            "da": 0,
+            "na": 0
           }
         },
         "effets": [
@@ -489,7 +489,27 @@
             "preuve": "probable"
           }
         ]
-      }
+      },
+      "references": [
+        {
+          "id": "pehek2006",
+          "txt": "Pehek et al., Neuropsychopharmacology 2006 : la stimulation du 5-HT2A cortical augmente la dopamine mésocorticale, via le glutamate vers l'ATV.",
+          "doi": "10.1038/sj.npp.1300819",
+          "pmid": "15999145"
+        },
+        {
+          "id": "ichikawa2001",
+          "txt": "Ichikawa et al., Brain Res 2001 : le DOI augmente la dopamine préfrontale, effet aboli par le M100907 et par le WAY-100635.",
+          "doi": "10.1016/s0006-8993(01)02596-3",
+          "pmid": "11430898"
+        },
+        {
+          "id": "liegeois2002",
+          "txt": "Liégeois et al., Brain Res 2002 : le M100907 seul ne change pas la dopamine ; il potentialise celle que l'halopéridol libère dans le cortex préfrontal et abolit celle du noyau accumbens.",
+          "doi": "10.1016/s0006-8993(02)02620-3",
+          "pmid": "12176156"
+        }
+      ]
     },
     {
       "id": "2c",
@@ -621,7 +641,15 @@
             "preuve": "probable"
           }
         ]
-      }
+      },
+      "references": [
+        {
+          "id": "millan1998",
+          "txt": "Millan, Dekeyne et Gobert, Neuropharmacology 1998 : le Ro 60-0175, agoniste 5-HT2C, effondre la dopamine et la noradrénaline du cortex frontal sans toucher la sérotonine ; le SB-242084, antagoniste, les fait monter. Le frein 5-HT2C est donc tonique, et il porte sur les deux.",
+          "doi": "10.1016/s0028-3908(98)00078-1",
+          "pmid": "9776391"
+        }
+      ]
     },
     {
       "id": "3",
