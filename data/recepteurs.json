@@ -509,7 +509,8 @@
           "pmid": "12176156",
           "citation": "Liégeois JF, Ichikawa J, Meltzer HY. 5-HT2A receptor antagonism potentiates haloperidol-induced dopamine release in rat medial prefrontal cortex and inhibits that in the nucleus accumbens in a dose-dependent manner. Brain Res. 2002;947(2):157-65."
         }
-      ]
+      ],
+      "circuits": "Pourquoi bloquer le 5-HT2A ne fait-il pas baisser la dopamine, si le stimuler la monte ? Parce que ce récepteur n'a pas de tonus au repos. Le 5-HT2C, lui, freine la dopamine et la noradrénaline en permanence : c'est le mot « toniquement » du titre de Millan, et c'est pour cela que le bloquer suffit à les faire monter. Le 5-HT2A ne parle que lorsqu'on le fait parler : sous un agoniste, sous le stress, sous amphétamine. Chez le rat, le M100907 appliqué seul ne change rien à la dopamine de base, ni dans le cortex préfrontal ni dans le noyau accumbens ; mais il modifie nettement la dopamine que le stress ou un antipsychotique libèrent. Un récepteur tonique et un récepteur phasique ne se bloquent donc pas avec les mêmes conséquences."
     },
     {
       "id": "2c",
