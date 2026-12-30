@@ -627,9 +627,11 @@ function renderDynamique() {
     ? ((profil(MOLS[state.mol]).find(x => x.recepteur === rid && x.effN && x.sens_fonctionnel === sens) || {}).effN || 0)
     : (state.rec === rid && (sens === 'stimulation' ? state.act === 'agoniste' : state.act === 'antagoniste') ? 1 : 0);
   const a1 = actif('1a-post', 'stimulation'), c2 = actif('2c', 'blocage');
+  const s2a = actif('2a', 'stimulation'), b2a = actif('2a', 'blocage');
   const voies = [];
   if (a1) voies.push('5-HT1A stimulé');
   if (c2) voies.push('5-HT2C bloqué');
+  if (s2a) voies.push('5-HT2A stimulé');
   const brut = nt(true), d2 = etatD2();
   let t = chip(466, 404, 'SERT' + (transportBloque('SERT') ? ' \u2212' : ''), transportBloque('SERT'), 62)
     + chip(34, 489, 'NET' + (transportBloque('NET') ? ' \u2212' : ''), transportBloque('NET'), 62)
@@ -658,9 +660,16 @@ function renderDynamique() {
       : cr.da < -1.5 ? 'dopamine corticale' : 'noradrénaline corticale';
     cartels.push({ txt: 'frein 5-HT2C \u2192 \u2193 ' + quoi, c: '#ff6ec7', f: '#ff9edb' });
   }
+  // Le 5-HT2A bloqué : sa conséquence dépend entièrement du contexte, et c'est tout l'intérêt.
+  if (b2a) cartels.push({
+    txt: d2 ? '5-HT2A bloqué avec le D2 \u2192 \u2191 dopamine préfrontale, moins d\u2019effets extrapyramidaux'
+      : '5-HT2A bloqué \u2192 aucun effet sur les niveaux : ce récepteur n\u2019a pas de tonus au repos',
+    c: '#4ad7ff', f: '#7fe3ff' });
   t += cartels.map((b, i) => {
-    const fs = [12, 13.5, 15.5][state.dose], hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5);
-    const wb = Math.min(600, b.txt.length * fs * 0.52 + 30), xb = 350 - wb / 2;
+    const hb = [26, 30, 34][state.dose], y = 5 + i * (hb + 5), MAXW = 606;
+    // la taille suit la dose, mais un texte long se réduit plutôt que d'être coupé
+    const fs = Math.max(9.5, Math.min([12, 13.5, 15.5][state.dose], (MAXW - 30) / (b.txt.length * 0.52)));
+    const wb = Math.min(MAXW, b.txt.length * fs * 0.52 + 30), xb = 350 - wb / 2;
     return `<g><rect x="${xb}" y="${y}" width="${wb}" height="${hb}" rx="${hb / 2}" fill="${b.c}26" stroke="${b.c}" stroke-width="${1.5 + state.dose * 0.6}"/>
       <text x="350" y="${y + hb / 2 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${b.f}">${esc(b.txt)}</text></g>`;
   }).join('');
