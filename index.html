@@ -276,11 +276,12 @@ function profil(m) {
   (m.recepteurs || []).forEach(x => {
     const h = out.get(x.recepteur);
     // Une molécule peut à la fois faire monter la sérotonine et bloquer le récepteur qu'elle stimule
-    // ainsi. Les deux coexistent, et c'est l'intensité qui tranche, la dose haute donnant un cran à
-    // l'antagonisme. Sans cela un antagonisme faible effaçait la stimulation, ce qui rendait la
-    // fluoxétine anxiolytique dès le premier jour.
-    if (h && h.action === 'indirect' && x.action === 'antagoniste'
-      && x.intensite + (state.dose === 2 ? 1 : 0) < h.intensite) {
+    // ainsi. Les deux coexistent, et c'est l'intensité qui tranche. La comparaison se fait à dose
+    // égale : le curseur donne un cran AUX DEUX côtés, puisque la dose monte l'occupation du SERT
+    // autant que celle du récepteur. Une version antérieure n'en donnait qu'à l'antagonisme, si bien
+    // que la fluoxétine basculait d'un coup en « bloqueur 5-HT2A et 5-HT2C » à dose haute et sortait
+    // anxiolytique dès le premier jour à 60 mg, ce qui est faux.
+    if (h && h.action === 'indirect' && x.action === 'antagoniste' && x.intensite < h.intensite) {
       out.set(x.recepteur, Object.assign({}, h, { _oppose: x }));
       return;
     }
@@ -534,7 +535,7 @@ function detailMolecule() {
       <span class="pr-r">${esc(r.sigle)}<small>${esc(r.site)}</small></span>
       <span class="act" style="color:${c};border-color:${c}55;background:${c}14">${esc(ACTN[x.action] || x.action)}</span>
       <span class="bars">${[1,2,3].map(i => `<span style="background:${i <= n ? c : '#ffffff1f'}"></span>`).join('')}</span>
-      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>Antagonisme propre à la molécule (' + '+'.repeat(x._oppose.intensite) + '), trop faible à cette dose pour renverser la stimulation : il le fait à dose haute.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
+      <span class="pr-n">${esc(x.note)}${x._oppose ? '<em>La molécule bloque aussi ce récepteur en direct (' + '+'.repeat(effDose(x._oppose.intensite) || x._oppose.intensite) + '), mais plus faiblement qu\u2019elle ne le stimule par la sérotonine : les deux s\u2019opposent et la stimulation l\u2019emporte. Monter la dose ne renverse pas le sens, elle augmente les deux ensemble.</em>' : ''}${x._h ? '<em>Hérité du profil de classe</em>' : ''}</span></div>`;
   }).join('');
 
   const hors = horsModele(m), refIds = new Set();
