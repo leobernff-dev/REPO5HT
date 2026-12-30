@@ -1,6 +1,6 @@
 # Profils réceptoriels des psychotropes — tableau récapitulatif
 
-Compagnon lisible de `data/medicaments.json`. 37 molécules, 53 références.
+Compagnon lisible de `data/medicaments.json`. 37 molécules, 56 références.
 
 ## Comment lire le tableau
 
@@ -737,13 +737,13 @@ Le rapport 5-HT2A sur D2 le plus net après l'ORG-5222, avec une occupation D2 p
 ### Amisulpride
 *Benzamide, antagoniste D2 et D3*
 
-Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7 puissant, et c'est cette propriété qui porte son effet antidépresseur.
+Réputé antagoniste dopaminergique pur, c'est aussi un antagoniste 5-HT7 puissant. Son effet antidépresseur ne s'obtient qu'à 50 mg par jour : au-delà, le blocage D2 postsynaptique l'efface.
 
 **France.** Commercialisé.
 
 **Posologie.** Dose faible 50 à 150 mg/j · dose moyenne 400 à 800 mg/j · dose haute 800 à 1200 mg/j. *Source : RCP amisulpride 400 mg, rubrique 4.2 (CIS 67781613) : 50 à 300 mg/j sur les symptômes négatifs, 400 à 800 mg/j dans les états psychotiques aigus, jusqu'à 1200 mg/j.*
 
-**Dépendance à la dose.** À faible dose, le blocage préférentiel des autorécepteurs dopaminergiques présynaptiques et l'antagonisme 5-HT7 dominent : c'est le registre antidépresseur et « désinhibiteur ». L'effet antipsychotique demande des doses nettement plus élevées.
+**Dépendance à la dose.** À 50 mg par jour, le blocage préférentiel des autorécepteurs dopaminergiques présynaptiques et l'antagonisme 5-HT7 dominent : c'est le registre antidépresseur et désinhibiteur, et c'est la dose des deux essais contrôlés. L'effet antipsychotique demande 400 à 800 mg. Attention au piège du curseur : l'occupation du 5-HT7 ne fait que monter avec la dose, l'effet antidépresseur, lui, se perd, parce que le blocage D2 postsynaptique monte plus vite et produit l'inverse.
 
 | Récepteur | Action | Intensité | Mécanisme et conséquence |
 |---|---|---|---|
@@ -763,13 +763,13 @@ Réputé antagoniste dopaminergique pur, c'est en réalité un antagoniste 5-HT7
 
 **Effets cliniques.**
 
-- ↑ **humeur** — Efficacité antidépressive établie chez l'humain dans la dysthymie et la dépression caractérisée, à dose basse ; le mécanisme en est l'antagonisme 5-HT7, non le blocage D2 et D3. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **humeur** — Efficacité antidépressive établie chez l'humain à 50 mg par jour, contre placebo, dans la dysthymie et la dépression caractérisée : 63 % de répondeurs contre 33 % sous placebo, à égalité avec l'amineptine. Deux mécanismes sont en concurrence pour l'expliquer, le blocage préférentiel des autorécepteurs dopaminergiques présynaptiques, retenu par les auteurs des essais, et l'antagonisme 5-HT7, établi plus tard chez la souris. *(démontré chez l'humain)*
 - ↓ **perception** — Efficacité antipsychotique élevée, du niveau de la clozapine, de la rispéridone et de l'olanzapine dans les méta-analyses. *(démontré chez l'humain)*
 - ↓ **sexualite** — Hyperprolactinémie importante, liée au blocage D2 et D3. *(démontré chez l'humain)*
 - = **appetit** — Pas de prise de poids d'origine réceptorielle : ni H1 ni 5-HT2C. *(démontré chez l'humain)*
-- ↑ **anxiete** — Akathisie, surtout au-dessus de 400 mg par jour quand le blocage D2 postsynaptique prend le dessus. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
+- ↑ **anxiete** — Akathisie et émoussement, au-dessus de 400 mg par jour, quand le blocage D2 postsynaptique prend le dessus. C'est ce qui efface le bénéfice thymique des doses basses. *(mécanisme établi in vitro ou in vivo, traduction clinique cohérente et largement admise)*
 
-> **À retenir.** L'exemple à montrer aux internes : un médicament dit « purement dopaminergique » dont l'effet antidépresseur est en fait sérotoninergique, sur le 5-HT7.
+> **À retenir.** L'exemple à montrer aux internes, pour deux raisons : un médicament dit purement dopaminergique dont l'effet antidépresseur est peut-être sérotoninergique, et une molécule dont l'effet recherché ne grandit pas avec la dose mais s'efface.
 
 ### Halopéridol
 *Antipsychotique de première génération*
@@ -1261,6 +1261,7 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `bagdy2001` Bagdy G, Graf M, Anheuer ZE, Modos EA, Kantor S. Anxiety-like effects induced by acute fluoxetine, sertraline or m-CPP treatment are reversed by pretreatment with the 5-HT2C receptor antagonist SB-242084 but not the 5-HT1A receptor antagonist WAY-100635. Int J Neuropsychopharmacol. 2001;4(4):399-408. [DOI](https://doi.org/10.1017/S1461145701002632) *(résumé seulement (non lu en entier))*
 - `baldwin2014` Baldwin DS, Anderson IM, Nutt DJ, et al. Evidence-based pharmacological treatment of anxiety disorders, post-traumatic stress disorder and obsessive-compulsive disorder: a revision of the 2005 guidelines from the British Association for Psychopharmacology. J Psychopharmacol. 2014;28(5):403-39. [DOI](https://doi.org/10.1177/0269881114525674) *(résumé)*
 - `benyamina2008` Benyamina A, Arbus C, Nuss P, Garay RP, Neliat G, Hameg A. Affinity of cyamemazine metabolites for serotonin, histamine and dopamine receptor subtypes. Eur J Pharmacol. 2008;578(2-3):142-7. [DOI](https://doi.org/10.1016/j.ejphar.2007.09.025) *(résumé)*
+- `boyer1999` Boyer P, Lecrubier Y, Stalla-Bourdillon A, Fleurot O. Amisulpride versus amineptine and placebo for the treatment of dysthymia. Neuropsychobiology. 1999;39(1):25-32. [DOI](https://doi.org/10.1159/000026556) *(résumé seulement (non lu en entier))*
 - `buckland2005` Buckland PR, Hoogendoorn B, Guy CA, et al. Low gene expression conferred by association of an allele of the 5-HT2C receptor gene with antipsychotic-induced weight gain. Am J Psychiatry. 2005;162(3):613-5. [DOI](https://doi.org/10.1176/appi.ajp.162.3.613) *(résumé seulement (non lu en entier))*
 - `bymaster1996` Bymaster FP, Calligaro DO, Falcone JF, et al. Radioreceptor binding profile of the atypical antipsychotic olanzapine. Neuropsychopharmacology. 1996;14(2):87-96. [DOI](https://doi.org/10.1016/0893-133X%2894%2900129-N) *(résumé seulement (non lu en entier))*
 - `cass1995` Cass WA, Gerhardt GA. In vivo assessment of dopamine uptake in rat medial prefrontal cortex: comparison with dorsal striatum and nucleus accumbens. J Neurochem. 1995;65(1):201-7. [DOI](https://doi.org/10.1046/j.1471-4159.1995.65010201.x) *(résumé seulement (non lu en entier))*
@@ -1283,9 +1284,11 @@ Tous les DOI ont été résolus et comparés à l'enregistrement Crossref (titre
 - `guay2012` Guay DR. Vilazodone hydrochloride, a combined SSRI and 5-HT1A receptor agonist for major depressive disorder. Consult Pharm. 2012;27(12):857-67. [DOI](https://doi.org/10.4140/TCP.n.2012.857) *(résumé seulement (non lu en entier))*
 - `hameg2003` Hameg A, Bayle F, Nuss P, Dupuis P, Garay RP, Dib M. Affinity of cyamemazine, an anxiolytic antipsychotic drug, for human recombinant dopamine vs. serotonin receptor subtypes. Biochem Pharmacol. 2003;65(3):435-40. [DOI](https://doi.org/10.1016/s0006-2952%2802%2901515-0) *(résumé)*
 - `heal2013` Heal DJ, Smith SL, Gosden J, Nutt DJ. Amphetamine, past and present — a pharmacological and clinical perspective. J Psychopharmacol. 2013;27(6):479-96. [DOI](https://doi.org/10.1177/0269881113482532) *(résumé)*
+- `hedlund2005` Hedlund PB, Huitron-Resendiz S, Henriksen SJ, Sutcliffe JG. 5-HT7 receptor inhibition and inactivation induce antidepressantlike behavior and sleep pattern. Biol Psychiatry. 2005;58(10):831-7. [DOI](https://doi.org/10.1016/j.biopsych.2005.05.012) *(résumé seulement (non lu en entier))*
 - `ishibashi2010` Ishibashi T, Horisawa T, Tokuda K, et al. Pharmacological profile of lurasidone, a novel antipsychotic agent with potent 5-HT7 and 5-HT1A receptor activity. J Pharmacol Exp Ther. 2010;334(1):171-81. [DOI](https://doi.org/10.1124/jpet.110.167346) *(résumé seulement (non lu en entier))*
 - `kim2007` Kim SF, Huang AS, Snowman AM, Teuscher C, Snyder SH. Antipsychotic drug-induced weight gain mediated by histamine H1 receptor-linked activation of hypothalamic AMP-kinase. Proc Natl Acad Sci U S A. 2007;104(9):3456-9. [DOI](https://doi.org/10.1073/pnas.0611417104) *(résumé seulement (non lu en entier))*
 - `kroeze2003` Kroeze WK, Hufeisen SJ, Popadak BA, et al. H1-histamine receptor affinity predicts short-term weight gain for typical and atypical antipsychotic drugs. Neuropsychopharmacology. 2003;28(3):519-26. [DOI](https://doi.org/10.1038/sj.npp.1300027) *(résumé seulement (non lu en entier))*
+- `lecrubier1997` Lecrubier Y, Boyer P, Turjanski S, Rein W. Amisulpride versus imipramine and placebo in dysthymia and major depression. J Affect Disord. 1997;43(2):95-103. [DOI](https://doi.org/10.1016/s0165-0327%2896%2900103-6) *(résumé seulement (non lu en entier))*
 - `maeda2014` Maeda K, Lerdrup L, Sugino H, et al. Brexpiprazole II: antipsychotic-like and procognitive effects of a novel serotonin-dopamine activity modulator. J Pharmacol Exp Ther. 2014;350(3):605-14. [DOI](https://doi.org/10.1124/jpet.114.213819) *(résumé seulement (non lu en entier))* — Un erratum est publié (J Pharmacol Exp Ther. 2014;351(3):686-7) : aucune valeur chiffrée de cet article n'est reprise dans la base.
 - `markowitz2006` Markowitz JS, DeVane CL, Pestreich LK, Patrick KS, Muniz R. A comprehensive in vitro screening of d-, l-, and dl-threo-methylphenidate: an exploratory study. J Child Adolesc Psychopharmacol. 2006;16(6):687-98. [DOI](https://doi.org/10.1089/cap.2006.16.687) *(résumé)*
 - `meltzer2003` Meltzer HY, Alphs L, Green AI, et al. Clozapine treatment for suicidality in schizophrenia: International Suicide Prevention Trial (InterSePT). Arch Gen Psychiatry. 2003;60(1):82-91. [DOI](https://doi.org/10.1001/archpsyc.60.1.82) *(résumé)*

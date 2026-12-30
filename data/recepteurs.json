@@ -781,7 +781,7 @@
       "couplage": "Gs → AMP cyclique",
       "localisation": "Noyau suprachiasmatique, thalamus, hippocampe, cortex préfrontal",
       "role": "Récepteur des rythmes circadiens et du sommeil paradoxal, devenu une cible explicite des molécules récentes.",
-      "retrocontrole": "Le bloquer augmente la libération de sérotonine et de glutamate dans le cortex préfrontal, ce qui ajoute un effet antidépresseur indépendant du transporteur.",
+      "retrocontrole": "Le bloquer allonge la latence du sommeil paradoxal et en réduit la quantité, et resynchronise l'horloge circadienne. C'est la signature que partagent presque tous les antidépresseurs, obtenue ici sans toucher au transporteur.",
       "pos": {
         "x": 566,
         "y": 292
@@ -815,7 +815,7 @@
         ]
       },
       "antagoniste": {
-        "mecanisme": "Normalise le sommeil paradoxal, resynchronise l'horloge circadienne et augmente la transmission préfrontale.",
+        "mecanisme": "Récepteur couplé à Gs, donc excitateur, dense dans le noyau suprachiasmatique, le thalamus et l'hippocampe. Le bloquer normalise le sommeil paradoxal, resynchronise l'horloge et augmente la transmission préfrontale. Chez la souris, l'invalidation du gène et l'antagoniste sélectif SB-269970 donnent tous deux un profil de type antidépresseur, avec moins de sommeil paradoxal ; le citalopram reste actif chez la souris invalidée, donc la voie est indépendante de celle des ISRS.",
         "meds": [
           "Vortioxétine",
           "Lurasidone",
@@ -838,10 +838,10 @@
           {
             "dom": "humeur",
             "dir": "up",
-            "txt": "Effet antidépresseur propre, indépendant du transporteur de la sérotonine",
+            "txt": "Effet antidépresseur propre, indépendant du transporteur de la sérotonine. Démontré chez l'animal, pas encore chez l'humain avec une molécule sélective.",
             "force": 2,
             "phase": "chronique",
-            "preuve": "probable"
+            "preuve": "quasi_prouve"
           },
           {
             "dom": "sommeil",
@@ -868,7 +868,34 @@
             "preuve": "probable"
           }
         ]
-      }
+      },
+      "circuits": "Pourquoi bloquer le 5-HT7 remonte-t-il l'humeur ? Le raisonnement part du sommeil. Les antagonistes sélectifs déplacent le sommeil paradoxal exactement à l'inverse de ce qu'on observe dans la dépression : latence allongée, quantité réduite. Comme le sommeil, l'horloge circadienne et l'humeur sont réglés ensemble, Hedlund a testé la souris invalidée pour le 5-HT7 : elle est moins immobile à la nage forcée et à la suspension par la queue, le SB-269970 fait de même, et le citalopram garde tout son effet chez la souris invalidée, ce qui place cette voie à côté de celle des ISRS et non dedans. Abbas a ensuite montré que l'effet de type antidépresseur de l'amisulpride disparaît entièrement chez cette même souris. Ce qu'il faut savoir en lisant cette fiche : tout cela est préclinique. Aucun antagoniste 5-HT7 sélectif n'a été essayé en clinique. L'argument humain est indirect, tiré de molécules qui ont toutes une forte affinité 5-HT7 et bien d'autres cibles : amisulpride, lurasidone, vortioxétine. Et le paradoxe de la dose. Les deux essais contrôlés qui fondent l'effet antidépresseur de l'amisulpride l'ont obtenu à 50 mg par jour, contre placebo, dans la dysthymie et la dépression caractérisée. Or l'occupation du 5-HT7 ne fait que croître avec la dose : à 800 mg il est bloqué plus fort qu'à 50 mg, et pourtant l'effet antidépresseur n'est plus là. La raison n'est pas que le 5-HT7 cesse d'agir, c'est que le blocage D2 postsynaptique monte plus vite que lui et finit par produire le contraire : émoussement, akathisie, dysphorie du noyau accumbens. Une intensité sur une cible n'est pas un effet clinique, et deux effets qui grandissent ensemble peuvent s'annuler.",
+      "references": [
+        {
+          "id": "hedlund2005",
+          "citation": "Hedlund PB, Huitron-Resendiz S, Henriksen SJ, Sutcliffe JG. 5-HT7 receptor inhibition and inactivation induce antidepressantlike behavior and sleep pattern. Biol Psychiatry. 2005;58(10):831-7.",
+          "doi": "10.1016/j.biopsych.2005.05.012",
+          "pmid": "16018977"
+        },
+        {
+          "id": "abbas2009",
+          "citation": "Abbas AI, Hedlund PB, Huang XP, Tran TB, Meltzer HY, Roth BL. Amisulpride is a potent 5-HT7 antagonist: relevance for antidepressant actions in vivo. Psychopharmacology (Berl). 2009;205(1):119-28.",
+          "doi": "10.1007/s00213-009-1521-8",
+          "pmid": "19337725"
+        },
+        {
+          "id": "lecrubier1997",
+          "citation": "Lecrubier Y, Boyer P, Turjanski S, Rein W. Amisulpride versus imipramine and placebo in dysthymia and major depression. J Affect Disord. 1997;43(2):95-103.",
+          "doi": "10.1016/s0165-0327(96)00103-6",
+          "pmid": "9165379"
+        },
+        {
+          "id": "boyer1999",
+          "citation": "Boyer P, Lecrubier Y, Stalla-Bourdillon A, Fleurot O. Amisulpride versus amineptine and placebo for the treatment of dysthymia. Neuropsychobiology. 1999;39(1):25-32.",
+          "doi": "10.1159/000026556",
+          "pmid": "9892856"
+        }
+      ]
     }
   ],
   "noradrenergiques": {

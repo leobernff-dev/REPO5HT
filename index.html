@@ -489,9 +489,14 @@ function panelMolecule() {
     <p class="small" style="margin:-6px 0 12px">Déduits du profil réceptoriel, pas des jauges. La sédation, l\u2019anxiolyse, la prise de poids ou les nausées viennent de récepteurs qui ne déplacent aucun niveau de monoamine : H1, muscariniques, 5-HT2A, 5-HT2C, 5-HT3. Une noradrénaline qui monte ne contredit donc pas un effet sédatif.</p>
     <div class="pastilles">${effetsCliniques(m).map(e => {
       const PHL = { aigu: 'les premiers jours', chronique: 'à partir de deux à quatre semaines' };
+      // un effet peut n'exister que dans une fenêtre de dose : l'amisulpride n'est antidépresseur qu'à 50 mg,
+      // et son occupation du 5-HT7 monte pourtant avec la dose. L'intensité sur une cible n'est pas la clinique.
+      const DOL = { faible: 'à dose basse seulement', haute: 'à dose haute surtout' };
       const horsPhase = e.phase === 'aigu' ? state.t === 2 : e.phase === 'chronique' ? state.t === 0 : false;
-      const marq = [e.phase ? PHL[e.phase] : '', e._h ? 'Effet de classe' : ''].filter(Boolean).join(' \u00b7 ');
-      return pastille(e.domaine, e.sens, e.texte, marq, horsPhase);
+      const horsDose = e.dose === 'faible' ? state.dose === 2 : e.dose === 'haute' ? state.dose === 0 : false;
+      const marq = [e.phase ? PHL[e.phase] : '', e.dose ? DOL[e.dose] : '', e._h ? 'Effet de classe' : '']
+        .filter(Boolean).join(' \u00b7 ');
+      return pastille(e.domaine, e.sens, e.texte, marq, horsPhase || horsDose);
     }).join('')}</div>
     ${m.dose_dependance ? `<p class="small"><b>Ce que change la dose.</b> ${esc(m.dose_dependance)}</p>` : ''}
     <p class="small"><b>Règle du curseur de dose.</b> À dose faible, seules les cibles de plus forte affinité sont occupées : chaque intensité perd un cran et les cibles à + disparaissent. À dose haute, chacune gagne un cran et les cibles de moindre affinité entrent en jeu.${MOLS[state.mol].doses ? '' : ' La posologie en milligrammes n\u2019est pas encore renseignée pour cette molécule.'}</p>`;
