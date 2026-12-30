@@ -761,7 +761,16 @@ function anxiete(brut) {
   const cible = (re, a) => (hm.find(h => re.test(h.cible.toUpperCase()) && h.action === a && h.effN) || {}).effN || 0;
 
   const add = (x, nom, liste) => { if (x > 0.05) { v += liste === pousse ? x : -x; liste.push(nom); } };
-  add(3 * act('2c', 'stimulation'), '5-HT2C stimulé (CRF)', pousse);
+  // Les DEUX voies du 5-HT2C stimulé sont anxiogènes, et la bande doit les montrer séparément
+  // (demande de Leo, 30/12, après « le GABA freine donc ça devrait être anxiolytique »).
+  // CRF du BNST : démontré, la 5-HT du raphé y active des neurones à CRF qui éteignent les sorties
+  // anxiolytiques du BNST (Marcinkiewcz 2016). Poids 2, c'est la voie la mieux établie.
+  // Cortex : le frein tonique sur DA et NA préfrontales, donc moins de contrôle descendant sur
+  // l'amygdale par la courbe en U d'Arnsten. Poids 1, c'est une inférence, pas une démonstration.
+  // Total inchangé à 3 : le dédoublement nomme les voies, il ne change aucun verdict.
+  const st2c = act('2c', 'stimulation');
+  add(2 * st2c, '5-HT2C stimulé (CRF)', pousse);
+  add(st2c, '5-HT2C stimulé (cortex)', pousse);
   add(2 * act('2a', 'stimulation'), '5-HT2A stimulé', pousse);
   add(1.5 * act('3', 'stimulation'), '5-HT3 stimulé', pousse);
   // la surcharge noradrénergique ne compte que si l'alpha1 n'est pas bloqué, et elle s'amortit
@@ -797,7 +806,7 @@ function anxiete(brut) {
 
 function renderDynamique() {
   const f = frein('1a-auto'), cr = croise(), ht = nt().ht;
-  let h = '', gaba = '';
+  let h = '';
   if (Math.abs(f) > 0.06) {
     const pose = f > 0, o = Math.min(1, Math.abs(f)).toFixed(2);
     const sous = pose ? ['frein actif', 'frein qui se lève', 'frein presque levé'][state.t] : 'frein bloqué d\u2019emblée';
@@ -810,17 +819,11 @@ function renderDynamique() {
   if (Math.abs(cr.da) > 1.5 || Math.abs(cr.na) > 1.5) {
     h += `<text x="204" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#8d97b4">5-HT2C</text>`
       + fleche(186, cr.da, '#ffb400') + fleche(222, cr.na, '#ff6ec7');
-    // Demandé par Leo : le trait entre le GABA et DA / NA doit DIRE ce que fait l'interneurone.
-    // Le sens est pris sur le même calcul que les flèches, jamais sur un autre, pour qu'il ne
-    // puisse pas annoncer l'inverse de ce qu'elles montrent.
-    const sens = Math.abs(cr.da) >= Math.abs(cr.na) ? cr.da : cr.na;
-    const freine = sens < 0;
-    const gtxt = freine ? 'le GABA freine' : 'le GABA ne freine plus';
-    // fond plein : la flèche ambre de la voie dopaminergique passe juste là quand le 2C est bloqué
-    const gw = gtxt.length * 6.3 + 16;
-    gaba = `<g><rect x="${312 - gw / 2}" y="413" width="${gw}" height="19" rx="6" fill="#0e1322"/>
-      <text x="312" y="427" text-anchor="middle" font-size="11.5" font-weight="700"
-        fill="${freine ? '#ff6b61' : '#7fe3ff'}">${gtxt}</text></g>`;
+    // RETIRÉ le 30/12 à la demande de Leo : le cartouche « le GABA freine / ne freine plus »
+    // se lisait comme « le GABA freine l'anxiété », alors qu'il freine le neurone dopaminergique.
+    // Le GABA n'est anxiolytique nulle part en soi : tout dépend du neurone qu'il inhibe. Celui-là
+    // est sur la voie catécholaminergique corticale, pas sur la sortie de l'amygdale. Ne pas le
+    // remettre : les deux voies anxiogènes sont désormais nommées dans la bande anxiété.
   }
   $('#dyn').innerHTML = h;
   // le nombre de billes de sérotonine dans la fente suit la quantité disponible
@@ -936,8 +939,6 @@ function renderDynamique() {
     ${colonne(344, 'CE QUI AUGMENTE L\u2019ANXIÉTÉ', an.pousse, '#ff8f9c')}
     ${colonne(516, 'CE QUI LA DIMINUE', an.retient, '#5fdcb8')}`;
   $('#dyn').innerHTML += t;
-  // en dernier, pour passer par-dessus la flèche ambre de la voie dopaminergique
-  if (gaba) $('#dyn').innerHTML += gaba;
 }
 
 function renderNodes() {
