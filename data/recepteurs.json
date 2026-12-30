@@ -493,21 +493,21 @@
       "references": [
         {
           "id": "pehek2006",
-          "txt": "Pehek et al., Neuropsychopharmacology 2006 : la stimulation du 5-HT2A cortical augmente la dopamine mésocorticale, via le glutamate vers l'ATV.",
           "doi": "10.1038/sj.npp.1300819",
-          "pmid": "15999145"
+          "pmid": "15999145",
+          "citation": "Pehek EA, Nocjar C, Roth BL, Byrd TA, Mabrouk OS. Evidence for the preferential involvement of 5-HT2A serotonin receptors in stress- and drug-induced dopamine release in the rat medial prefrontal cortex. Neuropsychopharmacology. 2006;31(2):265-77."
         },
         {
           "id": "ichikawa2001",
-          "txt": "Ichikawa et al., Brain Res 2001 : le DOI augmente la dopamine préfrontale, effet aboli par le M100907 et par le WAY-100635.",
           "doi": "10.1016/s0006-8993(01)02596-3",
-          "pmid": "11430898"
+          "pmid": "11430898",
+          "citation": "Ichikawa J, Dai J, Meltzer HY. DOI, a 5-HT2A/2C receptor agonist, attenuates clozapine-induced cortical dopamine release. Brain Res. 2001;907(1-2):151-5."
         },
         {
           "id": "liegeois2002",
-          "txt": "Liégeois et al., Brain Res 2002 : le M100907 seul ne change pas la dopamine ; il potentialise celle que l'halopéridol libère dans le cortex préfrontal et abolit celle du noyau accumbens.",
           "doi": "10.1016/s0006-8993(02)02620-3",
-          "pmid": "12176156"
+          "pmid": "12176156",
+          "citation": "Liégeois JF, Ichikawa J, Meltzer HY. 5-HT2A receptor antagonism potentiates haloperidol-induced dopamine release in rat medial prefrontal cortex and inhibits that in the nucleus accumbens in a dose-dependent manner. Brain Res. 2002;947(2):157-65."
         }
       ]
     },
@@ -517,7 +517,7 @@
       "site": "Postsynaptique, sur interneurones GABA",
       "nom": "5-HT2C",
       "couplage": "Gq, avec une forte activité constitutive",
-      "localisation": "Interneurones GABA de l'aire tegmentale ventrale et du locus coeruleus, hypothalamus, plexus choroïde",
+      "localisation": "Interneurones GABA de l'aire tegmentale ventrale et du locus coeruleus ; noyau du lit de la strie terminale et amygdale, où il porte l'anxiété ; hypothalamus, plexus choroïde.",
       "role": "Frein sérotoninergique sur la dopamine et la noradrénaline : la sérotonine excite un interneurone GABA, qui inhibe le neurone dopaminergique ou noradrénergique.",
       "retrocontrole": "Un ISRS stimule ce récepteur et renforce donc le frein GABA sur la dopamine et la noradrénaline préfrontales : c'est un mécanisme crédible de l'émoussement affectif et de la perte de motivation sous ISRS. Le bloquer produit l'inverse.",
       "pos": {
@@ -645,11 +645,30 @@
       "references": [
         {
           "id": "millan1998",
-          "txt": "Millan, Dekeyne et Gobert, Neuropharmacology 1998 : le Ro 60-0175, agoniste 5-HT2C, effondre la dopamine et la noradrénaline du cortex frontal sans toucher la sérotonine ; le SB-242084, antagoniste, les fait monter. Le frein 5-HT2C est donc tonique, et il porte sur les deux.",
           "doi": "10.1016/s0028-3908(98)00078-1",
-          "pmid": "9776391"
+          "pmid": "9776391",
+          "citation": "Millan MJ, Dekeyne A, Gobert A. Serotonin (5-HT)2C receptors tonically inhibit dopamine (DA) and noradrenaline (NA), but not 5-HT, release in the frontal cortex in vivo. Neuropharmacology. 1998;37(7):953-5."
+        },
+        {
+          "id": "marcinkiewcz2016",
+          "doi": "10.1038/nature19318",
+          "pmid": "27556938",
+          "citation": "Marcinkiewcz CA, Mazzone CM, D'Agostino G, et al. Serotonin engages an anxiety and fear-promoting circuit in the extended amygdala. Nature. 2016;537(7618):97-101."
+        },
+        {
+          "id": "kennett1997",
+          "doi": "10.1016/s0028-3908(97)00038-5",
+          "pmid": "9225286",
+          "citation": "Kennett GA, Wood MD, Bright F, et al. SB 242084, a selective and brain penetrant 5-HT2C receptor antagonist. Neuropharmacology. 1997;36(4-5):609-20."
+        },
+        {
+          "id": "millan2022",
+          "doi": "10.1177/20451253221105128",
+          "pmid": "35795687",
+          "citation": "Millan MJ. Agomelatine for the treatment of generalized anxiety disorder: focus on its distinctive mechanism of action. Ther Adv Psychopharmacol. 2022;12:20451253221105128."
         }
-      ]
+      ],
+      "circuits": "Le même récepteur agit dans deux endroits, et c'est ce qui lève le paradoxe. Dans le cortex frontal, il freine la dopamine et la noradrénaline : le bloquer les fait monter. Dans l'amygdale étendue, surtout le noyau du lit de la strie terminale, il fait tout autre chose : la sérotonine du raphé y active des neurones à CRF qui éteignent les sorties anxiolytiques vers l'aire tegmentale ventrale et l'hypothalamus latéral. Le bloquer rend donc ces sorties, d'où l'anxiolyse. Les deux effets vont dans le même sens au lieu de s'opposer, et la montée de dopamine est préfrontale, non mésolimbique : elle renforce le contrôle cortical sur l'amygdale, au lieu de produire la poussée qui rend les psychostimulants anxiogènes. Ce circuit explique aussi l'aggravation anxieuse des premiers jours d'ISRS : la sérotonine qui monte d'un coup stimule ce 5-HT2C-là avant que rien ne se désensibilise."
     },
     {
       "id": "3",

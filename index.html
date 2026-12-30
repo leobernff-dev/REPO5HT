@@ -405,6 +405,7 @@ function panelRecepteur() {
     ${blocRecepteur(r, 'agoniste', 'Si on le stimule', 'agoniste')}
     ${blocRecepteur(r, 'antagoniste', 'Si on le bloque', 'antagoniste')}
     <div class="retro"><b>Rétrocontrôle déclenché</b><p>${esc(r.retrocontrole)}</p></div>
+    ${r.circuits ? `<div class="retro" style="border-color:#a855f7"><b style="color:#c084fc">Deux circuits, deux effets</b><p>${esc(r.circuits)}</p></div>` : ''}
     ${r.reserve ? `<p class="small"><b>Réserve sur le niveau de preuve.</b> ${esc(r.reserve)}</p>` : ''}
     ${r.references ? `<details><summary>Références (${r.references.length})</summary><ul class="refs">${r.references.map(x =>
       `<li>${esc(x.citation)}${x.doi ? ` <a href="https://doi.org/${encodeURIComponent(x.doi)}">doi</a>` : ''}</li>`).join('')}</ul></details>` : ''}
